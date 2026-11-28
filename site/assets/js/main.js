@@ -20,19 +20,30 @@
 
   /* ---------- clips ---------- */
   const V = "assets/video/";
+  // order is chosen so the 4-column and 2-column grids fill without gaps
   const CLIPS = [
     { id: "9186d40d", nl: "De baan in de ochtendzon", en: "The course in the morning sun", wide: true },
+    { id: "v-drone", nl: "Een acht van bovenaf", en: "An eight from above", big: true },
+    { id: "v-sun", nl: "Tegen de zon in", en: "Into the sun", tall: true },
     { id: "c97e2fd4", nl: "Een acht langs het publiek", en: "An eight passing the crowd" },
-    { id: "b6b5f3b5", nl: "Boot het water in", en: "Carrying the boat to the water" },
     { id: "910b3678", nl: "Racen op de baan", en: "Racing down the course", wide: true },
+    { id: "b6b5f3b5", nl: "Boot het water in", en: "Carrying the boat to the water" },
+    { id: "v-eight", nl: "Op volle snelheid", en: "At full speed", big: true },
+    { id: "v-launch", nl: "Avondtraining op het water", en: "Evening training on the water", tall: true },
     { id: "154a6419", nl: "Vanaf de kade", en: "From the quay" },
     { id: "32020e17", nl: "Het botenpark", en: "The boat park" },
     { id: "1f619e36", nl: "In de tent", en: "In the tent" },
-    { id: "2e8b1d7f", nl: "Op de kant", en: "On the bank" },
+    { id: "v-crews", nl: "Klaar om af te zetten", en: "Ready to push off", tall: true },
+    { id: "v-above", nl: "Spatwater bij de haal", en: "Spray on the stroke", tall: true },
     { id: "57e2948d", nl: "Ploegen komen aan", en: "Crews arriving" },
+    { id: "2e8b1d7f", nl: "Op de kant", en: "On the bank" },
     { id: "a1ac5d0d", nl: "Warming-up bij het botenhuis", en: "Warm-up by the boathouse" }
   ];
-  const HERO = ["9186d40d", "c97e2fd4", "b6b5f3b5", "910b3678", "154a6419"];
+  // portrait phones get the portrait clips, wider screens the landscape regatta clips
+  const PORTRAIT = matchMedia("(max-width: 760px) and (orientation: portrait)").matches;
+  const HERO = PORTRAIT
+    ? ["v-drone", "v-sun", "v-eight", "v-launch", "v-above", "v-crews"]
+    : ["9186d40d", "c97e2fd4", "b6b5f3b5", "910b3678", "154a6419"];
 
   /* ---------- hero video playlist with crossfade ---------- */
   const vids = $$(".hv");
@@ -69,6 +80,7 @@
   }
   // first clip goes into the front video directly
   vids[0].src = V + HERO[0] + ".mp4";
+  vids[0].poster = V + HERO[0] + ".jpg";
   if (reduce) {
     vids[0].classList.add("is-on");
   } else {
@@ -267,7 +279,7 @@
   const gal = $("#gallery");
   CLIPS.forEach((c, i) => {
     const b = document.createElement("button");
-    b.type = "button"; b.className = "g-item" + (c.wide ? " wide" : "");
+    b.type = "button"; b.className = "g-item" + (c.wide ? " wide" : "") + (c.tall ? " tall" : "") + (c.big ? " big" : "");
     b.innerHTML = '<img src="' + V + c.id + '.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none"></video><span class="g-cap"></span>';
     const v = $("video", b);
     b.addEventListener("mouseenter", () => { if (!v.src) v.src = V + c.id + ".mp4"; const p = v.play(); p && p.catch(() => {}); b.classList.add("playing"); });
