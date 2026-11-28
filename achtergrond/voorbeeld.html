@@ -15,10 +15,13 @@
 </head>
 <body>
   <section class="hero">
-    <!-- Mobiel (staand) krijgt de verticale versie, desktop de liggende -->
+    <!-- Mobiel (staand) krijgt de verticale versie, desktop de liggende.
+         Standaard de lichte 720p-versies (~5 MB) die snel laden.
+         Wil je op grote schermen de scherpere 1080p-versie? Zet dan deze regel bovenaan de <source>-lijst:
+         <source src="hero-desktop.mp4" type="video/mp4" media="(min-width: 1600px)"> -->
     <video autoplay muted loop playsinline preload="auto" poster="poster-desktop.jpg">
-      <source src="hero-mobile.mp4" type="video/mp4" media="(max-aspect-ratio: 3/4)">
-      <source src="hero-desktop.mp4" type="video/mp4">
+      <source src="hero-mobile-licht.mp4" type="video/mp4" media="(max-aspect-ratio: 3/4)">
+      <source src="hero-desktop-licht.mp4" type="video/mp4">
     </video>
     <div class="hero-content">Zuidelijke Regatta</div>
   </section>
