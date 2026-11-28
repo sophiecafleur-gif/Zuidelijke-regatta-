@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zuidelijke Regatta</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; }
+  .hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+  .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.35); } /* donkere laag zodat tekst leesbaar is */
+  .hero-content { position: relative; z-index: 1; height: 100%; display: grid; place-items: center;
+                  color: #fff; font: 700 clamp(2rem, 6vw, 5rem)/1.1 system-ui, sans-serif; text-align: center; }
+</style>
+</head>
+<body>
+  <section class="hero">
+    <!-- Mobiel (staand) krijgt de verticale versie, desktop de liggende -->
+    <video autoplay muted loop playsinline preload="auto" poster="poster-desktop.jpg">
+      <source src="hero-mobile.mp4" type="video/mp4" media="(max-aspect-ratio: 3/4)">
+      <source src="hero-desktop.mp4" type="video/mp4">
+    </video>
+    <div class="hero-content">Zuidelijke Regatta</div>
+  </section>
+</body>
+</html>
