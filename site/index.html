@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="nl" class="intro-on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zuidelijke Regatta</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Zuidelijke Regatta: de roeiwedstrijd van T.S.R. Vidar. Programma, velden, uitslagen en bezoekersinformatie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..800;1,62..125,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{if(matchMedia("(prefers-reduced-motion: reduce)").matches||sessionStorage.getItem("zr-intro"))document.documentElement.classList.remove("intro-on");var L=localStorage.getItem("zr-lang");if(L==="en")document.documentElement.lang="en";}catch(e){}</script>
+</head>
+<body id="top">
+
+<!-- Intro: de video speelt door het logo, daarna gaat het groene doek omhoog -->
+<div class="intro" id="intro" aria-hidden="true">
+  <span class="intro-by"><span data-l="nl">T.S.R. Vidar presenteert</span><span data-l="en">T.S.R. Vidar presents</span></span>
+</div>
+
+<header class="hdr" id="hdr">
+  <a class="hdr-logo" href="#top" aria-label="Zuidelijke Regatta, naar boven"><img src="assets/img/logo-mark.png" alt="" width="1129" height="661"></a>
+  <nav class="hdr-nav" id="nav" aria-label="Hoofdmenu">
+    <a href="#info"><span data-l="nl">Wedstrijdinfo</span><span data-l="en">Race info</span></a>
+    <a href="#programma"><span data-l="nl">Programma</span><span data-l="en">Programme</span></a>
+    <a href="#bepalingen"><span data-l="nl">Bepalingen</span><span data-l="en">Regulations</span></a>
+    <a href="#uitslagen"><span data-l="nl">Uitslagen</span><span data-l="en">Results</span></a>
+    <a href="#bezoekers"><span data-l="nl">Bezoekers</span><span data-l="en">Visitors</span></a>
+    <a href="#media">Media</a>
+    <a href="#spel"><span data-l="nl">Spel</span><span data-l="en">Game</span></a>
+    <a href="#partners">Partners</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="hdr-tools">
+    <div class="lang" role="group" aria-label="Taal / Language">
+      <button type="button" data-set-lang="nl" aria-pressed="true">NL</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav"><span class="sr">Menu</span><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" aria-label="Zuidelijke Regatta">
+  <div class="hero-media" id="heroMedia">
+    <video class="hv is-on" muted playsinline preload="auto" poster="assets/video/9186d40d.jpg"></video>
+    <video class="hv" muted playsinline preload="auto"></video>
+    <div class="hero-shade"></div>
+  </div>
+  <div class="hero-inner">
+    <h1 class="hero-title"><span class="ln"><span>Zuidelijke</span></span><span class="ln"><span>Regatta</span></span></h1>
+    <p class="hero-sub">
+      <span data-l="nl">De roeiwedstrijd van T.S.R. Vidar, op <span class="ph">[DATUM]</span> in <span class="ph">[LOCATIE]</span></span>
+      <span data-l="en">The rowing regatta of T.S.R. Vidar, on <span class="ph">[DATE]</span> in <span class="ph">[LOCATION]</span></span>
+    </p>
+    <div class="countdown" id="countdown" aria-live="off">
+      <p class="cd-label"><span data-l="nl">Tot de eerste start</span><span data-l="en">Until the first start</span></p>
+      <div class="cd-row">
+        <div class="cd-unit"><div class="odo" data-unit="d" data-digits="3"></div><span data-l="nl">dagen</span><span data-l="en">days</span></div>
+        <div class="cd-unit"><div class="odo" data-unit="h" data-digits="2"></div><span data-l="nl">uur</span><span data-l="en">hours</span></div>
+        <div class="cd-unit"><div class="odo" data-unit="m" data-digits="2"></div><span data-l="nl">min</span><span data-l="en">min</span></div>
+        <div class="cd-unit"><div class="odo" data-unit="s" data-digits="2"></div><span data-l="nl">sec</span><span data-l="en">sec</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-clips" id="heroDots" aria-label="Wissel van clip"></div>
+  <a class="hero-scroll" href="#intro-text"><span data-l="nl">Scroll</span><span data-l="en">Scroll</span></a>
+</section>
+
+<!-- LEAD: woorden lichten op tijdens het scrollen -->
+<section class="lead-wrap" id="intro-text">
+  <div class="wrap">
+    <div class="buoys" aria-hidden="true"></div>
+    <p class="lead" id="lead" data-l="nl">Eén dag, één baan en een wal vol publiek. Op de Zuidelijke Regatta racen studentenploegen van start tot finish om elke seconde, en na de laatste finale gaat het feest in de tent gewoon door.</p>
+    <p class="lead" id="lead-en" data-l="en">One day, one course and a bank full of spectators. At the Zuidelijke Regatta student crews race start to finish for every second, and after the last final the party in the tent carries on.</p>
+  </div>
+</section>
+
+<!-- WEDSTRIJDINFO -->
+<section class="sec sec-ivory" id="info">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span data-l="nl">Wedstrijdinfo</span><span data-l="en">Race information</span></h2>
+      <p class="sec-intro"><span data-l="nl">Alles wat ploegen en coaches vooraf moeten weten. Klik op de kaart om de baan te verkennen.</span><span data-l="en">Everything crews and coaches need to know beforehand. Click the map to explore the course.</span></p>
+    </div>
+
+    <dl class="facts">
+      <div><dt><span data-l="nl">Datum</span><span data-l="en">Date</span></dt><dd><span class="ph">[DATUM]</span></dd></div>
+      <div><dt><span data-l="nl">Locatie</span><span data-l="en">Venue</span></dt><dd><span class="ph">[LOCATIE]</span></dd></div>
+      <div><dt><span data-l="nl">Afstand</span><span data-l="en">Distance</span></dt><dd><span class="ph">[AFSTAND] m</span></dd></div>
+      <div><dt><span data-l="nl">Inschrijving sluit</span><span data-l="en">Entries close</span></dt><dd><span class="ph">[DEADLINE]</span></dd></div>
+      <div><dt><span data-l="nl">Inschrijfgeld</span><span data-l="en">Entry fee</span></dt><dd><span class="ph">€ [BEDRAG]</span> <small data-l="nl">per ploeg</small><small data-l="en">per crew</small></dd></div>
+      <div><dt><span data-l="nl">Organisatie</span><span data-l="en">Organiser</span></dt><dd>T.S.R. Vidar</dd></div>
+    </dl>
+
+    <div class="course">
+      <div class="course-map">
+        <svg viewBox="0 0 1000 420" role="img" aria-labelledby="courseTitle" id="courseSvg">
+          <title id="courseTitle">Plattegrond van de wedstrijdbaan</title>
+          <rect x="0" y="0" width="1000" height="420" class="m-land"/>
+          <path d="M0 70 H1000 V300 H0 Z" class="m-water"/>
+          <g class="m-trees" aria-hidden="true"></g>
+          <g class="m-lanes" aria-hidden="true"></g>
+          <line x1="110" y1="70" x2="110" y2="300" class="m-start"/>
+          <line x1="890" y1="70" x2="890" y2="300" class="m-finish"/>
+          <path d="M0 300 H1000 V318 H0 Z" class="m-quay"/>
+          <rect x="40" y="335" width="150" height="58" rx="3" class="m-bld"/>
+          <rect x="760" y="334" width="170" height="60" rx="30" class="m-tent"/>
+          <rect x="905" y="22" width="40" height="44" rx="2" class="m-bld"/>
+          <path d="M330 330 H700 V392 H330 Z" class="m-crowd"/>
+          <text x="115" y="60" class="m-txt">START</text>
+          <text x="895" y="60" class="m-txt" text-anchor="end">FINISH</text>
+        </svg>
+        <div class="pins" id="pins"></div>
+      </div>
+      <aside class="course-panel" id="coursePanel" aria-live="polite">
+        <p class="cp-kicker" id="cpKicker"></p>
+        <h3 id="cpTitle"></h3>
+        <p id="cpText"></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMMA & VELDEN -->
+<section class="sec sec-green" id="programma">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span data-l="nl">Programma &amp; velden</span><span data-l="en">Programme &amp; events</span></h2>
+      <p class="sec-intro"><span data-l="nl">Voorlopig tijdschema. De definitieve starttijden volgen na de loting.</span><span data-l="en">Provisional schedule. Final start times follow after the draw.</span></p>
+    </div>
+    <div class="prog">
+      <ol class="timeline">
+        <li><time>07:30</time><div><h3><span data-l="nl">Botenhuis open</span><span data-l="en">Boathouse opens</span></h3><p><span data-l="nl">Boten optuigen, rugnummers ophalen bij het wedstrijdsecretariaat.</span><span data-l="en">Rig boats and collect bow numbers at race control.</span></p></div></li>
+        <li><time>08:15</time><div><h3><span data-l="nl">Ploegleidersvergadering</span><span data-l="en">Team managers' meeting</span></h3><p><span data-l="nl">Laatste afspraken over de baan, veiligheid en het vaarschema.</span><span data-l="en">Final briefing on the course, safety and the traffic pattern.</span></p></div></li>
+        <li><time>09:00</time><div><h3><span data-l="nl">Eerste start: voorwedstrijden</span><span data-l="en">First start: heats</span></h3><p><span data-l="nl">Ploegen starten om de paar minuten. De snelste tijden gaan door.</span><span data-l="en">Crews start every few minutes. The fastest times go through.</span></p></div></li>
+        <li><time>12:30</time><div><h3><span data-l="nl">Lunchpauze</span><span data-l="en">Lunch break</span></h3><p><span data-l="nl">Eten en drinken in de tent aan de finish.</span><span data-l="en">Food and drinks in the tent by the finish.</span></p></div></li>
+        <li><time>13:30</time><div><h3><span data-l="nl">Finales</span><span data-l="en">Finals</span></h3><p><span data-l="nl">Per veld de A- en B-finale, kop aan kop over de hele baan.</span><span data-l="en">A and B finals per event, side by side over the full course.</span></p></div></li>
+        <li><time>17:00</time><div><h3><span data-l="nl">Prijsuitreiking</span><span data-l="en">Prize-giving</span></h3><p><span data-l="nl">Blikken en medailles op het podium bij de tent.</span><span data-l="en">Pots and medals on the stage by the tent.</span></p></div></li>
+        <li><time>18:00</time><div><h3><span data-l="nl">Borrel &amp; feest</span><span data-l="en">Drinks &amp; party</span></h3><p><span data-l="nl">De Zuidelijke Regatta sluit af in de tent.</span><span data-l="en">The Zuidelijke Regatta ends in the tent.</span></p></div></li>
+      </ol>
+
+      <div class="fields">
+        <div class="fields-head">
+          <h3><span data-l="nl">Velden</span><span data-l="en">Events</span></h3>
+          <div class="chips" role="group" aria-label="Filter velden" id="fieldFilter">
+            <button type="button" aria-pressed="true" data-f="all"><span data-l="nl">Alle</span><span data-l="en">All</span></button>
+            <button type="button" aria-pressed="false" data-f="sweep"><span data-l="nl">Boord</span><span data-l="en">Sweep</span></button>
+            <button type="button" aria-pressed="false" data-f="scull"><span data-l="nl">Scull</span><span data-l="en">Scull</span></button>
+          </div>
+        </div>
+        <ul class="field-list" id="fieldList"></ul>
+        <details class="notation">
+          <summary><span data-l="nl">Hoe lees je 8+ of 4x?</span><span data-l="en">How do you read 8+ or 4x?</span></summary>
+          <p><span data-l="nl">Het cijfer is het aantal roeiers. <b>+</b> betekent met stuurman of -vrouw, <b>−</b> zonder. <b>x</b> is een scullboot: iedere roeier heeft twee riemen. Zonder x is het boordroeien, met één riem per persoon.</span><span data-l="en">The number is the number of rowers. <b>+</b> means coxed, <b>−</b> coxless. <b>x</b> is a sculling boat: each rower has two oars. Without x it is sweep rowing, one oar each.</span></p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEPALINGEN -->
+<section class="sec sec-ivory" id="bepalingen">
+  <div class="wrap narrow">
+    <div class="sec-head">
+      <h2><span data-l="nl">Bepalingen</span><span data-l="en">Regulations</span></h2>
+      <p class="sec-intro"><span data-l="nl">De belangrijkste regels op een rij. Het volledige reglement staat in het wedstrijdboekje.</span><span data-l="en">The key rules at a glance. The full rulebook is in the race booklet.</span></p>
+    </div>
+    <div class="acc" id="rules">
+      <details open><summary><span data-l="nl">Reglement</span><span data-l="en">Rules of racing</span></summary><p><span data-l="nl">Er wordt geroeid volgens het Reglement voor Roeiwedstrijden van de KNRB, aangevuld met deze bepalingen. Bij twijfel beslist de wedstrijdjury.</span><span data-l="en">Racing follows the KNRB Rules of Racing, supplemented by these regulations. In case of doubt the race jury decides.</span></p></details>
+      <details><summary><span data-l="nl">Inschrijven en afmelden</span><span data-l="en">Entries and withdrawals</span></summary><p><span data-l="nl">Inschrijven kan tot <span class="ph">[DEADLINE]</span>. Afmelden na de loting kan, maar het inschrijfgeld wordt dan niet terugbetaald. Wijzigingen in de ploeg geef je uiterlijk een uur voor je start door bij het wedstrijdsecretariaat.</span><span data-l="en">Entries close on <span class="ph">[DEADLINE]</span>. Withdrawing after the draw is possible, but the entry fee is not refunded. Report crew changes to race control at least one hour before your start.</span></p></details>
+      <details><summary><span data-l="nl">Loting en banen</span><span data-l="en">Draw and lanes</span></summary><p><span data-l="nl">De loting voor de voorwedstrijden wordt gepubliceerd op deze site. Voor de finales krijgen de snelste ploegen uit de voorwedstrijden de middelste banen.</span><span data-l="en">The draw for the heats is published on this site. In the finals the fastest crews from the heats get the centre lanes.</span></p></details>
+      <details><summary><span data-l="nl">Veiligheid op het water</span><span data-l="en">Safety on the water</span></summary><p><span data-l="nl">Volg altijd het vaarschema en de aanwijzingen van de baancommissarissen. Inroeien gebeurt buiten de wedstrijdbaan. Bij onweer of harde wind kan de jury de wedstrijd stilleggen.</span><span data-l="en">Always follow the traffic pattern and the umpires' instructions. Warm-up takes place outside the racing lanes. The jury may stop racing in case of thunder or strong wind.</span></p></details>
+      <details><summary><span data-l="nl">Rugnummers en boten</span><span data-l="en">Bow numbers and boats</span></summary><p><span data-l="nl">Iedere boot vaart met het rugnummer dat je bij het secretariaat ophaalt. Boegballen zijn verplicht. Lever rugnummers na je laatste race weer in.</span><span data-l="en">Every boat races with the bow number collected from race control. Bow balls are mandatory. Return bow numbers after your last race.</span></p></details>
+      <details><summary><span data-l="nl">Protesten</span><span data-l="en">Protests</span></summary><p><span data-l="nl">Een protest dien je direct na je race in bij de jury aan de finish. De uitspraak van de jury is bindend.</span><span data-l="en">Submit a protest to the jury at the finish straight after your race. The jury's decision is final.</span></p></details>
+    </div>
+  </div>
+</section>
+
+<!-- UITSLAGEN -->
+<section class="sec sec-white" id="uitslagen">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span data-l="nl">Uitslagen</span><span data-l="en">Results</span></h2>
+      <p class="sec-intro"><span data-l="nl">Live bijgewerkt op wedstrijddag. Kies een veld en ronde, of zoek op ploeg.</span><span data-l="en">Updated live on race day. Pick an event and round, or search for a crew.</span></p>
+    </div>
+    <div class="res-tools">
+      <label class="field"><span data-l="nl">Veld</span><span data-l="en">Event</span>
+        <select id="resField"></select></label>
+      <div class="seg" role="group" aria-label="Ronde" id="resRound">
+        <button type="button" aria-pressed="false" data-r="heat"><span data-l="nl">Voorwedstrijd</span><span data-l="en">Heat</span></button>
+        <button type="button" aria-pressed="true" data-r="final"><span data-l="nl">Finale</span><span data-l="en">Final</span></button>
+      </div>
+      <label class="field grow"><span data-l="nl">Zoek ploeg</span><span data-l="en">Search crew</span>
+        <input id="resSearch" type="search" autocomplete="off" placeholder="Vidar"></label>
+    </div>
+    <p class="demo-note"><span data-l="nl">Voorbeelddata. De echte uitslagen verschijnen hier op wedstrijddag.</span><span data-l="en">Sample data. Real results appear here on race day.</span></p>
+    <div class="table-scroll">
+      <table class="res" id="resTable">
+        <thead><tr>
+          <th scope="col"><span data-l="nl">Pl.</span><span data-l="en">Pos.</span></th>
+          <th scope="col"><span data-l="nl">Baan</span><span data-l="en">Lane</span></th>
+          <th scope="col"><span data-l="nl">Ploeg</span><span data-l="en">Crew</span></th>
+          <th scope="col" class="num">500 m</th>
+          <th scope="col" class="num"><span data-l="nl">Eindtijd</span><span data-l="en">Finish</span></th>
+          <th scope="col" class="num"><span data-l="nl">Verschil</span><span data-l="en">Margin</span></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- BEZOEKERS -->
+<section class="sec sec-green visit" id="bezoekers">
+  <figure class="visit-photo">
+    <img src="assets/img/crew-four.jpg" alt="Vier roeiers juichen in een gele boot na de finish" loading="lazy" width="2000" height="1333">
+  </figure>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span data-l="nl">Voor bezoekers</span><span data-l="en">For visitors</span></h2>
+      <p class="sec-intro"><span data-l="nl">Kom kijken, aanmoedigen en blijven hangen. De beste plek is langs de laatste meters voor de finish.</span><span data-l="en">Come and watch, cheer and stay. The best spot is along the last metres before the finish.</span></p>
+    </div>
+    <div class="visit-grid">
+      <article><h3><span data-l="nl">Toegang</span><span data-l="en">Admission</span></h3><p><span data-l="nl">Toegang voor publiek: <span class="ph">[GRATIS / PRIJS]</span>. Iedereen is welkom langs de wal.</span><span data-l="en">Admission: <span class="ph">[FREE / PRICE]</span>. Everyone is welcome along the bank.</span></p></article>
+      <article><h3><span data-l="nl">Eten &amp; drinken</span><span data-l="en">Food &amp; drinks</span></h3><p><span data-l="nl">In de tent bij de finish zijn de hele dag eten en koud bier van Heineken te krijgen.</span><span data-l="en">The tent by the finish serves food and cold Heineken all day.</span></p></article>
+      <article><h3><span data-l="nl">Bereikbaarheid</span><span data-l="en">Getting there</span></h3><p><span data-l="nl">Adres: <span class="ph">[ADRES]</span>. Kom bij voorkeur met de fiets; parkeren kan op <span class="ph">[PARKEERPLAATS]</span>.</span><span data-l="en">Address: <span class="ph">[ADDRESS]</span>. Cycling is easiest; parking at <span class="ph">[CAR PARK]</span>.</span></p></article>
+      <article><h3><span data-l="nl">Kijkplekken</span><span data-l="en">Where to watch</span></h3><p><span data-l="nl">Langs de kade bij de finish zie je de eindsprints van dichtbij. Op de kaart bij Wedstrijdinfo staat alles aangegeven.</span><span data-l="en">The quay by the finish puts you right next to the final sprints. Everything is marked on the map under Race info.</span></p><a class="txt-link" href="#info"><span data-l="nl">Bekijk de kaart</span><span data-l="en">View the map</span></a></article>
+    </div>
+  </div>
+</section>
+
+<!-- MEDIA -->
+<section class="sec sec-blue" id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span data-l="nl">Zo ziet het eruit</span><span data-l="en">What it looks like</span></h2>
+      <p class="sec-intro"><span data-l="nl">Beelden van de vorige editie. Beweeg over een clip om hem af te spelen, klik voor volledig scherm.</span><span data-l="en">Footage from the last edition. Hover a clip to play it, click for full screen.</span></p>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Video">
+  <button type="button" class="lb-close" id="lbClose"><span data-l="nl">Sluiten</span><span data-l="en">Close</span></button>
+  <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Vorige clip">‹</button>
+  <video id="lbVideo" playsinline controls muted loop></video>
+  <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Volgende clip">›</button>
+</div>
+
+<!-- SPEL -->
+<section class="sec sec-blue game-sec" id="spel">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span data-l="nl">Roei je eigen race</span><span data-l="en">Row your own race</span></h2>
+      <p class="sec-intro"><span data-l="nl">Haal op het juiste moment: druk op spatie of tik op Haal zodra de wijzer in het gouden vak staat. Te vroeg kost snelheid. Versla de andere ploeg over 250 meter.</span><span data-l="en">Time your stroke: press space or tap Stroke when the needle is in the gold zone. Too early costs speed. Beat the other crew over 250 metres.</span></p>
+    </div>
+    <div class="game" id="game">
+      <canvas id="gameCanvas" width="1200" height="420" aria-label="Roeispel"></canvas>
+      <div class="game-ui">
+        <div class="seg" role="group" aria-label="Niveau" id="gameLevel">
+          <button type="button" data-lv="0" aria-pressed="false"><span data-l="nl">Eerstejaars</span><span data-l="en">Novice</span></button>
+          <button type="button" data-lv="1" aria-pressed="true">Club</button>
+          <button type="button" data-lv="2" aria-pressed="false"><span data-l="nl">Wedstrijd</span><span data-l="en">Elite</span></button>
+        </div>
+        <button type="button" class="btn btn-gold" id="gameStart"><span data-l="nl">Start de race</span><span data-l="en">Start the race</span></button>
+        <button type="button" class="btn btn-stroke" id="gameStroke"><span data-l="nl">Haal</span><span data-l="en">Stroke</span></button>
+        <p class="game-best" id="gameBest"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="sec sec-ivory" id="partners">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Partners</h2>
+      <p class="sec-intro"><span data-l="nl">De Zuidelijke Regatta bestaat dankzij onze partners.</span><span data-l="en">The Zuidelijke Regatta is made possible by our partners.</span></p>
+    </div>
+    <ul class="partners">
+      <li class="p-main"><span class="p-kind"><span data-l="nl">Hoofdpartner</span><span data-l="en">Main partner</span></span><span class="p-name">Heineken</span></li>
+      <li><span class="p-kind">Partner</span><span class="p-name ph">[PARTNER]</span></li>
+      <li><span class="p-kind">Partner</span><span class="p-name ph">[PARTNER]</span></li>
+      <li><span class="p-kind">Partner</span><span class="p-name ph">[PARTNER]</span></li>
+    </ul>
+    <p class="partner-cta"><span data-l="nl">Ook zichtbaar langs de baan?</span><span data-l="en">Want to be seen along the course?</span> <a class="txt-link" href="#contact"><span data-l="nl">Word partner</span><span data-l="en">Become a partner</span></a></p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec sec-green" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Contact</h2>
+      <p class="sec-intro"><span data-l="nl">Vragen over inschrijven, partnerschap of de wedstrijddag? Mail het bestuur van de Zuidelijke Regatta.</span><span data-l="en">Questions about entries, partnerships or race day? Email the Zuidelijke Regatta committee.</span></p>
+      <div class="mail">
+        <span class="mail-addr" id="mailAddr">zuidelijkeregatta@gmail.com</span>
+        <button type="button" class="btn btn-line" id="copyMail"><span data-l="nl">Kopieer adres</span><span data-l="en">Copy address</span></button>
+      </div>
+      <p class="copied" id="copied" aria-live="polite"></p>
+    </div>
+    <form class="cform" id="cform" novalidate>
+      <label class="field" for="cName"><span data-l="nl">Naam</span><span data-l="en">Name</span><input id="cName" name="name" required autocomplete="name"></label>
+      <label class="field" for="cTopic"><span data-l="nl">Onderwerp</span><span data-l="en">Subject</span>
+        <select id="cTopic" name="topic">
+          <option value="Inschrijving">Inschrijving / Entry</option>
+          <option value="Partnerschap">Partnerschap / Partnership</option>
+          <option value="Bezoek">Bezoek / Visit</option>
+          <option value="Overig">Overig / Other</option>
+        </select></label>
+      <label class="field" for="cMsg"><span data-l="nl">Bericht</span><span data-l="en">Message</span><textarea id="cMsg" name="msg" rows="4" required></textarea></label>
+      <button type="submit" class="btn btn-gold"><span data-l="nl">Open in je mailprogramma</span><span data-l="en">Open in your email app</span></button>
+      <p class="form-msg" id="formMsg" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <img src="assets/img/logo-full.png" alt="Zuidelijke Regatta, powered by Heineken" width="1129" height="699" loading="lazy">
+    <p><span data-l="nl">Een wedstrijd van T.S.R. Vidar.</span><span data-l="en">A regatta by T.S.R. Vidar.</span><br>© <span id="year">2026</span> Zuidelijke Regatta</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/game.js"></script>
+</body>
+</html>
