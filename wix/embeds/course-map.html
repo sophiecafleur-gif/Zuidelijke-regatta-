@@ -1,0 +1,72 @@
+<!-- Zuidelijke Regatta: interactive course map. Paste into Wix > Embed HTML > Code.
+     Set LANG below. Pin texts are in PINS: edit them there. Suggested height: 360 px on desktop, 360 px on mobile. -->
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Libre+Baskerville:wght@700&display=swap">
+<style>
+html,body{margin:0;background:#FBF7EE;color:#1D2747;font:400 16px/1.55 "Archivo","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+.course{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:16px;padding:4px}
+@media (max-width:700px){.course{grid-template-columns:1fr}}
+.map{position:relative;border-radius:4px;overflow:hidden;background:#004225}
+svg{display:block;width:100%;height:auto}
+.m-land{fill:#2E5B3A}.m-water{fill:#3E6FA0}.m-quay{fill:#B9B2A0}.m-trees circle{fill:#1F4A2B}
+.m-lanes line{stroke:#DAA520;stroke-width:3;stroke-dasharray:2 22;stroke-linecap:round}
+.m-start{stroke:#fff;stroke-width:4}.m-finish{stroke:#fff;stroke-width:6;stroke-dasharray:10 10}
+.m-bld{fill:#8C4A2F}.m-tent{fill:#fff}.m-crowd{fill:rgba(255,255,255,.18)}
+.m-txt{fill:#fff;font:700 15px "Archivo",Arial,sans-serif;letter-spacing:.12em}
+.pins{position:absolute;inset:0}
+.pin{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;border:2px solid #fff;background:#2B3A67;color:#fff;font:700 14px/1 "Archivo",Arial,sans-serif;display:grid;place-items:center;padding:0;cursor:pointer;transition:transform .25s}
+.pin:hover{transform:translate(-50%,-50%) scale(1.12)}
+.pin[aria-pressed="true"]{background:#DAA520;color:#00311b;transform:translate(-50%,-50%) scale(1.18)}
+.pin[aria-pressed="true"]::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid #DAA520;animation:ping 1.6s ease-out infinite}
+@keyframes ping{from{opacity:1;transform:scale(.8)}to{opacity:0;transform:scale(1.5)}}
+.pin:focus-visible{outline:2px solid #DAA520;outline-offset:3px}
+.panel{background:#004225;color:#fff;padding:24px;border-radius:4px;display:flex;flex-direction:column;gap:8px}
+.kick{color:#ECC45C;font-size:14px;font-weight:600;margin:0}
+h3{font:700 26px/1.2 "Libre Baskerville",Georgia,serif;margin:0}
+p{margin:0}
+</style></head><body>
+<div class="course"><div class="map">
+<svg viewBox="0 0 1000 420" role="img" aria-labelledby="courseTitle" id="courseSvg">
+          <title id="courseTitle">Plattegrond van de wedstrijdbaan</title>
+          <rect x="0" y="0" width="1000" height="420" class="m-land"/>
+          <path d="M0 70 H1000 V300 H0 Z" class="m-water"/>
+          <g class="m-trees" aria-hidden="true"></g>
+          <g class="m-lanes" aria-hidden="true"></g>
+          <line x1="110" y1="70" x2="110" y2="300" class="m-start"/>
+          <line x1="890" y1="70" x2="890" y2="300" class="m-finish"/>
+          <path d="M0 300 H1000 V318 H0 Z" class="m-quay"/>
+          <rect x="40" y="335" width="150" height="58" rx="3" class="m-bld"/>
+          <rect x="760" y="334" width="170" height="60" rx="30" class="m-tent"/>
+          <rect x="905" y="22" width="40" height="44" rx="2" class="m-bld"/>
+          <path d="M330 330 H700 V392 H330 Z" class="m-crowd"/>
+          <text x="115" y="60" class="m-txt">START</text>
+          <text x="895" y="60" class="m-txt" text-anchor="end">FINISH</text>
+        </svg>
+<div class="pins" id="pins"></div></div>
+<aside class="panel" aria-live="polite"><p class="kick" id="k"></p><h3 id="ti"></h3><p id="tx"></p></aside></div>
+<script>
+/* ---- EDIT HERE ---- */
+var LANG = "nl"; // "nl" or "en"
+/* ------------------- */
+(function(){
+  var PINS = [
+    { x: 11, y: 44, nl: ["Start", "De startlijn", "Ploegen liggen hier vast aan de startpontons. Na het startsignaal gaat het in één rechte lijn naar de finish."], en: ["Start", "The start line", "Crews are held at the start pontoons. After the signal it is one straight line to the finish."] },
+    { x: 50, y: 44, nl: ["Halverwege", "Tussentijd", "Halverwege de baan wordt een tussentijd opgenomen. Hier zie je welke ploeg het tempo bepaalt."], en: ["Halfway", "Split time", "A split time is taken halfway down the course. This is where you see who sets the pace."] },
+    { x: 89, y: 44, nl: ["Finish", "De finishlijn", "De laatste meters, de eindsprint en de finishfoto. Hier wordt de uitslag bepaald."], en: ["Finish", "The finish line", "The last metres, the final sprint and the photo finish. This is where results are decided."] },
+    { x: 92.5, y: 10.5, nl: ["Jury", "Jurytoren", "De wedstrijdjury volgt elke race vanaf de toren bij de finish. Protesten dien je hier in."], en: ["Jury", "Judges' tower", "The race jury follows every race from the tower at the finish. Submit protests here."] },
+    { x: 11.5, y: 86.5, nl: ["Botenhuis", "Botenhuis en secretariaat", "Rugnummers ophalen, boten optuigen en de ploegleidersvergadering."], en: ["Boathouse", "Boathouse and race control", "Collect bow numbers, rig boats and attend the team managers' meeting."] },
+    { x: 51.5, y: 86, nl: ["Publiek", "Kade voor publiek", "Langs de kade sta je dicht op de baan. Hoe dichter bij de finish, hoe spannender."], en: ["Spectators", "Spectator quay", "The quay puts you close to the course. The closer to the finish, the tighter it gets."] },
+    { x: 84.5, y: 86, nl: ["Tent", "Tent en terras", "Eten, drinken en na de prijsuitreiking het feest. Met Heineken van de tap."], en: ["Tent", "Tent and terrace", "Food, drinks and after the prize-giving the party. With Heineken on tap."] }
+  ];
+  var NS="http://www.w3.org/2000/svg",svg=document.querySelector("svg"),lanes=svg.querySelector(".m-lanes"),trees=svg.querySelector(".m-trees");
+  for(var i=1;i<6;i++){var y=70+i*(230/6),l=document.createElementNS(NS,"line");l.setAttribute("x1",110);l.setAttribute("x2",890);l.setAttribute("y1",y);l.setAttribute("y2",y);lanes.appendChild(l)}
+  for(var x=12;x<1000;x+=26){var c=document.createElementNS(NS,"circle");c.setAttribute("cx",x+((x*7)%9));c.setAttribute("cy",30+((x*13)%22));c.setAttribute("r",16+((x*3)%7));trees.appendChild(c)}
+  var sel=2,box=document.getElementById("pins");
+  PINS.forEach(function(p,i){var b=document.createElement("button");b.type="button";b.className="pin";b.textContent=i+1;b.style.left=p.x+"%";b.style.top=p.y+"%";b.setAttribute("aria-label",p[LANG][0]);b.onclick=function(){sel=i;render()};box.appendChild(b)});
+  function render(){var p=PINS[sel][LANG];[].forEach.call(document.querySelectorAll(".pin"),function(b,i){b.setAttribute("aria-pressed",i===sel)});
+    document.getElementById("k").textContent=(sel+1)+". "+p[0];document.getElementById("ti").textContent=p[1];document.getElementById("tx").textContent=p[2];}
+  render();
+})();
+</script></body></html>

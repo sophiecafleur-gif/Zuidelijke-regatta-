@@ -1,0 +1,234 @@
+<title>Zuidelijke Regatta in Wix</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout: one readable column (max 760px) with a sticky step index on wide screens.
+   Single brand look: ivory page, brand-blue text, green and gold accents. */
+:root{
+  --green:#004225;--gold:#DAA520;--gold-ink:#8A6510;--blue:#2B3A67;--ivory:#FBF7EE;--white:#FFFFFF;
+  --ink:#1D2747;--soft:#4C587D;--line:rgba(43,58,103,.16);--code:#14203F;
+  --display:"Libre Baskerville",Georgia,serif;--body:"Archivo","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--body);margin:0}
+.page{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 96px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px}
+@media (max-width:900px){.page{grid-template-columns:1fr;gap:0}.toc{display:none}}
+header.top{grid-column:1/-1;padding-block:56px 32px;border-bottom:1px solid var(--line);margin-bottom:8px}
+header.top h1{font:700 clamp(34px,5vw,56px)/1.1 var(--display);margin:0 0 16px;text-wrap:balance}
+header.top p{max-width:62ch;margin:0;color:var(--soft);font-size:18px}
+.toc{position:sticky;top:24px;align-self:start;padding-top:32px;font-size:15px}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;counter-reset:s}
+.toc a{display:block;padding:6px 0;text-decoration:none;color:var(--soft)}
+.toc a:hover{color:var(--ink)}
+main{min-width:0;max-width:760px}
+section{padding-top:48px}
+h2{font:700 clamp(24px,3vw,32px)/1.2 var(--display);margin:0 0 14px;display:flex;gap:14px;align-items:baseline;text-wrap:balance}
+h2 .n{font:700 15px var(--body);color:var(--white);background:var(--green);border-radius:50%;width:30px;height:30px;flex:none;display:grid;place-items:center;transform:translateY(-3px)}
+h3{font:700 19px/1.3 var(--display);margin:28px 0 8px}
+p{margin:0 0 12px}
+ul,ol.steps{margin:0 0 14px;padding-left:22px}
+li{margin-bottom:6px}
+b,strong{font-weight:650}
+.path{font-weight:600;color:var(--blue);background:rgba(43,58,103,.07);padding:1px 6px;border-radius:3px;white-space:nowrap}
+.note{border-left:3px solid var(--gold);padding:10px 16px;background:var(--white);margin:16px 0;font-size:16px}
+.ph{color:var(--gold-ink);font-style:italic}
+/* swatches */
+.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+@media (max-width:560px){.sw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sw div{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--white)}
+.sw i{display:block;height:64px}
+.sw span{display:block;padding:8px 10px;font-size:14px}
+.sw code{font:600 14px var(--body);font-variant-numeric:tabular-nums}
+.sw button{margin:0 10px 10px;font:500 13px var(--body);border:1px solid var(--line);background:none;border-radius:3px;padding:3px 8px;cursor:pointer;color:var(--ink)}
+/* tables */
+.tbl{overflow-x:auto;margin:12px 0 16px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--soft);padding:8px 12px 8px 0;border-bottom:2px solid var(--ink)}
+td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.sample{font-family:var(--display);font-weight:700}
+/* code blocks */
+.embed{background:var(--white);border:1px solid var(--line);border-radius:4px;margin:16px 0;overflow:hidden}
+.embed-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;flex-wrap:wrap}
+.embed-head h3{margin:0}
+.embed-head p{margin:2px 0 0;font-size:14px;color:var(--soft)}
+.copy{font:700 15px var(--body);background:var(--gold);color:#00311b;border:0;border-radius:2px;padding:10px 16px;cursor:pointer}
+.copy:active{transform:scale(.97)}
+.embed details summary{padding:10px 16px;border-top:1px solid var(--line);cursor:pointer;font-size:14px;color:var(--soft)}
+.embed pre{margin:0;max-height:280px;overflow:auto;background:var(--code);color:#E6EAF5;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:14px 16px;white-space:pre}
+.copied{font-size:14px;color:var(--green);font-weight:600;min-height:1.4em;padding:0 16px 10px;margin:0}
+.keep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:14px 0}
+@media (max-width:560px){.keep{grid-template-columns:1fr}}
+.keep div{background:var(--white);border:1px solid var(--line);border-radius:4px;padding:16px}
+.keep h3{margin-top:0}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+</style>
+
+<div class="page">
+<header class="top">
+  <h1>Zuidelijke Regatta in Wix</h1>
+  <p>A step-by-step guide to rebuilding the regatta site in Wix, so you can change it yourself whenever you want. Keep the preview site open next to it as your example; you can copy all the text from there.</p>
+</header>
+
+<nav class="toc" aria-label="Steps">
+  <ol>
+    <li><a href="#start">1. Start a Wix site</a></li>
+    <li><a href="#files">2. Upload your files</a></li>
+    <li><a href="#design">3. Colours and fonts</a></li>
+    <li><a href="#layout">4. Build the page</a></li>
+    <li><a href="#embeds">5. Paste the code blocks</a></li>
+    <li><a href="#phone">6. Phone view</a></li>
+    <li><a href="#language">7. Dutch and English</a></li>
+    <li><a href="#edit">8. Editing later</a></li>
+    <li><a href="#publish">9. Publish</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<section id="start">
+  <h2><span class="n">1</span>Start a Wix site</h2>
+  <ol class="steps">
+    <li>Go to wix.com and log in, or create an account for the regatta committee. A shared committee account makes handing it over to next year's committee easy.</li>
+    <li>Choose <span class="path">Create New Site</span>, pick <b>Other</b> as the site type, and start from a <b>blank template</b>. Use the regular Wix Editor, not the AI site builder.</li>
+    <li>Name the site <b>Zuidelijke Regatta</b>.</li>
+  </ol>
+  <div class="note">A free Wix site works for building and testing, but it shows a Wix banner and has a wixsite.com address. Your own domain (for example zuidelijkeregatta.nl) needs a paid Wix plan.</div>
+  <p>Wix's menu names change now and then. If a button here is called slightly differently in your editor, look for the closest match.</p>
+</section>
+
+<section id="files">
+  <h2><span class="n">2</span>Upload your files</h2>
+  <p>I've sent you a download pack (<b>zuidelijke-regatta-wix.zip</b>) in our chat. Unzip it and upload the files in Wix via <span class="path">My Uploads</span> (the media manager), or whenever Wix asks you to choose an image or video.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>File</th><th>What it is</th><th>Use it for</th></tr></thead>
+    <tbody>
+      <tr><td>logo/logo-mark.png</td><td>Logo without "powered by", transparent</td><td>Header and hero</td></tr>
+      <tr><td>logo/logo-full.png</td><td>Logo with "powered by Heineken", transparent</td><td>Footer</td></tr>
+      <tr><td>photos/crew-four.jpg</td><td>The four cheering in the yellow boat</td><td>Visitors section</td></tr>
+      <tr><td>video/landscape/</td><td>10 regatta clips, widescreen</td><td>Hero on desktop, gallery</td></tr>
+      <tr><td>video/portrait/</td><td>6 Vidar clips, upright</td><td>Hero on phones, gallery</td></tr>
+      <tr><td>embeds/</td><td>The three code blocks from step 5</td><td>Backup copy</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="design">
+  <h2><span class="n">3</span>Colours and fonts</h2>
+  <p>Set these once in <span class="path">Site Design</span> (the paint-palette icon), so every new element uses them.</p>
+  <h3>Colours</h3>
+  <div class="sw">
+    <div><i style="background:#004225"></i><span>Groen<br><code>#004225</code></span><button type="button" data-copy="#004225">Copy</button></div>
+    <div><i style="background:#DAA520"></i><span>Goud<br><code>#DAA520</code></span><button type="button" data-copy="#DAA520">Copy</button></div>
+    <div><i style="background:#2B3A67"></i><span>Blauw<br><code>#2B3A67</code></span><button type="button" data-copy="#2B3A67">Copy</button></div>
+    <div><i style="background:#FBF7EE;border-bottom:1px solid rgba(43,58,103,.16)"></i><span>Wit (warm)<br><code>#FBF7EE</code></span><button type="button" data-copy="#FBF7EE">Copy</button></div>
+  </div>
+  <p>Also useful: pure white <b>#FFFFFF</b> for text on green or blue, dark blue <b>#1D2747</b> for body text on light backgrounds, and light gold <b>#ECC45C</b> for small highlights on dark backgrounds.</p>
+  <h3>Fonts</h3>
+  <p><b>Libre Baskerville</b> (your brand font) for headings, <b>Archivo</b> for all other text. Both are Google fonts. If they aren't in Wix's font list, add them through the font menu's option to add or upload fonts; the font files are free at fonts.google.com.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Text style</th><th>Font</th><th>Size desktop / phone</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>Hero title</td><td>Libre Baskerville Bold, CAPITALS</td><td>140 / 52 px</td><td class="sample">ZUIDELIJKE</td></tr>
+      <tr><td>Section heading</td><td>Libre Baskerville Bold</td><td>60 / 36 px</td><td class="sample">Wedstrijdinfo</td></tr>
+      <tr><td>Small heading</td><td>Libre Baskerville Bold</td><td>22 / 20 px</td><td class="sample">Botenhuis open</td></tr>
+      <tr><td>Paragraph</td><td>Archivo Regular</td><td>17 / 16 px</td><td>Rugnummers ophalen…</td></tr>
+      <tr><td>Small label</td><td>Archivo Medium</td><td>14 / 13 px</td><td>Inschrijving sluit</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="layout">
+  <h2><span class="n">4</span>Build the page</h2>
+  <p>Make it one long page with <b>sections</b> (Wix calls them strips or sections), in this order. Add an <b>anchor</b> at the top of each section and point the menu items to those anchors.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Section</th><th>Background</th><th>What goes in it</th></tr></thead>
+    <tbody>
+      <tr><td><b>Header</b></td><td>Groen</td><td>logo-mark.png on the left (about 44 px high), menu on the right in white Archivo 14 px. Set it to "freeze" so it stays on screen while scrolling.</td></tr>
+      <tr><td><b>Hero</b></td><td>Video: start with 9186d40d.mp4</td><td>Full-screen section. Add a dark-green overlay at about 40% so text stays readable. Bottom left: ZUIDELIJKE in white and REGATTA in gold (hero title style), with "De roeiwedstrijd van T.S.R. Vidar, op <span class="ph">[DATUM]</span> in <span class="ph">[LOCATIE]</span>" under it. Bottom right: the countdown block from step 5.</td></tr>
+      <tr><td><b>Intro text</b></td><td>Wit (warm)</td><td>A row of gold dots, then the big sentence in Libre Baskerville 40 px: "Eén dag, één baan en een wal vol publiek…"</td></tr>
+      <tr><td><b>Wedstrijdinfo</b></td><td>Wit (warm)</td><td>Heading + intro on the left/right. Six facts in a 3×2 grid with thin lines between them (Datum, Locatie, Afstand, Inschrijving sluit, Inschrijfgeld, Organisatie). Below that: the course-map block from step 5.</td></tr>
+      <tr><td><b>Programma &amp; velden</b></td><td>Groen</td><td>Left: the timetable (times in gold). Right: the list of events (8+, 4+, 4x…) with the boat code in gold.</td></tr>
+      <tr><td><b>Bepalingen</b></td><td>Wit (warm)</td><td>The rules as a collapsible list. In Wix: add an accordion (FAQ) element, or the Wix FAQ app, and fill in the six rules.</td></tr>
+      <tr><td><b>Uitslagen</b></td><td>White</td><td>A table connected to the CMS, so you can update results quickly (see step 8).</td></tr>
+      <tr><td><b>Voor bezoekers</b></td><td>Groen</td><td>crew-four.jpg across the full width, then four columns with a thin gold line above each: Toegang, Eten &amp; drinken, Bereikbaarheid, Kijkplekken.</td></tr>
+      <tr><td><b>Media</b></td><td>Blauw</td><td>A Pro Gallery in a grid or mosaic layout with the clips. Turn on video autoplay or play on hover if your gallery has the option.</td></tr>
+      <tr><td><b>Spel</b></td><td>Dark blue #1F2B4F</td><td>Heading "Roei je eigen race", short explanation, then the game block from step 5.</td></tr>
+      <tr><td><b>Partners</b></td><td>Wit (warm)</td><td>Four boxes in a row: Heineken in a green box, the others white with a thin border. Then "Ook zichtbaar langs de baan? Word partner" linking to Contact.</td></tr>
+      <tr><td><b>Contact</b></td><td>Groen</td><td>Left: heading, text and zuidelijkeregatta@gmail.com. Right: a Wix contact form (Name, Subject, Message) with a gold button. Wix forms send submissions to your inbox, which is better than the preview's version.</td></tr>
+      <tr><td><b>Footer</b></td><td>#00311B (very dark green)</td><td>logo-full.png on the left, "Een wedstrijd van T.S.R. Vidar. © 2026 Zuidelijke Regatta" on the right.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note">Alternate the backgrounds as above (light, green, light, white, green, blue…). That rhythm, like lanes on the course, is a large part of the design.</div>
+</section>
+
+<section id="embeds">
+  <h2><span class="n">5</span>Paste the code blocks</h2>
+  <p>For each block: in the Wix Editor click <span class="path">Add Elements (+)</span> → <span class="path">Embed Code</span> → <span class="path">Embed HTML</span>. Click <span class="path">Enter Code</span>, choose <b>Code</b>, paste, and click <b>Update</b>. Then drag the block to full section width and set its height to the suggested height.</p>
+  <p>At the top of each block there's an <b>EDIT HERE</b> part. That's where you set the race date or switch the language to English (<code>"en"</code>).</p>
+  {{EMBEDS}}
+  <div class="note">Wix doesn't make embedded blocks grow automatically. If something is cut off, make the block taller. On phones, set the height separately in the mobile editor (step 6).</div>
+</section>
+
+<section id="phone">
+  <h2><span class="n">6</span>Phone view</h2>
+  <p>Switch to the mobile editor with the phone icon at the top of the Wix Editor.</p>
+  <ul>
+    <li><b>Hero video on phones:</b> the widescreen clip gets cropped a lot on a phone. Make a second hero section with a portrait clip (start with v-drone.mp4) as background, hide it on desktop, and hide the desktop hero on mobile.</li>
+    <li><b>Text sizes:</b> check the phone sizes from the table in step 3.</li>
+    <li><b>Code blocks:</b> countdown 140 px, course map 360 px, game 280 px high.</li>
+    <li><b>Grids:</b> the facts, visitor columns and partners go to one or two columns. Drag them under each other where Wix doesn't do it for you.</li>
+  </ul>
+</section>
+
+<section id="language">
+  <h2><span class="n">7</span>Dutch and English</h2>
+  <p>Turn on <b>Wix Multilingual</b> in the site settings. Choose Dutch as the main language and add English. Wix adds a language switcher for the header, and you type the English version of each text in the translation view; the English texts are on the preview site (tap EN).</p>
+  <p>The code blocks don't follow Wix's language switch. For the English page, open each block and set <code>LANG = "en"</code>.</p>
+</section>
+
+<section id="edit">
+  <h2><span class="n">8</span>Editing later</h2>
+  <p>Most changes are just clicking on text and typing. For things that change often, use the Wix CMS so you edit a simple list instead of the page itself:</p>
+  <ul>
+    <li><b>Results:</b> create a CMS collection "Uitslagen" with the fields Veld, Ronde, Plaats, Baan, Ploeg, Tussentijd, Eindtijd, Verschil. Add a Table element and connect it to the collection. On race day you only add rows; that also works from the Wix app on your phone.</li>
+    <li><b>Programme and events:</b> optional, the same way, with a Repeater connected to a collection "Programma".</li>
+    <li><b>Countdown date:</b> open the countdown block and change <code>RACE_DATE</code>.</li>
+    <li><b>Map texts:</b> open the course-map block and change the texts in <code>PINS</code>.</li>
+  </ul>
+</section>
+
+<section id="publish">
+  <h2><span class="n">9</span>Publish</h2>
+  <ol class="steps">
+    <li>Click <b>Preview</b> and check desktop and phone.</li>
+    <li>Fill in every placeholder in gold italics on the preview site: <span class="ph">[DATUM]</span>, <span class="ph">[LOCATIE]</span>, <span class="ph">[AFSTAND]</span>, <span class="ph">[DEADLINE]</span>, <span class="ph">[BEDRAG]</span>, <span class="ph">[ADRES]</span>, <span class="ph">[PARTNER]</span>.</li>
+    <li>Click <b>Publish</b>. To use your own domain, pick a Wix plan and connect the domain.</li>
+  </ol>
+  <h3>What you have, compared with the preview</h3>
+  <div class="keep">
+    <div><h3>Same as the preview</h3><p>Colours, fonts, section order, all texts, video hero, gallery, countdown, course map, rowing game, NL/EN.</p></div>
+    <div><h3>Different in Wix</h3><p>No logo-mask intro, the intro sentence doesn't light up while scrolling, and the gallery clips depend on what Wix's gallery supports. In return you can edit everything yourself.</p></div>
+  </div>
+</section>
+</main>
+</div>
+
+<script>
+document.querySelectorAll("[data-copy],[data-copy-from]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var src=b.dataset.copyFrom?document.getElementById(b.dataset.copyFrom):null;
+    var text=src?src.textContent:b.dataset.copy;
+    var msg=b.dataset.msg?document.getElementById(b.dataset.msg):null;
+    function ok(){ if(msg) msg.textContent="Copied. Paste it into Wix's Embed HTML > Code."; else { var o=b.textContent; b.textContent="Copied"; setTimeout(function(){b.textContent=o},1400);} }
+    function fail(){
+      if(src){ var d=src.closest("details"); if(d) d.open=true; var r=document.createRange(); r.selectNodeContents(src); var s=getSelection(); s.removeAllRanges(); s.addRange(r); }
+      if(msg) msg.textContent="Copying was blocked here. The code is now selected: copy it with your device's Copy.";
+    }
+    try{ navigator.clipboard.writeText(text).then(ok,fail);}catch(e){fail()}
+  });
+});
+</script>

@@ -1,0 +1,676 @@
+<title>Zuidelijke Regatta in Wix</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout: one readable column (max 760px) with a sticky step index on wide screens.
+   Single brand look: ivory page, brand-blue text, green and gold accents. */
+:root{
+  --green:#004225;--gold:#DAA520;--gold-ink:#8A6510;--blue:#2B3A67;--ivory:#FBF7EE;--white:#FFFFFF;
+  --ink:#1D2747;--soft:#4C587D;--line:rgba(43,58,103,.16);--code:#14203F;
+  --display:"Libre Baskerville",Georgia,serif;--body:"Archivo","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--body);margin:0}
+.page{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 96px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px}
+@media (max-width:900px){.page{grid-template-columns:1fr;gap:0}.toc{display:none}}
+header.top{grid-column:1/-1;padding-block:56px 32px;border-bottom:1px solid var(--line);margin-bottom:8px}
+header.top h1{font:700 clamp(34px,5vw,56px)/1.1 var(--display);margin:0 0 16px;text-wrap:balance}
+header.top p{max-width:62ch;margin:0;color:var(--soft);font-size:18px}
+.toc{position:sticky;top:24px;align-self:start;padding-top:32px;font-size:15px}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;counter-reset:s}
+.toc a{display:block;padding:6px 0;text-decoration:none;color:var(--soft)}
+.toc a:hover{color:var(--ink)}
+main{min-width:0;max-width:760px}
+section{padding-top:48px}
+h2{font:700 clamp(24px,3vw,32px)/1.2 var(--display);margin:0 0 14px;display:flex;gap:14px;align-items:baseline;text-wrap:balance}
+h2 .n{font:700 15px var(--body);color:var(--white);background:var(--green);border-radius:50%;width:30px;height:30px;flex:none;display:grid;place-items:center;transform:translateY(-3px)}
+h3{font:700 19px/1.3 var(--display);margin:28px 0 8px}
+p{margin:0 0 12px}
+ul,ol.steps{margin:0 0 14px;padding-left:22px}
+li{margin-bottom:6px}
+b,strong{font-weight:650}
+.path{font-weight:600;color:var(--blue);background:rgba(43,58,103,.07);padding:1px 6px;border-radius:3px;white-space:nowrap}
+.note{border-left:3px solid var(--gold);padding:10px 16px;background:var(--white);margin:16px 0;font-size:16px}
+.ph{color:var(--gold-ink);font-style:italic}
+/* swatches */
+.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+@media (max-width:560px){.sw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sw div{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--white)}
+.sw i{display:block;height:64px}
+.sw span{display:block;padding:8px 10px;font-size:14px}
+.sw code{font:600 14px var(--body);font-variant-numeric:tabular-nums}
+.sw button{margin:0 10px 10px;font:500 13px var(--body);border:1px solid var(--line);background:none;border-radius:3px;padding:3px 8px;cursor:pointer;color:var(--ink)}
+/* tables */
+.tbl{overflow-x:auto;margin:12px 0 16px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--soft);padding:8px 12px 8px 0;border-bottom:2px solid var(--ink)}
+td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.sample{font-family:var(--display);font-weight:700}
+/* code blocks */
+.embed{background:var(--white);border:1px solid var(--line);border-radius:4px;margin:16px 0;overflow:hidden}
+.embed-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;flex-wrap:wrap}
+.embed-head h3{margin:0}
+.embed-head p{margin:2px 0 0;font-size:14px;color:var(--soft)}
+.copy{font:700 15px var(--body);background:var(--gold);color:#00311b;border:0;border-radius:2px;padding:10px 16px;cursor:pointer}
+.copy:active{transform:scale(.97)}
+.embed details summary{padding:10px 16px;border-top:1px solid var(--line);cursor:pointer;font-size:14px;color:var(--soft)}
+.embed pre{margin:0;max-height:280px;overflow:auto;background:var(--code);color:#E6EAF5;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:14px 16px;white-space:pre}
+.copied{font-size:14px;color:var(--green);font-weight:600;min-height:1.4em;padding:0 16px 10px;margin:0}
+.keep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:14px 0}
+@media (max-width:560px){.keep{grid-template-columns:1fr}}
+.keep div{background:var(--white);border:1px solid var(--line);border-radius:4px;padding:16px}
+.keep h3{margin-top:0}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+</style>
+
+<div class="page">
+<header class="top">
+  <h1>Zuidelijke Regatta in Wix</h1>
+  <p>A step-by-step guide to rebuilding the regatta site in Wix, so you can change it yourself whenever you want. Keep the preview site open next to it as your example; you can copy all the text from there.</p>
+</header>
+
+<nav class="toc" aria-label="Steps">
+  <ol>
+    <li><a href="#start">1. Start a Wix site</a></li>
+    <li><a href="#files">2. Upload your files</a></li>
+    <li><a href="#design">3. Colours and fonts</a></li>
+    <li><a href="#layout">4. Build the page</a></li>
+    <li><a href="#embeds">5. Paste the code blocks</a></li>
+    <li><a href="#phone">6. Phone view</a></li>
+    <li><a href="#language">7. Dutch and English</a></li>
+    <li><a href="#edit">8. Editing later</a></li>
+    <li><a href="#publish">9. Publish</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<section id="start">
+  <h2><span class="n">1</span>Start a Wix site</h2>
+  <ol class="steps">
+    <li>Go to wix.com and log in, or create an account for the regatta committee. A shared committee account makes handing it over to next year's committee easy.</li>
+    <li>Choose <span class="path">Create New Site</span>, pick <b>Other</b> as the site type, and start from a <b>blank template</b>. Use the regular Wix Editor, not the AI site builder.</li>
+    <li>Name the site <b>Zuidelijke Regatta</b>.</li>
+  </ol>
+  <div class="note">A free Wix site works for building and testing, but it shows a Wix banner and has a wixsite.com address. Your own domain (for example zuidelijkeregatta.nl) needs a paid Wix plan.</div>
+  <p>Wix's menu names change now and then. If a button here is called slightly differently in your editor, look for the closest match.</p>
+</section>
+
+<section id="files">
+  <h2><span class="n">2</span>Upload your files</h2>
+  <p>I've sent you a download pack (<b>zuidelijke-regatta-wix.zip</b>) in our chat. Unzip it and upload the files in Wix via <span class="path">My Uploads</span> (the media manager), or whenever Wix asks you to choose an image or video.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>File</th><th>What it is</th><th>Use it for</th></tr></thead>
+    <tbody>
+      <tr><td>logo/logo-mark.png</td><td>Logo without "powered by", transparent</td><td>Header and hero</td></tr>
+      <tr><td>logo/logo-full.png</td><td>Logo with "powered by Heineken", transparent</td><td>Footer</td></tr>
+      <tr><td>photos/crew-four.jpg</td><td>The four cheering in the yellow boat</td><td>Visitors section</td></tr>
+      <tr><td>video/landscape/</td><td>10 regatta clips, widescreen</td><td>Hero on desktop, gallery</td></tr>
+      <tr><td>video/portrait/</td><td>6 Vidar clips, upright</td><td>Hero on phones, gallery</td></tr>
+      <tr><td>embeds/</td><td>The three code blocks from step 5</td><td>Backup copy</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="design">
+  <h2><span class="n">3</span>Colours and fonts</h2>
+  <p>Set these once in <span class="path">Site Design</span> (the paint-palette icon), so every new element uses them.</p>
+  <h3>Colours</h3>
+  <div class="sw">
+    <div><i style="background:#004225"></i><span>Groen<br><code>#004225</code></span><button type="button" data-copy="#004225">Copy</button></div>
+    <div><i style="background:#DAA520"></i><span>Goud<br><code>#DAA520</code></span><button type="button" data-copy="#DAA520">Copy</button></div>
+    <div><i style="background:#2B3A67"></i><span>Blauw<br><code>#2B3A67</code></span><button type="button" data-copy="#2B3A67">Copy</button></div>
+    <div><i style="background:#FBF7EE;border-bottom:1px solid rgba(43,58,103,.16)"></i><span>Wit (warm)<br><code>#FBF7EE</code></span><button type="button" data-copy="#FBF7EE">Copy</button></div>
+  </div>
+  <p>Also useful: pure white <b>#FFFFFF</b> for text on green or blue, dark blue <b>#1D2747</b> for body text on light backgrounds, and light gold <b>#ECC45C</b> for small highlights on dark backgrounds.</p>
+  <h3>Fonts</h3>
+  <p><b>Libre Baskerville</b> (your brand font) for headings, <b>Archivo</b> for all other text. Both are Google fonts. If they aren't in Wix's font list, add them through the font menu's option to add or upload fonts; the font files are free at fonts.google.com.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Text style</th><th>Font</th><th>Size desktop / phone</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>Hero title</td><td>Libre Baskerville Bold, CAPITALS</td><td>140 / 52 px</td><td class="sample">ZUIDELIJKE</td></tr>
+      <tr><td>Section heading</td><td>Libre Baskerville Bold</td><td>60 / 36 px</td><td class="sample">Wedstrijdinfo</td></tr>
+      <tr><td>Small heading</td><td>Libre Baskerville Bold</td><td>22 / 20 px</td><td class="sample">Botenhuis open</td></tr>
+      <tr><td>Paragraph</td><td>Archivo Regular</td><td>17 / 16 px</td><td>Rugnummers ophalen…</td></tr>
+      <tr><td>Small label</td><td>Archivo Medium</td><td>14 / 13 px</td><td>Inschrijving sluit</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="layout">
+  <h2><span class="n">4</span>Build the page</h2>
+  <p>Make it one long page with <b>sections</b> (Wix calls them strips or sections), in this order. Add an <b>anchor</b> at the top of each section and point the menu items to those anchors.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Section</th><th>Background</th><th>What goes in it</th></tr></thead>
+    <tbody>
+      <tr><td><b>Header</b></td><td>Groen</td><td>logo-mark.png on the left (about 44 px high), menu on the right in white Archivo 14 px. Set it to "freeze" so it stays on screen while scrolling.</td></tr>
+      <tr><td><b>Hero</b></td><td>Video: start with 9186d40d.mp4</td><td>Full-screen section. Add a dark-green overlay at about 40% so text stays readable. Bottom left: ZUIDELIJKE in white and REGATTA in gold (hero title style), with "De roeiwedstrijd van T.S.R. Vidar, op <span class="ph">[DATUM]</span> in <span class="ph">[LOCATIE]</span>" under it. Bottom right: the countdown block from step 5.</td></tr>
+      <tr><td><b>Intro text</b></td><td>Wit (warm)</td><td>A row of gold dots, then the big sentence in Libre Baskerville 40 px: "Eén dag, één baan en een wal vol publiek…"</td></tr>
+      <tr><td><b>Wedstrijdinfo</b></td><td>Wit (warm)</td><td>Heading + intro on the left/right. Six facts in a 3×2 grid with thin lines between them (Datum, Locatie, Afstand, Inschrijving sluit, Inschrijfgeld, Organisatie). Below that: the course-map block from step 5.</td></tr>
+      <tr><td><b>Programma &amp; velden</b></td><td>Groen</td><td>Left: the timetable (times in gold). Right: the list of events (8+, 4+, 4x…) with the boat code in gold.</td></tr>
+      <tr><td><b>Bepalingen</b></td><td>Wit (warm)</td><td>The rules as a collapsible list. In Wix: add an accordion (FAQ) element, or the Wix FAQ app, and fill in the six rules.</td></tr>
+      <tr><td><b>Uitslagen</b></td><td>White</td><td>A table connected to the CMS, so you can update results quickly (see step 8).</td></tr>
+      <tr><td><b>Voor bezoekers</b></td><td>Groen</td><td>crew-four.jpg across the full width, then four columns with a thin gold line above each: Toegang, Eten &amp; drinken, Bereikbaarheid, Kijkplekken.</td></tr>
+      <tr><td><b>Media</b></td><td>Blauw</td><td>A Pro Gallery in a grid or mosaic layout with the clips. Turn on video autoplay or play on hover if your gallery has the option.</td></tr>
+      <tr><td><b>Spel</b></td><td>Dark blue #1F2B4F</td><td>Heading "Roei je eigen race", short explanation, then the game block from step 5.</td></tr>
+      <tr><td><b>Partners</b></td><td>Wit (warm)</td><td>Four boxes in a row: Heineken in a green box, the others white with a thin border. Then "Ook zichtbaar langs de baan? Word partner" linking to Contact.</td></tr>
+      <tr><td><b>Contact</b></td><td>Groen</td><td>Left: heading, text and zuidelijkeregatta@gmail.com. Right: a Wix contact form (Name, Subject, Message) with a gold button. Wix forms send submissions to your inbox, which is better than the preview's version.</td></tr>
+      <tr><td><b>Footer</b></td><td>#00311B (very dark green)</td><td>logo-full.png on the left, "Een wedstrijd van T.S.R. Vidar. © 2026 Zuidelijke Regatta" on the right.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note">Alternate the backgrounds as above (light, green, light, white, green, blue…). That rhythm, like lanes on the course, is a large part of the design.</div>
+</section>
+
+<section id="embeds">
+  <h2><span class="n">5</span>Paste the code blocks</h2>
+  <p>For each block: in the Wix Editor click <span class="path">Add Elements (+)</span> → <span class="path">Embed Code</span> → <span class="path">Embed HTML</span>. Click <span class="path">Enter Code</span>, choose <b>Code</b>, paste, and click <b>Update</b>. Then drag the block to full section width and set its height to the suggested height.</p>
+  <p>At the top of each block there's an <b>EDIT HERE</b> part. That's where you set the race date or switch the language to English (<code>"en"</code>).</p>
+  <div class="embed">
+    <div class="embed-head"><div><h3>Countdown</h3><p>Over the hero video, bottom right. Height 140 px.</p></div><button type="button" class="copy" data-copy-from="code-countdown" data-msg="msg-countdown">Copy code</button></div>
+    <p class="copied" id="msg-countdown" aria-live="polite"></p>
+    <details><summary>Show the code</summary><pre id="code-countdown">&lt;!-- Zuidelijke Regatta: countdown. Paste into Wix &gt; Embed HTML &gt; Code.
+     Change RACE_DATE and LANG below. Background is transparent: place it over the hero video. --&gt;
+&lt;!doctype html&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;display=swap&quot;&gt;
+&lt;style&gt;
+html,body{margin:0;background:transparent;color:#fff;font-family:&quot;Archivo&quot;,&quot;Helvetica Neue&quot;,Arial,sans-serif;overflow:hidden}
+.cd{padding:4px}
+.lbl{font-size:13px;opacity:.85;margin:0 0 6px}
+.row{display:flex;gap:14px}
+.u{display:flex;flex-direction:column;gap:2px;font-size:12px;opacity:.95}
+.odo{display:flex;height:1em;overflow:hidden;font-weight:700;font-size:clamp(30px,11vw,56px);line-height:1;font-variation-settings:&quot;wdth&quot; 70;font-variant-numeric:tabular-nums}
+.col{display:flex;flex-direction:column;transition:transform .7s cubic-bezier(.76,0,.24,1)}
+.col span{height:1em;display:block}
+.done{font:700 22px/1.2 &quot;Libre Baskerville&quot;,Georgia,serif;color:#ECC45C}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div class=&quot;cd&quot;&gt;&lt;p class=&quot;lbl&quot; id=&quot;lbl&quot;&gt;&lt;/p&gt;&lt;div class=&quot;row&quot; id=&quot;row&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;script&gt;
+/* ---- EDIT HERE ---- */
+var RACE_DATE = &quot;2027-05-01T09:00:00+02:00&quot;; // date and time of the first start
+var LANG = &quot;nl&quot;;                              // &quot;nl&quot; or &quot;en&quot;
+/* ------------------- */
+(function(){
+  var T={nl:{l:&quot;Tot de eerste start&quot;,u:[&quot;dagen&quot;,&quot;uur&quot;,&quot;min&quot;,&quot;sec&quot;],d:&quot;Het is wedstrijddag!&quot;},en:{l:&quot;Until the first start&quot;,u:[&quot;days&quot;,&quot;hours&quot;,&quot;min&quot;,&quot;sec&quot;],d:&quot;It&#x27;s race day!&quot;}}[LANG]||{};
+  document.getElementById(&quot;lbl&quot;).textContent=T.l;
+  var spec=[[&quot;d&quot;,3],[&quot;h&quot;,2],[&quot;m&quot;,2],[&quot;s&quot;,2]],row=document.getElementById(&quot;row&quot;),units=[];
+  spec.forEach(function(s,i){var u=document.createElement(&quot;div&quot;);u.className=&quot;u&quot;;var o=document.createElement(&quot;div&quot;);o.className=&quot;odo&quot;;var cols=[];
+    for(var k=0;k&lt;s[1];k++){var c=document.createElement(&quot;span&quot;);c.className=&quot;col&quot;;c.innerHTML=&quot;0123456789&quot;.split(&quot;&quot;).map(function(d){return&quot;&lt;span&gt;&quot;+d+&quot;&lt;/span&gt;&quot;}).join(&quot;&quot;);o.appendChild(c);cols.push(c)}
+    u.appendChild(o);u.appendChild(document.createTextNode(T.u[i]));row.appendChild(u);units.push({k:s[0],n:s[1],cols:cols});});
+  var target=new Date(RACE_DATE).getTime(),timer;
+  function tick(){var d=Math.max(0,target-Date.now());
+    if(!d){clearInterval(timer);row.innerHTML=&#x27;&lt;p class=&quot;done&quot;&gt;&#x27;+T.d+&#x27;&lt;/p&gt;&#x27;;return}
+    var v={d:Math.floor(d/864e5),h:Math.floor(d/36e5)%24,m:Math.floor(d/6e4)%60,s:Math.floor(d/1e3)%60};
+    units.forEach(function(u){var s=String(Math.min(v[u.k],Math.pow(10,u.n)-1));while(s.length&lt;u.n)s=&quot;0&quot;+s;u.cols.forEach(function(c,i){c.style.transform=&quot;translateY(-&quot;+s[i]+&quot;em)&quot;})});}
+  tick();timer=setInterval(tick,1000);
+})();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre></details>
+  </div>
+  <div class="embed">
+    <div class="embed-head"><div><h3>Course map</h3><p>In Wedstrijdinfo, under the facts. Height 360 px.</p></div><button type="button" class="copy" data-copy-from="code-course-map" data-msg="msg-course-map">Copy code</button></div>
+    <p class="copied" id="msg-course-map" aria-live="polite"></p>
+    <details><summary>Show the code</summary><pre id="code-course-map">&lt;!-- Zuidelijke Regatta: interactive course map. Paste into Wix &gt; Embed HTML &gt; Code.
+     Set LANG below. Pin texts are in PINS: edit them there. Suggested height: 360 px on desktop, 360 px on mobile. --&gt;
+&lt;!doctype html&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=Libre+Baskerville:wght@700&amp;display=swap&quot;&gt;
+&lt;style&gt;
+html,body{margin:0;background:#FBF7EE;color:#1D2747;font:400 16px/1.55 &quot;Archivo&quot;,&quot;Helvetica Neue&quot;,Arial,sans-serif}
+*{box-sizing:border-box}
+.course{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:16px;padding:4px}
+@media (max-width:700px){.course{grid-template-columns:1fr}}
+.map{position:relative;border-radius:4px;overflow:hidden;background:#004225}
+svg{display:block;width:100%;height:auto}
+.m-land{fill:#2E5B3A}.m-water{fill:#3E6FA0}.m-quay{fill:#B9B2A0}.m-trees circle{fill:#1F4A2B}
+.m-lanes line{stroke:#DAA520;stroke-width:3;stroke-dasharray:2 22;stroke-linecap:round}
+.m-start{stroke:#fff;stroke-width:4}.m-finish{stroke:#fff;stroke-width:6;stroke-dasharray:10 10}
+.m-bld{fill:#8C4A2F}.m-tent{fill:#fff}.m-crowd{fill:rgba(255,255,255,.18)}
+.m-txt{fill:#fff;font:700 15px &quot;Archivo&quot;,Arial,sans-serif;letter-spacing:.12em}
+.pins{position:absolute;inset:0}
+.pin{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;border:2px solid #fff;background:#2B3A67;color:#fff;font:700 14px/1 &quot;Archivo&quot;,Arial,sans-serif;display:grid;place-items:center;padding:0;cursor:pointer;transition:transform .25s}
+.pin:hover{transform:translate(-50%,-50%) scale(1.12)}
+.pin[aria-pressed=&quot;true&quot;]{background:#DAA520;color:#00311b;transform:translate(-50%,-50%) scale(1.18)}
+.pin[aria-pressed=&quot;true&quot;]::after{content:&quot;&quot;;position:absolute;inset:-8px;border-radius:50%;border:2px solid #DAA520;animation:ping 1.6s ease-out infinite}
+@keyframes ping{from{opacity:1;transform:scale(.8)}to{opacity:0;transform:scale(1.5)}}
+.pin:focus-visible{outline:2px solid #DAA520;outline-offset:3px}
+.panel{background:#004225;color:#fff;padding:24px;border-radius:4px;display:flex;flex-direction:column;gap:8px}
+.kick{color:#ECC45C;font-size:14px;font-weight:600;margin:0}
+h3{font:700 26px/1.2 &quot;Libre Baskerville&quot;,Georgia,serif;margin:0}
+p{margin:0}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div class=&quot;course&quot;&gt;&lt;div class=&quot;map&quot;&gt;
+&lt;svg viewBox=&quot;0 0 1000 420&quot; role=&quot;img&quot; aria-labelledby=&quot;courseTitle&quot; id=&quot;courseSvg&quot;&gt;
+          &lt;title id=&quot;courseTitle&quot;&gt;Plattegrond van de wedstrijdbaan&lt;/title&gt;
+          &lt;rect x=&quot;0&quot; y=&quot;0&quot; width=&quot;1000&quot; height=&quot;420&quot; class=&quot;m-land&quot;/&gt;
+          &lt;path d=&quot;M0 70 H1000 V300 H0 Z&quot; class=&quot;m-water&quot;/&gt;
+          &lt;g class=&quot;m-trees&quot; aria-hidden=&quot;true&quot;&gt;&lt;/g&gt;
+          &lt;g class=&quot;m-lanes&quot; aria-hidden=&quot;true&quot;&gt;&lt;/g&gt;
+          &lt;line x1=&quot;110&quot; y1=&quot;70&quot; x2=&quot;110&quot; y2=&quot;300&quot; class=&quot;m-start&quot;/&gt;
+          &lt;line x1=&quot;890&quot; y1=&quot;70&quot; x2=&quot;890&quot; y2=&quot;300&quot; class=&quot;m-finish&quot;/&gt;
+          &lt;path d=&quot;M0 300 H1000 V318 H0 Z&quot; class=&quot;m-quay&quot;/&gt;
+          &lt;rect x=&quot;40&quot; y=&quot;335&quot; width=&quot;150&quot; height=&quot;58&quot; rx=&quot;3&quot; class=&quot;m-bld&quot;/&gt;
+          &lt;rect x=&quot;760&quot; y=&quot;334&quot; width=&quot;170&quot; height=&quot;60&quot; rx=&quot;30&quot; class=&quot;m-tent&quot;/&gt;
+          &lt;rect x=&quot;905&quot; y=&quot;22&quot; width=&quot;40&quot; height=&quot;44&quot; rx=&quot;2&quot; class=&quot;m-bld&quot;/&gt;
+          &lt;path d=&quot;M330 330 H700 V392 H330 Z&quot; class=&quot;m-crowd&quot;/&gt;
+          &lt;text x=&quot;115&quot; y=&quot;60&quot; class=&quot;m-txt&quot;&gt;START&lt;/text&gt;
+          &lt;text x=&quot;895&quot; y=&quot;60&quot; class=&quot;m-txt&quot; text-anchor=&quot;end&quot;&gt;FINISH&lt;/text&gt;
+        &lt;/svg&gt;
+&lt;div class=&quot;pins&quot; id=&quot;pins&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;aside class=&quot;panel&quot; aria-live=&quot;polite&quot;&gt;&lt;p class=&quot;kick&quot; id=&quot;k&quot;&gt;&lt;/p&gt;&lt;h3 id=&quot;ti&quot;&gt;&lt;/h3&gt;&lt;p id=&quot;tx&quot;&gt;&lt;/p&gt;&lt;/aside&gt;&lt;/div&gt;
+&lt;script&gt;
+/* ---- EDIT HERE ---- */
+var LANG = &quot;nl&quot;; // &quot;nl&quot; or &quot;en&quot;
+/* ------------------- */
+(function(){
+  var PINS = [
+    { x: 11, y: 44, nl: [&quot;Start&quot;, &quot;De startlijn&quot;, &quot;Ploegen liggen hier vast aan de startpontons. Na het startsignaal gaat het in één rechte lijn naar de finish.&quot;], en: [&quot;Start&quot;, &quot;The start line&quot;, &quot;Crews are held at the start pontoons. After the signal it is one straight line to the finish.&quot;] },
+    { x: 50, y: 44, nl: [&quot;Halverwege&quot;, &quot;Tussentijd&quot;, &quot;Halverwege de baan wordt een tussentijd opgenomen. Hier zie je welke ploeg het tempo bepaalt.&quot;], en: [&quot;Halfway&quot;, &quot;Split time&quot;, &quot;A split time is taken halfway down the course. This is where you see who sets the pace.&quot;] },
+    { x: 89, y: 44, nl: [&quot;Finish&quot;, &quot;De finishlijn&quot;, &quot;De laatste meters, de eindsprint en de finishfoto. Hier wordt de uitslag bepaald.&quot;], en: [&quot;Finish&quot;, &quot;The finish line&quot;, &quot;The last metres, the final sprint and the photo finish. This is where results are decided.&quot;] },
+    { x: 92.5, y: 10.5, nl: [&quot;Jury&quot;, &quot;Jurytoren&quot;, &quot;De wedstrijdjury volgt elke race vanaf de toren bij de finish. Protesten dien je hier in.&quot;], en: [&quot;Jury&quot;, &quot;Judges&#x27; tower&quot;, &quot;The race jury follows every race from the tower at the finish. Submit protests here.&quot;] },
+    { x: 11.5, y: 86.5, nl: [&quot;Botenhuis&quot;, &quot;Botenhuis en secretariaat&quot;, &quot;Rugnummers ophalen, boten optuigen en de ploegleidersvergadering.&quot;], en: [&quot;Boathouse&quot;, &quot;Boathouse and race control&quot;, &quot;Collect bow numbers, rig boats and attend the team managers&#x27; meeting.&quot;] },
+    { x: 51.5, y: 86, nl: [&quot;Publiek&quot;, &quot;Kade voor publiek&quot;, &quot;Langs de kade sta je dicht op de baan. Hoe dichter bij de finish, hoe spannender.&quot;], en: [&quot;Spectators&quot;, &quot;Spectator quay&quot;, &quot;The quay puts you close to the course. The closer to the finish, the tighter it gets.&quot;] },
+    { x: 84.5, y: 86, nl: [&quot;Tent&quot;, &quot;Tent en terras&quot;, &quot;Eten, drinken en na de prijsuitreiking het feest. Met Heineken van de tap.&quot;], en: [&quot;Tent&quot;, &quot;Tent and terrace&quot;, &quot;Food, drinks and after the prize-giving the party. With Heineken on tap.&quot;] }
+  ];
+  var NS=&quot;http://www.w3.org/2000/svg&quot;,svg=document.querySelector(&quot;svg&quot;),lanes=svg.querySelector(&quot;.m-lanes&quot;),trees=svg.querySelector(&quot;.m-trees&quot;);
+  for(var i=1;i&lt;6;i++){var y=70+i*(230/6),l=document.createElementNS(NS,&quot;line&quot;);l.setAttribute(&quot;x1&quot;,110);l.setAttribute(&quot;x2&quot;,890);l.setAttribute(&quot;y1&quot;,y);l.setAttribute(&quot;y2&quot;,y);lanes.appendChild(l)}
+  for(var x=12;x&lt;1000;x+=26){var c=document.createElementNS(NS,&quot;circle&quot;);c.setAttribute(&quot;cx&quot;,x+((x*7)%9));c.setAttribute(&quot;cy&quot;,30+((x*13)%22));c.setAttribute(&quot;r&quot;,16+((x*3)%7));trees.appendChild(c)}
+  var sel=2,box=document.getElementById(&quot;pins&quot;);
+  PINS.forEach(function(p,i){var b=document.createElement(&quot;button&quot;);b.type=&quot;button&quot;;b.className=&quot;pin&quot;;b.textContent=i+1;b.style.left=p.x+&quot;%&quot;;b.style.top=p.y+&quot;%&quot;;b.setAttribute(&quot;aria-label&quot;,p[LANG][0]);b.onclick=function(){sel=i;render()};box.appendChild(b)});
+  function render(){var p=PINS[sel][LANG];[].forEach.call(document.querySelectorAll(&quot;.pin&quot;),function(b,i){b.setAttribute(&quot;aria-pressed&quot;,i===sel)});
+    document.getElementById(&quot;k&quot;).textContent=(sel+1)+&quot;. &quot;+p[0];document.getElementById(&quot;ti&quot;).textContent=p[1];document.getElementById(&quot;tx&quot;).textContent=p[2];}
+  render();
+})();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre></details>
+  </div>
+  <div class="embed">
+    <div class="embed-head"><div><h3>Rowing game</h3><p>In the Spel section. Height 500 px on desktop, 280 px on phones.</p></div><button type="button" class="copy" data-copy-from="code-game" data-msg="msg-game">Copy code</button></div>
+    <p class="copied" id="msg-game" aria-live="polite"></p>
+    <details><summary>Show the code</summary><pre id="code-game">&lt;!-- Zuidelijke Regatta: rowing mini game. Paste into Wix &gt; Embed HTML &gt; Code.
+     Set LANG below. Suggested height: 500 px on desktop, 280 px on mobile. --&gt;
+&lt;!doctype html&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=Libre+Baskerville:wght@700&amp;display=swap&quot;&gt;
+&lt;style&gt;
+html,body{margin:0;background:#1F2B4F;color:#fff;font:400 16px/1.5 &quot;Archivo&quot;,&quot;Helvetica Neue&quot;,Arial,sans-serif}
+*{box-sizing:border-box}
+.game{display:flex;flex-direction:column;gap:12px;padding:4px}
+canvas{width:100%;height:auto;aspect-ratio:1200/420;border-radius:4px;background:#3E6FA0;touch-action:manipulation;cursor:pointer;display:block}
+.ui{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px;gap:2px}
+.seg button{background:none;border:0;border-radius:999px;padding:7px 14px;font:500 14px &quot;Archivo&quot;,Arial,sans-serif;color:#fff;cursor:pointer}
+.seg button[aria-pressed=&quot;true&quot;]{background:#DAA520;color:#00311b}
+.btn{border:0;border-radius:2px;padding:12px 20px;font:700 16px &quot;Archivo&quot;,Arial,sans-serif;cursor:pointer}
+.go{background:#DAA520;color:#00311b}
+.stroke{background:#fff;color:#1F2B4F;min-width:130px}
+@media (hover:hover) and (pointer:fine){.stroke{display:none}}
+.best{margin:0 0 0 auto;opacity:.85;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.best{margin:0;width:100%}.stroke{flex:1}}
+button:focus-visible,canvas:focus-visible{outline:2px solid #DAA520;outline-offset:3px}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div class=&quot;game&quot;&gt;
+  &lt;canvas id=&quot;gameCanvas&quot; width=&quot;1200&quot; height=&quot;420&quot; aria-label=&quot;Roeispel&quot;&gt;&lt;/canvas&gt;
+  &lt;div class=&quot;ui&quot;&gt;
+    &lt;div class=&quot;seg&quot; role=&quot;group&quot; id=&quot;gameLevel&quot;&gt;
+      &lt;button type=&quot;button&quot; data-lv=&quot;0&quot; aria-pressed=&quot;false&quot; data-t=&quot;novice&quot;&gt;&lt;/button&gt;
+      &lt;button type=&quot;button&quot; data-lv=&quot;1&quot; aria-pressed=&quot;true&quot;&gt;Club&lt;/button&gt;
+      &lt;button type=&quot;button&quot; data-lv=&quot;2&quot; aria-pressed=&quot;false&quot; data-t=&quot;elite&quot;&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn go&quot; id=&quot;gameStart&quot; data-t=&quot;start&quot;&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn stroke&quot; id=&quot;gameStroke&quot; data-t=&quot;stroke&quot;&gt;&lt;/button&gt;
+    &lt;p class=&quot;best&quot; id=&quot;gameBest&quot;&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+/* ---- EDIT HERE ---- */
+var LANG = &quot;nl&quot;; // &quot;nl&quot; or &quot;en&quot;
+/* ------------------- */
+(function(){
+  var L={nl:{novice:&quot;Eerstejaars&quot;,elite:&quot;Wedstrijd&quot;,start:&quot;Start de race&quot;,stroke:&quot;Haal&quot;},en:{novice:&quot;Novice&quot;,elite:&quot;Elite&quot;,start:&quot;Start the race&quot;,stroke:&quot;Stroke&quot;}}[LANG];
+  [].forEach.call(document.querySelectorAll(&quot;[data-t]&quot;),function(e){e.textContent=L[e.dataset.t]});
+  var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  window.ZR={lang:function(){return LANG},t:function(o){return o[LANG]},store:store};
+})();
+&lt;/script&gt;
+&lt;script&gt;
+/* &quot;Roei je eigen race&quot;: timing-based rowing mini game */
+(function () {
+  &quot;use strict&quot;;
+  const { t, store } = window.ZR;
+  const cv = document.getElementById(&quot;gameCanvas&quot;);
+  const ctx = cv.getContext(&quot;2d&quot;);
+  const W = 1200, Hh = 420;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = Hh * dpr; ctx.scale(dpr, dpr);
+
+  const C = { gold: &quot;#DAA520&quot;, goldSoft: &quot;#ECC45C&quot;, green: &quot;#004225&quot;, blue: &quot;#2B3A67&quot;, deep: &quot;#1F2B4F&quot;, white: &quot;#FFFFFF&quot;, water1: &quot;#4A7DB0&quot;, water2: &quot;#2F5E8F&quot; };
+  const FONT = &#x27;&quot;Archivo&quot;,&quot;Helvetica Neue&quot;,Arial,sans-serif&#x27;;
+  const SERIF = &#x27;&quot;Libre Baskerville&quot;,Georgia,serif&#x27;;
+
+  const DIST = 250, I = 4.3, DRAG = 0.6, DRIVE = 0.25, PERIOD = 0.85, PX = 14;
+  const LEVELS = [{ q: 0.88, T: 0.92 }, { q: 1.04, T: 0.9 }, { q: 1.17, T: 0.86 }];
+  let level = 1;
+
+  const S = { state: &quot;idle&quot;, time: 0, cd: 0, msg: null, msgT: 0, result: null };
+  const mkBoat = () =&gt; ({ x: 0, v: 0, drive: 0, acc: 0, phase: 0, lastStroke: -1, spm: 0 });
+  let P = mkBoat(), R = mkBoat(), meter = 0, rivalClock = 0;
+
+  const TXT = {
+    ready: { nl: [&quot;Klaar?&quot;, &quot;Let op…&quot;, &quot;Af!&quot;], en: [&quot;Ready?&quot;, &quot;Attention…&quot;, &quot;Go!&quot;] },
+    perfect: { nl: &quot;Perfect!&quot;, en: &quot;Perfect!&quot; }, good: { nl: &quot;Goed&quot;, en: &quot;Good&quot; },
+    early: { nl: &quot;Te vroeg&quot;, en: &quot;Too early&quot; }, late: { nl: &quot;Te laat&quot;, en: &quot;Too late&quot; }, miss: { nl: &quot;Gemist&quot;, en: &quot;Missed&quot; },
+    toGo: { nl: &quot;nog&quot;, en: &quot;to go&quot; }, idle: { nl: &quot;Kies een niveau en start de race&quot;, en: &quot;Pick a level and start the race&quot; },
+    hint: { nl: &quot;Spatie of tik = haal&quot;, en: &quot;Space or tap = stroke&quot; },
+    win: { nl: &quot;Gewonnen!&quot;, en: &quot;You won!&quot; }, lose: { nl: &quot;Net niet&quot;, en: &quot;Just missed it&quot; },
+    again: { nl: &quot;Nog een keer? Druk op Start.&quot;, en: &quot;Again? Press Start.&quot; },
+    best: { nl: &quot;Beste tijd&quot;, en: &quot;Best time&quot; }, none: { nl: &quot;nog geen tijd&quot;, en: &quot;no time yet&quot; },
+    you: { nl: &quot;Jij&quot;, en: &quot;You&quot; }, rival: { nl: &quot;Tegenstander&quot;, en: &quot;Rival&quot; }
+  };
+
+  const fmt = s =&gt; s.toFixed(2) + &quot; s&quot;;
+  const bestKey = () =&gt; &quot;zr-best-&quot; + level;
+  function showBest() {
+    const b = parseFloat(store.get(bestKey()));
+    document.getElementById(&quot;gameBest&quot;).textContent = t(TXT.best) + &quot;: &quot; + (b ? fmt(b) : t(TXT.none));
+  }
+
+  function start() {
+    P = mkBoat(); R = mkBoat(); meter = 0; rivalClock = 0.3;
+    S.state = &quot;countdown&quot;; S.cd = 0; S.time = 0; S.msg = null; S.result = null;
+    loop.run();
+    cv.focus({ preventScroll: true });
+  }
+
+  function stroke() {
+    if (S.state === &quot;idle&quot; || S.state === &quot;done&quot;) { start(); return; }
+    if (S.state !== &quot;race&quot;) return;
+    let q, m;
+    if (meter &lt; 0.45) { q = 0.15; m = TXT.early; }
+    else if (meter &lt; 0.78) { q = 0.6; m = TXT.good; }
+    else if (meter &lt;= 1.0) { q = meter &gt; 0.85 &amp;&amp; meter &lt; 0.97 ? 1.1 : 1.0; m = q &gt; 1 ? TXT.perfect : TXT.good; }
+    else { q = Math.max(0.45, 1 - (meter - 1) * 2); m = TXT.late; }
+    applyStroke(P, q);
+    meter = 0; flash(m);
+  }
+  function applyStroke(b, q) {
+    b.drive = DRIVE; b.acc = (q * I) / DRIVE; b.phase = 0;
+    if (b.lastStroke &gt;= 0) b.spm = Math.round(60 / Math.max(0.3, S.time - b.lastStroke));
+    b.lastStroke = S.time;
+  }
+  function flash(m) { S.msg = m; S.msgT = 0.7; }
+
+  function stepBoat(b, dt) {
+    if (b.drive &gt; 0) { const d = Math.min(dt, b.drive); b.v += b.acc * d; b.drive -= d; }
+    b.v -= DRAG * b.v * dt;
+    b.x += b.v * dt;
+    b.phase += dt;
+  }
+
+  function update(dt) {
+    if (S.state === &quot;countdown&quot;) {
+      S.cd += dt;
+      if (S.cd &gt;= 2.4) { S.state = &quot;race&quot;; flash({ nl: TXT.ready.nl[2], en: TXT.ready.en[2] }); }
+      return;
+    }
+    if (S.state !== &quot;race&quot;) return;
+    S.time += dt;
+    meter += dt / PERIOD;
+    if (meter &gt; 1.3) { meter = 0; flash(TXT.miss); }
+    // rival rows on its own clock with a little noise
+    const L = LEVELS[level];
+    rivalClock -= dt;
+    if (rivalClock &lt;= 0) { applyStroke(R, L.q * (0.95 + Math.random() * 0.1)); rivalClock = L.T * (0.96 + Math.random() * 0.08); }
+    stepBoat(P, dt); stepBoat(R, dt);
+    if (S.msgT &gt; 0) S.msgT -= dt;
+    if (P.x &gt;= DIST || R.x &gt;= DIST) finish();
+  }
+
+  function finish() {
+    // interpolate exact finish times
+    const tp = S.time - Math.max(0, P.x - DIST) / Math.max(0.1, P.v);
+    const tr = S.time - Math.max(0, R.x - DIST) / Math.max(0.1, R.v);
+    const pDone = P.x &gt;= DIST, rDone = R.x &gt;= DIST;
+    const won = pDone &amp;&amp; (!rDone || tp &lt;= tr);
+    // if the rival finished first, estimate the player&#x27;s time at current pace
+    const myTime = pDone ? tp : S.time + (DIST - P.x) / Math.max(0.5, P.v);
+    S.result = { won, time: myTime, margin: Math.abs((pDone ? tp : myTime) - (rDone ? tr : S.time + (DIST - R.x) / Math.max(0.5, R.v))) };
+    if (won) {
+      const b = parseFloat(store.get(bestKey()));
+      if (!b || myTime &lt; b) store.set(bestKey(), myTime.toFixed(2));
+      showBest();
+    }
+    S.state = &quot;done&quot;;
+  }
+
+  /* ---------- drawing ---------- */
+  function drawWater(cam) {
+    const g = ctx.createLinearGradient(0, 0, 0, Hh);
+    g.addColorStop(0, C.water1); g.addColorStop(1, C.water2);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, Hh);
+    // bank with trees at the top
+    ctx.fillStyle = &quot;#2E5B3A&quot;; ctx.fillRect(0, 0, W, 46);
+    ctx.fillStyle = &quot;#1F4A2B&quot;;
+    const off = (cam * PX * 0.6) % 60;
+    for (let x = -60; x &lt; W + 60; x += 60) { ctx.beginPath(); ctx.arc(x - off, 30, 26, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(x - off + 30, 22, 20, 0, 7); ctx.fill(); }
+    // ripples
+    ctx.strokeStyle = &quot;rgba(255,255,255,.08)&quot;; ctx.lineWidth = 2;
+    for (let i = 0; i &lt; 26; i++) {
+      const x = ((i * 173 - cam * PX) % (W + 200) + W + 200) % (W + 200) - 100, y = 70 + ((i * 97) % 330);
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + 20, y - 4, x + 40, y); ctx.stroke();
+    }
+    // lane buoys every 4 m
+    ctx.fillStyle = C.gold;
+    [96, 220, 344].forEach(y =&gt; {
+      const start = Math.floor((cam - 30) / 4) * 4;
+      for (let m = start; m &lt; cam + 100; m += 4) { const sx = toX(m, cam); ctx.beginPath(); ctx.arc(sx, y, 4, 0, 7); ctx.fill(); }
+    });
+    // distance markers
+    ctx.font = &quot;700 16px &quot; + FONT; ctx.textAlign = &quot;center&quot;;
+    for (let m = 0; m &lt;= DIST; m += 50) {
+      const sx = toX(m, cam);
+      if (sx &lt; -50 || sx &gt; W + 50) continue;
+      if (m === DIST) {
+        for (let y = 56; y &lt; Hh; y += 16) { ctx.fillStyle = ((y / 16) | 0) % 2 ? C.white : C.deep; ctx.fillRect(sx - 4, y, 8, 16); }
+        ctx.fillStyle = C.white; ctx.fillText(&quot;FINISH&quot;, sx, 70);
+      } else {
+        ctx.fillStyle = &quot;rgba(255,255,255,.55)&quot;; ctx.fillRect(sx - 1, 56, 2, Hh - 56);
+        ctx.fillStyle = C.white; ctx.fillText(m === 0 ? &quot;START&quot; : m + &quot; m&quot;, sx, 70);
+      }
+    }
+  }
+  const toX = (m, cam) =&gt; 330 + (m - cam) * PX;
+
+  function drawBoat(b, y, cam, hull, suit, label) {
+    const len = 13 * PX, bow = toX(b.x, cam), stern = bow - len;
+    ctx.save();
+    // wake
+    ctx.strokeStyle = &quot;rgba(255,255,255,.35)&quot;; ctx.lineWidth = 2;
+    const wl = Math.min(140, b.v * 14);
+    ctx.beginPath(); ctx.moveTo(stern, y - 6); ctx.lineTo(stern - wl, y - 14); ctx.moveTo(stern, y + 6); ctx.lineTo(stern - wl, y + 14); ctx.stroke();
+    // oars: drive sweeps them back, recovery brings them forward
+    const cyc = Math.min(1, b.phase / 0.9);
+    const ang = cyc &lt; DRIVE / 0.9 ? -0.7 + 1.4 * (cyc / (DRIVE / 0.9)) : 0.7 - 1.4 * ((cyc - DRIVE / 0.9) / (1 - DRIVE / 0.9));
+    ctx.strokeStyle = C.deep; ctx.lineWidth = 3;
+    for (let i = 0; i &lt; 4; i++) {
+      const rx = stern + len * (0.22 + i * 0.16), side = i % 2 ? 1 : -1, ln = 58;
+      ctx.beginPath(); ctx.moveTo(rx, y);
+      const ex = rx - Math.sin(ang) * ln, ey = y + side * Math.cos(ang) * ln;
+      ctx.lineTo(ex, ey); ctx.stroke();
+      ctx.fillStyle = C.gold; ctx.fillRect(ex - 5, ey - 3, 10, 6);
+    }
+    // hull
+    ctx.fillStyle = hull;
+    ctx.beginPath(); ctx.moveTo(bow, y); ctx.quadraticCurveTo(bow - len * 0.3, y - 10, stern + 8, y - 8); ctx.lineTo(stern, y); ctx.lineTo(stern + 8, y + 8); ctx.quadraticCurveTo(bow - len * 0.3, y + 10, bow, y); ctx.fill();
+    // rowers + cox
+    for (let i = 0; i &lt; 4; i++) {
+      const rx = stern + len * (0.22 + i * 0.16) - Math.sin(ang) * 6;
+      ctx.fillStyle = suit; ctx.beginPath(); ctx.ellipse(rx, y, 9, 7, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = &quot;#E8C4A8&quot;; ctx.beginPath(); ctx.arc(rx + 2, y, 4.5, 0, 7); ctx.fill();
+    }
+    ctx.fillStyle = suit; ctx.beginPath(); ctx.arc(stern + 14, y, 6, 0, 7); ctx.fill();
+    // label
+    ctx.font = &quot;600 14px &quot; + FONT; ctx.textAlign = &quot;left&quot;; ctx.fillStyle = C.white;
+    ctx.fillText(label, Math.max(12, stern), y - 36);
+    ctx.restore();
+  }
+
+  function drawHud() {
+    // panel
+    ctx.fillStyle = &quot;rgba(31,43,79,.82)&quot;; ctx.fillRect(16, 60, 230, 94);
+    ctx.fillStyle = C.white; ctx.textAlign = &quot;left&quot;;
+    ctx.font = &quot;700 34px &quot; + FONT; ctx.fillText(S.time.toFixed(1) + &quot; s&quot;, 30, 100);
+    ctx.font = &quot;500 15px &quot; + FONT;
+    ctx.fillText(Math.max(0, DIST - P.x).toFixed(0) + &quot; m &quot; + t(TXT.toGo) + &quot;   &quot; + (P.spm || 0) + &quot; spm&quot;, 30, 126);
+    ctx.fillText((P.v * 3.6).toFixed(1) + &quot; km/h&quot;, 30, 145);
+    // stroke meter
+    const mx = W / 2 - 220, my = Hh - 46, mw = 440, mh = 18;
+    ctx.fillStyle = &quot;rgba(31,43,79,.82)&quot;; ctx.fillRect(mx - 12, my - 30, mw + 24, mh + 44);
+    ctx.fillStyle = &quot;rgba(255,255,255,.25)&quot;; ctx.fillRect(mx, my, mw, mh);
+    const sc = mw / 1.3;
+    ctx.fillStyle = C.gold; ctx.fillRect(mx + 0.78 * sc, my, 0.22 * sc, mh);
+    ctx.fillStyle = C.goldSoft; ctx.fillRect(mx + 0.85 * sc, my, 0.12 * sc, mh);
+    ctx.fillStyle = C.white; ctx.fillRect(mx + Math.min(1.3, meter) * sc - 2, my - 6, 4, mh + 12);
+    ctx.font = &quot;500 13px &quot; + FONT; ctx.textAlign = &quot;left&quot;; ctx.fillText(t(TXT.hint), mx, my - 10);
+    if (S.msg &amp;&amp; S.msgT &gt; 0) {
+      ctx.textAlign = &quot;right&quot;; ctx.font = &quot;700 16px &quot; + FONT; ctx.fillStyle = S.msg === TXT.perfect ? C.goldSoft : C.white;
+      ctx.fillText(t(S.msg), mx + mw, my - 10);
+    }
+  }
+
+  // marker for the rival when it is off screen
+  function drawGap(cam) {
+    const sx = toX(R.x, cam), gap = R.x - P.x;
+    if (sx &gt; 40 &amp;&amp; sx - 13 * PX &lt; W - 40) return;
+    const ahead = sx &gt;= W - 40, x = ahead ? W - 24 : 24, y = 158;
+    ctx.fillStyle = C.white; ctx.beginPath();
+    ctx.moveTo(x + (ahead ? 12 : -12), y); ctx.lineTo(x, y - 10); ctx.lineTo(x, y + 10); ctx.fill();
+    ctx.font = &quot;700 16px &quot; + FONT; ctx.textAlign = ahead ? &quot;right&quot; : &quot;left&quot;;
+    ctx.fillText(t(TXT.rival) + &quot; &quot; + (gap &gt; 0 ? &quot;+&quot; : &quot;−&quot;) + Math.abs(gap).toFixed(0) + &quot; m&quot;, ahead ? x - 8 : x + 8, y + 6);
+  }
+
+  function banner(lines, sub) {
+    ctx.fillStyle = &quot;rgba(0,49,27,.78)&quot;; ctx.fillRect(0, Hh / 2 - 70, W, 140);
+    ctx.textAlign = &quot;center&quot;; ctx.fillStyle = C.white;
+    ctx.font = &quot;700 44px &quot; + SERIF; ctx.fillText(lines, W / 2, Hh / 2 + 4);
+    if (sub) { ctx.font = &quot;500 18px &quot; + FONT; ctx.fillStyle = C.goldSoft; ctx.fillText(sub, W / 2, Hh / 2 + 40); }
+  }
+
+  function draw() {
+    const cam = Math.max(P.x, 0);
+    drawWater(cam);
+    drawBoat(R, 158, cam, C.white, C.blue, t(TXT.rival));
+    drawBoat(P, 282, cam, C.gold, C.green, t(TXT.you));
+    if (S.state === &quot;race&quot; || S.state === &quot;countdown&quot;) { drawHud(); drawGap(cam); }
+    if (S.state === &quot;idle&quot;) banner(t(TXT.idle), t(TXT.hint));
+    if (S.state === &quot;countdown&quot;) banner(t(TXT.ready)[Math.min(2, Math.floor(S.cd / 0.8))]);
+    if (S.state === &quot;done&quot;) {
+      const r = S.result;
+      banner((r.won ? t(TXT.win) : t(TXT.lose)) + &quot;  &quot; + fmt(r.time), (r.won ? &quot;+&quot; : &quot;−&quot;) + r.margin.toFixed(2) + &quot; s.  &quot; + t(TXT.again));
+    }
+  }
+
+  const loop = {
+    on: false, last: 0,
+    run() { if (this.on) return; this.on = true; this.last = performance.now(); requestAnimationFrame(this.frame); },
+    frame: (now) =&gt; {
+      const dt = Math.min(0.05, (now - loop.last) / 1000); loop.last = now;
+      update(dt); draw();
+      if (S.state === &quot;race&quot; || S.state === &quot;countdown&quot;) requestAnimationFrame(loop.frame); else loop.on = false;
+    }
+  };
+
+  /* ---------- input ---------- */
+  cv.tabIndex = 0;
+  cv.addEventListener(&quot;pointerdown&quot;, e =&gt; { e.preventDefault(); stroke(); });
+  document.getElementById(&quot;gameStroke&quot;).addEventListener(&quot;pointerdown&quot;, e =&gt; { e.preventDefault(); stroke(); });
+  document.getElementById(&quot;gameStart&quot;).addEventListener(&quot;click&quot;, start);
+  addEventListener(&quot;keydown&quot;, e =&gt; {
+    if (e.code !== &quot;Space&quot; &amp;&amp; e.key !== &quot; &quot;) return;
+    const tag = (document.activeElement &amp;&amp; document.activeElement.tagName) || &quot;&quot;;
+    if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+    if (S.state === &quot;race&quot; || S.state === &quot;countdown&quot; || document.activeElement === cv) {
+      e.preventDefault(); if (!e.repeat) stroke();
+    }
+  });
+  document.querySelectorAll(&quot;#gameLevel button&quot;).forEach(b =&gt; b.addEventListener(&quot;click&quot;, () =&gt; {
+    level = +b.dataset.lv;
+    document.querySelectorAll(&quot;#gameLevel button&quot;).forEach(x =&gt; x.setAttribute(&quot;aria-pressed&quot;, x === b));
+    showBest(); if (S.state !== &quot;race&quot; &amp;&amp; S.state !== &quot;countdown&quot;) { S.state = &quot;idle&quot;; P = mkBoat(); R = mkBoat(); draw(); }
+  }));
+  document.addEventListener(&quot;langchange&quot;, () =&gt; { showBest(); if (!loop.on) draw(); });
+
+  showBest();
+  draw();
+  if (document.fonts) document.fonts.ready.then(() =&gt; { if (!loop.on) draw(); });
+})();
+
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</pre></details>
+  </div>
+  <div class="note">Wix doesn't make embedded blocks grow automatically. If something is cut off, make the block taller. On phones, set the height separately in the mobile editor (step 6).</div>
+</section>
+
+<section id="phone">
+  <h2><span class="n">6</span>Phone view</h2>
+  <p>Switch to the mobile editor with the phone icon at the top of the Wix Editor.</p>
+  <ul>
+    <li><b>Hero video on phones:</b> the widescreen clip gets cropped a lot on a phone. Make a second hero section with a portrait clip (start with v-drone.mp4) as background, hide it on desktop, and hide the desktop hero on mobile.</li>
+    <li><b>Text sizes:</b> check the phone sizes from the table in step 3.</li>
+    <li><b>Code blocks:</b> countdown 140 px, course map 360 px, game 280 px high.</li>
+    <li><b>Grids:</b> the facts, visitor columns and partners go to one or two columns. Drag them under each other where Wix doesn't do it for you.</li>
+  </ul>
+</section>
+
+<section id="language">
+  <h2><span class="n">7</span>Dutch and English</h2>
+  <p>Turn on <b>Wix Multilingual</b> in the site settings. Choose Dutch as the main language and add English. Wix adds a language switcher for the header, and you type the English version of each text in the translation view; the English texts are on the preview site (tap EN).</p>
+  <p>The code blocks don't follow Wix's language switch. For the English page, open each block and set <code>LANG = "en"</code>.</p>
+</section>
+
+<section id="edit">
+  <h2><span class="n">8</span>Editing later</h2>
+  <p>Most changes are just clicking on text and typing. For things that change often, use the Wix CMS so you edit a simple list instead of the page itself:</p>
+  <ul>
+    <li><b>Results:</b> create a CMS collection "Uitslagen" with the fields Veld, Ronde, Plaats, Baan, Ploeg, Tussentijd, Eindtijd, Verschil. Add a Table element and connect it to the collection. On race day you only add rows; that also works from the Wix app on your phone.</li>
+    <li><b>Programme and events:</b> optional, the same way, with a Repeater connected to a collection "Programma".</li>
+    <li><b>Countdown date:</b> open the countdown block and change <code>RACE_DATE</code>.</li>
+    <li><b>Map texts:</b> open the course-map block and change the texts in <code>PINS</code>.</li>
+  </ul>
+</section>
+
+<section id="publish">
+  <h2><span class="n">9</span>Publish</h2>
+  <ol class="steps">
+    <li>Click <b>Preview</b> and check desktop and phone.</li>
+    <li>Fill in every placeholder in gold italics on the preview site: <span class="ph">[DATUM]</span>, <span class="ph">[LOCATIE]</span>, <span class="ph">[AFSTAND]</span>, <span class="ph">[DEADLINE]</span>, <span class="ph">[BEDRAG]</span>, <span class="ph">[ADRES]</span>, <span class="ph">[PARTNER]</span>.</li>
+    <li>Click <b>Publish</b>. To use your own domain, pick a Wix plan and connect the domain.</li>
+  </ol>
+  <h3>What you have, compared with the preview</h3>
+  <div class="keep">
+    <div><h3>Same as the preview</h3><p>Colours, fonts, section order, all texts, video hero, gallery, countdown, course map, rowing game, NL/EN.</p></div>
+    <div><h3>Different in Wix</h3><p>No logo-mask intro, the intro sentence doesn't light up while scrolling, and the gallery clips depend on what Wix's gallery supports. In return you can edit everything yourself.</p></div>
+  </div>
+</section>
+</main>
+</div>
+
+<script>
+document.querySelectorAll("[data-copy],[data-copy-from]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var src=b.dataset.copyFrom?document.getElementById(b.dataset.copyFrom):null;
+    var text=src?src.textContent:b.dataset.copy;
+    var msg=b.dataset.msg?document.getElementById(b.dataset.msg):null;
+    function ok(){ if(msg) msg.textContent="Copied. Paste it into Wix's Embed HTML > Code."; else { var o=b.textContent; b.textContent="Copied"; setTimeout(function(){b.textContent=o},1400);} }
+    function fail(){
+      if(src){ var d=src.closest("details"); if(d) d.open=true; var r=document.createRange(); r.selectNodeContents(src); var s=getSelection(); s.removeAllRanges(); s.addRange(r); }
+      if(msg) msg.textContent="Copying was blocked here. The code is now selected: copy it with your device's Copy.";
+    }
+    try{ navigator.clipboard.writeText(text).then(ok,fail);}catch(e){fail()}
+  });
+});
+</script>

@@ -1,0 +1,37 @@
+<!-- Zuidelijke Regatta: countdown. Paste into Wix > Embed HTML > Code.
+     Change RACE_DATE and LANG below. Background is transparent: place it over the hero video. -->
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<style>
+html,body{margin:0;background:transparent;color:#fff;font-family:"Archivo","Helvetica Neue",Arial,sans-serif;overflow:hidden}
+.cd{padding:4px}
+.lbl{font-size:13px;opacity:.85;margin:0 0 6px}
+.row{display:flex;gap:14px}
+.u{display:flex;flex-direction:column;gap:2px;font-size:12px;opacity:.95}
+.odo{display:flex;height:1em;overflow:hidden;font-weight:700;font-size:clamp(30px,11vw,56px);line-height:1;font-variation-settings:"wdth" 70;font-variant-numeric:tabular-nums}
+.col{display:flex;flex-direction:column;transition:transform .7s cubic-bezier(.76,0,.24,1)}
+.col span{height:1em;display:block}
+.done{font:700 22px/1.2 "Libre Baskerville",Georgia,serif;color:#ECC45C}
+</style></head><body>
+<div class="cd"><p class="lbl" id="lbl"></p><div class="row" id="row"></div></div>
+<script>
+/* ---- EDIT HERE ---- */
+var RACE_DATE = "2027-05-01T09:00:00+02:00"; // date and time of the first start
+var LANG = "nl";                              // "nl" or "en"
+/* ------------------- */
+(function(){
+  var T={nl:{l:"Tot de eerste start",u:["dagen","uur","min","sec"],d:"Het is wedstrijddag!"},en:{l:"Until the first start",u:["days","hours","min","sec"],d:"It's race day!"}}[LANG]||{};
+  document.getElementById("lbl").textContent=T.l;
+  var spec=[["d",3],["h",2],["m",2],["s",2]],row=document.getElementById("row"),units=[];
+  spec.forEach(function(s,i){var u=document.createElement("div");u.className="u";var o=document.createElement("div");o.className="odo";var cols=[];
+    for(var k=0;k<s[1];k++){var c=document.createElement("span");c.className="col";c.innerHTML="0123456789".split("").map(function(d){return"<span>"+d+"</span>"}).join("");o.appendChild(c);cols.push(c)}
+    u.appendChild(o);u.appendChild(document.createTextNode(T.u[i]));row.appendChild(u);units.push({k:s[0],n:s[1],cols:cols});});
+  var target=new Date(RACE_DATE).getTime(),timer;
+  function tick(){var d=Math.max(0,target-Date.now());
+    if(!d){clearInterval(timer);row.innerHTML='<p class="done">'+T.d+'</p>';return}
+    var v={d:Math.floor(d/864e5),h:Math.floor(d/36e5)%24,m:Math.floor(d/6e4)%60,s:Math.floor(d/1e3)%60};
+    units.forEach(function(u){var s=String(Math.min(v[u.k],Math.pow(10,u.n)-1));while(s.length<u.n)s="0"+s;u.cols.forEach(function(c,i){c.style.transform="translateY(-"+s[i]+"em)"})});}
+  tick();timer=setInterval(tick,1000);
+})();
+</script></body></html>
