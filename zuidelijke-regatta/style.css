@@ -1,0 +1,16 @@
+/*
+Theme Name: Zuidelijke Regatta
+Theme URI: https://zuidelijkeregatta.tsr-vidar.nl/
+Author: Zuidelijke Regatta-bestuur, T.S.R. Vidar
+Description: Blokthema voor de Zuidelijke Regatta, de studentenroeiwedstrijd van T.S.R. Vidar op de Watersportbaan Tilburg. Met beeldvullende video, countdown, korte clips en het roeispel 'Sprint naar de finish'. Alle teksten, media en wedstrijdgegevens zijn te beheren in de standaard WordPress-editor en onder Dashboard → Zuidelijke Regatta.
+Version: 1.1.0
+Requires at least: 6.6
+Tested up to: 7.1
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: zuidelijke-regatta
+Tags: full-site-editing, block-patterns, custom-colors, sports
+*/
+
+/* De opmaak staat in theme.json en assets/css/site.css. */

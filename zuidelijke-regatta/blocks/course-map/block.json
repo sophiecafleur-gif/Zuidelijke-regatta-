@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "zr/course-map",
+	"title": "Kaart van de baan",
+	"category": "widgets",
+	"icon": "location-alt",
+	"description": "Getekende, aanklikbare kaart van het Wilhelminakanaal met start, finish, vlotten, zandpad, bus en parkeren.",
+	"keywords": [ "kaart", "baan", "plattegrond", "locatie" ],
+	"textdomain": "zuidelijke-regatta",
+	"supports": { "html": false, "anchor": true, "align": [ "wide", "full" ] },
+	"editorScript": "zr-blocks-editor",
+	"viewScript": "zr-effects",
+	"render": "file:./render.php"
+}

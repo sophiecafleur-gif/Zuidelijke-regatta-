@@ -1,0 +1,73 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "zr/hero",
+	"title": "Openingsvideo",
+	"category": "media",
+	"icon": "video-alt3",
+	"description": "Beeldvullende achtergrondvideo met titel, datum en knop. Video's en startbeelden kies je in de zijbalk.",
+	"keywords": [
+		"video",
+		"hero",
+		"regatta",
+		"opening"
+	],
+	"textdomain": "zuidelijke-regatta",
+	"attributes": {
+		"videoDesktop": {
+			"type": "string",
+			"default": ""
+		},
+		"videoDesktopId": {
+			"type": "number",
+			"default": 0
+		},
+		"videoMobile": {
+			"type": "string",
+			"default": ""
+		},
+		"videoMobileId": {
+			"type": "number",
+			"default": 0
+		},
+		"posterDesktop": {
+			"type": "string",
+			"default": ""
+		},
+		"posterDesktopId": {
+			"type": "number",
+			"default": 0
+		},
+		"posterMobile": {
+			"type": "string",
+			"default": ""
+		},
+		"posterMobileId": {
+			"type": "number",
+			"default": 0
+		},
+		"mobilePosition": {
+			"type": "string",
+			"default": "62% 50%"
+		},
+		"intro": {
+			"type": "boolean",
+			"default": true
+		},
+		"introText": {
+			"type": "string",
+			"default": "T.S.R. Vidar presenteert"
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"full"
+		],
+		"multiple": false
+	},
+	"editorScript": "zr-blocks-editor",
+	"viewScript": "zr-media",
+	"render": "file:./render.php"
+}
