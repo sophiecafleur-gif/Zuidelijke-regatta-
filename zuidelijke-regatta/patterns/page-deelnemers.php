@@ -7,8 +7,6 @@
  */
 $zr_out = array();
 
-$zr_out[] = zr_intro( 'Alles wat roeiers, stuurtjes en coaches nodig hebben voor de Zuidelijke Regatta. Begin bovenaan: die informatie geldt voor iedereen.' );
-
 $zr_out[] = zr_rows(
 	'Voor alle deelnemers',
 	array(

@@ -7,9 +7,6 @@
  */
 $zr_out = array();
 
-$zr_out[] = zr_intro( 'Nog nooit bij een roeiwedstrijd geweest? Geen probleem. Hier lees je wanneer je het beste komt, waar je je ploeg goed ziet en wat er op het terrein geregeld is.' );
-
-$zr_out[] = zr_bleed( 'IMG_8896.jpg', 'Supporters in roeikleding en gewone kleren staan onder groene parasols aan de waterkant en schreeuwen hun ploeg aan.');
 
 $zr_out[] = zr_rows(
 	'Je bezoek',

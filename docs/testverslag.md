@@ -120,3 +120,10 @@ Verder:
 | Introductie onder de kop gecentreerd op wit | ✅ |
 | Groene lopende band verwijderd | ✅ |
 | Alle blokken geldig in de editor; statische site: spel, instellingen, kaart, openingsscherm, geen horizontale scroll | ✅ |
+
+## Update: eenvoudige paginakop (30-11-2026)
+| Test | Resultaat |
+|---|---|
+| Paginakop: grote groene titel op wit, korte zin en datum, brede foto eronder (4 subpagina's), desktop en telefoon | ✅ |
+| Lange intro-alinea onder de kop en dubbele foto verwijderd | ✅ |
+| Alle blokken geldig in de editor; statische site: spel, instellingen, kaart, openingsscherm, geen horizontale scroll | ✅ |

@@ -7,8 +7,6 @@
  */
 $zr_out = array();
 
-$zr_out[] = zr_bleed( 'IMG_8894.jpg', 'Zicht over de Watersportbaan richting de rode ophaalbrug, met bomen aan beide oevers en boten in de verte.' );
-
 $zr_out[] = '<!-- wp:group {"align":"wide","className":"zr-section zr-band is-white","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide zr-section zr-band is-white"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"var:preset|spacing|50"}}}} -->
 <div class="wp-block-columns"><!-- wp:column {"width":"45%","className":"zr-address"} -->

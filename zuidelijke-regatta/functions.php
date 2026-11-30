@@ -133,16 +133,16 @@ add_action(
 );
 
 /**
- * Clips per subpagina: beeldvullend achter de grote titel in de paginakop.
+ * Paginakop per subpagina: grote groene titel, korte zin en datum, daaronder een brede foto.
  */
-function zr_page_clip( $slug ) {
-	$clips = array(
-		'wedstrijd'  => array( 'clip-wedstrijd.mp4', 'clip-wedstrijd.jpg', '50% 40%', 'Twee dagen <em>boord aan boord</em>' ),
-		'deelnemers' => array( 'clip-deelnemers.mp4', 'clip-deelnemers.jpg', '50% 45%', 'Alles voor <em>roeiers, stuurtjes</em> en coaches' ),
-		'bezoekers'  => array( 'clip-publiek.mp4', 'clip-publiek.jpg', '50% 50%', 'Langs de kant, <em>midden in de race</em>' ),
-		'locatie'    => array( 'hero-desktop.mp4', 'IMG_8894.jpg', '50% 55%', 'Zo vind je <em>de Watersportbaan</em>' ),
+function zr_page_top( $slug ) {
+	$tops = array(
+		'wedstrijd'  => array( 'IMG_8895.jpg', '50% 55%', 'Twee dagen boord aan boord racen op de Watersportbaan, van eerstejaars tot ervaren wedstrijdploegen.' ),
+		'deelnemers' => array( 'IMG_8761.jpg', '50% 38%', 'Alles wat roeiers, stuurtjes en coaches nodig hebben voor het wedstrijdweekend.' ),
+		'bezoekers'  => array( 'IMG_8896.jpg', '50% 40%', 'Nog nooit bij een roeiwedstrijd geweest? Zo haal je het meeste uit je dag langs de baan.' ),
+		'locatie'    => array( 'IMG_8894.jpg', '50% 60%', 'Adres, route en alles over de weg naar de Watersportbaan.' ),
 	);
-	return isset( $clips[ $slug ] ) ? $clips[ $slug ] : null;
+	return isset( $tops[ $slug ] ) ? $tops[ $slug ] : null;
 }
 
 add_filter(
@@ -150,9 +150,8 @@ add_filter(
 	function ( $classes ) {
 		if ( is_page() && ! is_front_page() ) {
 			$post = get_queried_object();
-			if ( $post instanceof WP_Post && zr_page_clip( $post->post_name ) ) {
-				$classes[] = 'zr-has-hero';
-				$classes[] = 'zr-has-pagehero';
+			if ( $post instanceof WP_Post && zr_page_top( $post->post_name ) ) {
+				$classes[] = 'zr-has-pagetop';
 			}
 		}
 		return $classes;
@@ -166,22 +165,17 @@ add_filter(
 			return $html;
 		}
 		$post = get_queried_object();
-		$clip = $post instanceof WP_Post ? zr_page_clip( $post->post_name ) : null;
-		if ( ! $clip ) {
+		$top  = $post instanceof WP_Post ? zr_page_top( $post->post_name ) : null;
+		if ( ! $top ) {
 			return $html;
 		}
-		$media = sprintf(
-			'<div class="zr-pagehero__media" aria-hidden="true"><img src="%1$s" alt="" style="object-position:%3$s" fetchpriority="high"><video muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" data-src="%2$s" style="object-position:%3$s"></video><span class="zr-pagehero__shade"></span></div>',
-			esc_url( zr_media_url( $clip[1] ) ),
-			esc_url( zr_media_url( $clip[0] ) ),
-			esc_attr( $clip[2] )
-		);
-		$headline = wp_kses( $clip[3], array( 'em' => array() ) );
-		return $media . sprintf(
-			'<div class="zr-pagehero__inner"><div class="zr-pagehero__text"><p class="zr-pagehero__label">%1$s</p><h1 class="zr-pagehero__title">%2$s</h1></div><p class="zr-pagehero__meta zr-event-info" data-zr-info="dates-location" data-zr-prefix="">%3$s</p></div>',
+		return sprintf(
+			'<div class="zr-pagetop"><div class="zr-pagetop__text"><p class="zr-pagetop__label">Zuidelijke Regatta</p><h1 class="zr-pagetop__title">%1$s</h1></div><div class="zr-pagetop__aside"><p class="zr-pagetop__lead">%2$s</p><p class="zr-pagetop__meta zr-event-info" data-zr-info="dates-location" data-zr-prefix="">%3$s</p></div></div><figure class="zr-pagetop__photo"><img src="%4$s" alt="" style="object-position:%5$s" fetchpriority="high"></figure>',
 			esc_html( get_the_title( $post ) ),
-			$headline,
-			esc_html( zr_format_dates() . ' · ' . zr_event()['location_name'] )
+			esc_html( $top[2] ),
+			esc_html( zr_format_dates() . ' · ' . zr_event()['location_name'] ),
+			esc_url( zr_media_url( $top[0] ) ),
+			esc_attr( $top[1] )
 		);
 	}
 );

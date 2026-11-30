@@ -7,9 +7,6 @@
  */
 $zr_out = array();
 
-$zr_out[] = zr_intro( 'De Zuidelijke Regatta is de studentenroeiwedstrijd van T.S.R. Vidar op de Watersportbaan Tilburg. Twee dagen lang roeien ploegen uit het hele land boord-aan-boord over de Watersportbaan, van eerstejaars in hun eerste seizoen tot ervaren wedstrijdploegen.' );
-
-$zr_out[] = zr_bleed( 'IMG_8895.jpg', 'Vier ploegen roeien naast elkaar over de Watersportbaan, gevolgd door een juryboot, met een rij hoge bomen op de oever.');
 
 $zr_out[] = zr_rows(
 	'Zo is het weekend opgebouwd',

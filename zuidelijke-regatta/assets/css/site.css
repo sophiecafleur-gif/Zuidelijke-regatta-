@@ -759,3 +759,36 @@ header.is-stuck .zr-progress { opacity: 1; }
 /* Geen lopende band meer */
 .zr-marquee { display: none; }
 .zr-has-pagehero .zr-pagehead { overflow: visible; box-shadow: 0 0 0 100vmax #0e0f0e; background: #0e0f0e; }
+
+/* =========================================================================
+   Versie 1.5: eenvoudige paginakop: grote groene titel op wit, korte zin, brede foto eronder
+   ========================================================================= */
+body.zr-has-pagetop .zr-header { background: var(--zr-green); color: #fff; }
+body.zr-has-pagetop .zr-header__bar { border-bottom-color: rgba(255, 255, 255, 0.3); }
+body.zr-has-pagetop .zr-header .wp-block-navigation__responsive-container-open { color: #fff; }
+.zr-has-pagetop .zr-pagehead {
+	background: var(--zr-paper) !important; box-shadow: 0 0 0 100vmax var(--zr-paper) !important; color: var(--zr-ink);
+	padding-top: clamp(3rem, 7vw, 6.5rem) !important; padding-bottom: 0 !important; min-height: 0 !important; display: block !important;
+}
+.zr-pagetop { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 1fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: end; padding-bottom: clamp(2rem, 4vw, 3.5rem); border-bottom: 1px solid var(--zr-ink); }
+.zr-pagetop__label { margin: 0 0 0.9rem; font: 700 0.8rem/1 var(--zr-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--zr-green); }
+.zr-pagetop__title {
+	margin: 0; font-family: var(--zr-display); font-weight: 800; text-transform: uppercase; color: var(--zr-green);
+	font-size: clamp(3.4rem, 10.5vw, 10.5rem); line-height: 0.84; letter-spacing: -0.01em; overflow-wrap: normal;
+	animation: zr-title-in 0.9s 0.05s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+}
+.zr-pagetop__lead { margin: 0 0 1rem; font-family: var(--zr-serif); font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.55; color: var(--zr-ink); animation: zr-title-in 0.9s 0.2s both; }
+.zr-pagetop__meta { margin: 0 !important; font-size: 0.92rem !important; font-weight: 600; color: var(--zr-muted); animation: zr-title-in 0.9s 0.3s both; }
+.zr-pagetop__photo { margin: clamp(2rem, 4vw, 3.5rem) calc(50% - 50vw) 0 !important; width: 100vw; max-width: none !important; overflow: hidden; }
+.zr-pagetop__photo img { display: block; width: 100%; height: clamp(260px, 56vh, 620px); object-fit: cover; animation: zr-photo-in 1.4s 0.1s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+@keyframes zr-photo-in { from { transform: scale(1.06); opacity: 0.4; } to { transform: none; opacity: 1; } }
+@media (max-width: 781px) {
+	.zr-pagetop { grid-template-columns: 1fr; gap: 1rem; }
+	.zr-pagetop__title { font-size: clamp(2.8rem, 13vw, 5rem); }
+	.zr-pagetop__photo img { height: 42vh; }
+}
+@media (prefers-reduced-motion: reduce) { .zr-pagetop__photo img, .zr-pagetop__title, .zr-pagetop__lead, .zr-pagetop__meta { animation: none; } }
+@media (min-width: 782px) {
+	.zr-pagetop { grid-template-columns: minmax(0, 1fr) minmax(15rem, 22rem); }
+	.zr-pagetop__title { font-size: clamp(3.4rem, 8.4vw, 9.5rem); }
+}
