@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ZR_VERSION', '1.0.0' );
+define( 'ZR_VERSION', '1.1.0' );
 define( 'ZR_DIR', get_template_directory() );
 define( 'ZR_URI', get_template_directory_uri() );
 
@@ -38,6 +38,7 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		wp_enqueue_style( 'zr-site', ZR_URI . '/assets/css/site.css', array(), ZR_VERSION );
+		wp_enqueue_script( 'zr-effects' );
 	}
 );
 

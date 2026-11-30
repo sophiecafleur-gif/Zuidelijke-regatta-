@@ -32,7 +32,7 @@ $wrapper = get_block_wrapper_attributes( array( 'class' => 'zr-game alignfull', 
 			<div class="zr-game__view">
 				<canvas class="zr-game__canvas" aria-hidden="true"></canvas>
 				<div class="zr-game__overlay" data-overlay="intro">
-					<p class="zr-game__overlay-kicker">Watersportbaan · baan 2</p>
+					<p class="zr-game__overlay-kicker">Wilhelminakanaal · baan 2</p>
 					<p class="zr-game__overlay-title">De laatste 250 meter</p>
 					<p class="zr-game__overlay-text">Pik in als de streep in het groene vak staat. Een goede slag geeft snelheid, een slag te vroeg of te laat kost je vaart.</p>
 				</div>

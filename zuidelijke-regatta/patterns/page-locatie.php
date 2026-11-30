@@ -9,8 +9,8 @@ $zr_out = array();
 
 $zr_out[] = zr_bleed( 'IMG_8894.jpg', 'Zicht over de Watersportbaan richting de rode ophaalbrug, met bomen aan beide oevers en boten in de verte.' );
 
-$zr_out[] = '<!-- wp:group {"align":"wide","className":"zr-section","layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide zr-section"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"var:preset|spacing|50"}}}} -->
+$zr_out[] = '<!-- wp:group {"align":"wide","className":"zr-section zr-band is-white","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide zr-section zr-band is-white"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"var:preset|spacing|50"}}}} -->
 <div class="wp-block-columns"><!-- wp:column {"width":"45%","className":"zr-address"} -->
 <div class="wp-block-column zr-address" style="flex-basis:45%">' . zr_p( 'Navigatieadres', 'zr-kicker' ) . '
 
@@ -22,7 +22,7 @@ $zr_out[] = '<!-- wp:group {"align":"wide","className":"zr-section","layout":{"t
 <!-- /wp:column -->
 
 <!-- wp:column {"width":"55%"} -->
-<div class="wp-block-column" style="flex-basis:55%">' . zr_p( 'De Watersportbaan ligt aan het Wilhelminakanaal aan de zuidkant van Tilburg, vlak bij Safaripark Beekse Bergen. De finish en het wedstrijdcentrum zijn bij het botenhuis van T.S.R. Vidar.', 'zr-lead' ) . '</div>
+<div class="wp-block-column" style="flex-basis:55%">' . zr_p( 'De baan is een kaarsrecht stuk Wilhelminakanaal aan de zuidkant van Tilburg, vlak bij Safaripark Beekse Bergen. De finish en het wedstrijdcentrum zijn bij het botenhuis van T.S.R. Vidar.', 'zr-lead' ) . '</div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
 <!-- /wp:group -->';
@@ -37,7 +37,10 @@ $zr_out[] = zr_rows(
 		zr_row( 'Terreinplattegrond', zr_status( 'De plattegrond 2027 volgt, met de plekken voor bezoekers, deelnemers en botenwagens.' ) ),
 	),
 	'',
-	'Bereikbaarheid'
+	'Bereikbaarheid',
+	'is-white'
 );
+
+$zr_out[] = preg_replace( '/\n\n<!-- wp:paragraph \{"className":"zr-more"\} -->[\s\S]*?<!-- \/wp:paragraph -->/', '', zr_pattern_content( 'home-map' ) );
 
 echo implode( "\n\n", $zr_out ); // phpcs:ignore

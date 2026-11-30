@@ -13,15 +13,15 @@
 
 <!-- wp:column {"verticalAlignment":"center","width":"40%","className":"zr-split__text"} -->
 <div class="wp-block-column is-vertically-aligned-center zr-split__text" style="flex-basis:40%"><!-- wp:paragraph {"className":"zr-kicker"} -->
-<p class="zr-kicker">Studentenroeien op de Watersportbaan</p>
+<p class="zr-kicker">Studentenroeien op het Wilhelminakanaal</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"textColor":"green","className":"zr-display"} -->
 <h2 class="wp-block-heading zr-display has-green-color has-text-color">De wedstrijd</h2>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph -->
-<p>Twee dagen lang starten er om de paar minuten ploegen op de vier banen van de Watersportbaan Tilburg. Eerstejaars in hun eerste wedstrijdseizoen, ervaren ploegen in de finales: iedereen roeit boord-aan-boord naar de finish bij T.S.R. Vidar.</p>
+<!-- wp:paragraph {"className":"zr-lead"} -->
+<p class="zr-lead">Om de paar minuten start er een race. Vier ploegen naast elkaar, boord aan boord, met de finish bij T.S.R. Vidar en het publiek op de kant.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"zr-more"} -->

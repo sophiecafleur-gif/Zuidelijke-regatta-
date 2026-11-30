@@ -113,6 +113,25 @@
 							},
 						} )
 					),
+					el(
+						c.PanelBody,
+						{ title: 'Openingsscherm', initialOpen: false },
+						el( c.ToggleControl, {
+							label: 'Logo met video tonen bij het openen van de site',
+							help: 'Eén keer per bezoek, ongeveer 3 seconden. Niet bij bezoekers die minder beweging hebben ingesteld.',
+							checked: a.intro !== false,
+							onChange: function ( v ) {
+								props.setAttributes( { intro: v } );
+							},
+						} ),
+						el( c.TextControl, {
+							label: 'Tekst onder het logo',
+							value: a.introText,
+							onChange: function ( v ) {
+								props.setAttributes( { introText: v } );
+							},
+						} )
+					),
 					settingsNotice( 'De datum en locatie onder de titel komen uit de gedeelde wedstrijdgegevens.' )
 				),
 				el(
@@ -402,6 +421,16 @@
 					} )
 				)
 			);
+		},
+		save: function () {
+			return null;
+		},
+	} );
+
+	/* ---------------------------------------------------------------- Kaart van de baan */
+	registerBlockType( 'zr/course-map', {
+		edit: function () {
+			return el( 'div', be.useBlockProps(), el( SSR, { block: 'zr/course-map' } ) );
 		},
 		save: function () {
 			return null;

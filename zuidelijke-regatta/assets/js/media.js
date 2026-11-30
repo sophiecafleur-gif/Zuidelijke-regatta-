@@ -176,7 +176,47 @@
 		).observe( root );
 	}
 
+	/* ----------------------------------------------------------- Openingsscherm */
+	function initIntro( el ) {
+		if ( el.hidden ) {
+			return;
+		}
+		var video = el.querySelector( 'video' );
+		var src = mobile.matches ? video.dataset.srcMobile : video.dataset.srcDesktop;
+		if ( src ) {
+			video.src = src;
+			var p = video.play();
+			if ( p && p.catch ) {
+				p.catch( function () {} );
+			}
+		}
+		var done = false;
+		function close() {
+			if ( done ) {
+				return;
+			}
+			done = true;
+			try {
+				sessionStorage.setItem( 'zr-intro', '1' );
+			} catch ( e ) {}
+			el.classList.add( 'is-leaving' );
+			document.documentElement.classList.remove( 'zr-intro-on' );
+			setTimeout( function () {
+				video.pause();
+				video.removeAttribute( 'src' );
+				if ( el.parentNode ) {
+					el.parentNode.removeChild( el );
+				}
+			}, 950 );
+			document.removeEventListener( 'keydown', close );
+		}
+		setTimeout( close, 3000 );
+		el.addEventListener( 'click', close );
+		document.addEventListener( 'keydown', close );
+	}
+
 	function init() {
+		document.querySelectorAll( '[data-zr-intro]' ).forEach( initIntro );
 		document.querySelectorAll( '[data-zr-hero]' ).forEach( initHero );
 		document.querySelectorAll( '[data-zr-clip]' ).forEach( initClip );
 	}

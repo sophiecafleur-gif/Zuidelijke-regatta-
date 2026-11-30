@@ -208,10 +208,11 @@ function zr_row( $title, $inner ) {
 /**
  * Groep met rijen en een kop.
  */
-function zr_rows( $heading, $rows, $intro = '', $kicker = '' ) {
+function zr_rows( $heading, $rows, $intro = '', $kicker = '', $band = 'is-white' ) {
 	$inner = ( $kicker ? zr_p( esc_html( $kicker ), 'zr-kicker' ) . "\n\n" : '' ) . zr_h( $heading ) . "\n\n" . ( $intro ? $intro . "\n\n" : '' ) . implode( "\n\n", $rows );
-	return '<!-- wp:group {"align":"wide","className":"zr-rows","layout":{"type":"default"}} -->' . "\n"
-		. '<div class="wp-block-group alignwide zr-rows">' . $inner . '</div>' . "\n"
+	$class = 'zr-rows zr-band ' . $band;
+	return '<!-- wp:group {"align":"wide","className":"' . $class . '","layout":{"type":"default"}} -->' . "\n"
+		. '<div class="wp-block-group alignwide ' . $class . '">' . $inner . '</div>' . "\n"
 		. '<!-- /wp:group -->';
 }
 

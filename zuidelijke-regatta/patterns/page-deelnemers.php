@@ -18,16 +18,19 @@ $zr_out[] = zr_rows(
 		zr_row( 'Contact met de wedstrijdleiding', zr_status( 'De contactgegevens van de wedstrijdleiding 2027 volgen.' ) . "\n\n" . zr_p( 'Wedstrijdtechnische vragen stel je bij voorkeur per e-mail aan de wedstrijdleiding.' ) ),
 	),
 	'',
-	'Eerst dit'
+	'Eerst dit',
+	'is-white'
 );
 
-$zr_out[] = zr_bleed( 'IMG_8893.jpg', 'Aan de start liggen vasthouders plat op de startvlotten en houden de achtersteven van de gele boten vast.', 'Aan de start houden vasthouders de boten vast tot ze recht liggen.' );
+$zr_out[] = zr_bleed( 'IMG_8893.jpg', 'Aan de start liggen vasthouders plat op de startvlotten en houden de achtersteven van de gele boten vast.');
 
-$zr_out[] = zr_status( 'Vaarregels en vlotten hieronder zijn zoals in 2026. Bij verschillen gelden de wedstrijdbepalingen 2027.' );
+$zr_out[] = '<!-- wp:group {"align":"wide","className":"zr-band is-white zr-notice","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide zr-band is-white zr-notice">' . zr_status( 'Vaarregels en vlotten hieronder zijn zoals in 2026. Bij verschillen gelden de wedstrijdbepalingen 2027.' ) . '</div>
+<!-- /wp:group -->';
 
 // 01 Roeiers.
-$zr_out[] = '<!-- wp:group {"align":"wide","className":"zr-rows","layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide zr-rows"><!-- wp:group {"className":"zr-group-head","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"bottom"}} -->
+$zr_out[] = '<!-- wp:group {"align":"wide","className":"zr-rows zr-band is-white","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide zr-rows zr-band is-white"><!-- wp:group {"className":"zr-group-head","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"bottom"}} -->
 <div class="wp-block-group zr-group-head">' . zr_p( '01', 'zr-num' ) . "\n\n" . zr_h( 'Roeiers', 2, 'zr-display' ) . '</div>
 <!-- /wp:group -->
 
@@ -43,14 +46,14 @@ $zr_out[] = '<!-- wp:group {"align":"wide","className":"zr-rows","layout":{"type
 <!-- /wp:column -->
 
 <!-- wp:column {"width":"68%"} -->
-<div class="wp-block-column" style="flex-basis:68%">' . zr_clip_block( 'clip-deelnemers.mp4', 'clip-deelnemers.jpg', 'Een ploeg draagt de boot boven het hoofd naar het vlot.', 'Boot boven de koppen, op weg naar het vertrekvlot.' ) . '</div>
+<div class="wp-block-column" style="flex-basis:68%">' . zr_clip_block( 'clip-deelnemers.mp4', 'clip-deelnemers.jpg', 'Een ploeg draagt de boot boven het hoofd naar het vlot.', '' ) . '</div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
 <!-- /wp:group -->';
 
 // 02 Stuurtjes.
-$zr_out[] = '<!-- wp:group {"align":"wide","className":"zr-rows","layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide zr-rows"><!-- wp:group {"className":"zr-group-head","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"bottom"}} -->
+$zr_out[] = '<!-- wp:group {"align":"wide","className":"zr-rows zr-band is-green","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide zr-rows zr-band is-green"><!-- wp:group {"className":"zr-group-head","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"bottom"}} -->
 <div class="wp-block-group zr-group-head">' . zr_p( '02', 'zr-num' ) . "\n\n" . zr_h( 'Stuurtjes', 2, 'zr-display' ) . '</div>
 <!-- /wp:group -->
 
@@ -64,12 +67,12 @@ $zr_out[] = '<!-- wp:group {"align":"wide","className":"zr-rows","layout":{"type
 <!-- /wp:group -->';
 
 // 03 Coaches.
-$zr_out[] = '<!-- wp:group {"align":"wide","className":"zr-rows","layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide zr-rows"><!-- wp:group {"className":"zr-group-head","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"bottom"}} -->
+$zr_out[] = '<!-- wp:group {"align":"wide","className":"zr-rows zr-band is-white","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide zr-rows zr-band is-white"><!-- wp:group {"className":"zr-group-head","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"bottom"}} -->
 <div class="wp-block-group zr-group-head">' . zr_p( '03', 'zr-num' ) . "\n\n" . zr_h( 'Coaches', 2, 'zr-display' ) . '</div>
 <!-- /wp:group -->
 
-' . zr_row( 'Begeleiden en volgen', zr_p( 'Begeleid je ploeg bij het inroeien in het Noorderkanaal en fiets tijdens de race mee over het jaagpad langs het Wilhelminakanaal. Fiets rustig: op het pad lopen en fietsen ook toeschouwers.' ) ) . '
+' . zr_row( 'Begeleiden en volgen', zr_p( 'Begeleid je ploeg bij het inroeien in het Noorderkanaal en fiets tijdens de race mee over het zandpad langs het Wilhelminakanaal. Fiets rustig: op het pad lopen en fietsen ook toeschouwers.' ) ) . '
 
 ' . zr_row( 'Fietsroute en fietsverhuur', zr_p( 'In eerdere edities waren er op het terrein fietsen te huur om mee te fietsen.' ) . "\n\n" . zr_status( 'Fietsroute en eventuele fietsverhuur 2027 volgen.' ) ) . '
 

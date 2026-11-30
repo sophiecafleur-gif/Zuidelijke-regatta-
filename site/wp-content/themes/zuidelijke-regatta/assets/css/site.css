@@ -469,3 +469,113 @@ main > .wp-block-post-content > :first-child { margin-block-start: 0; }
 .zr-footer__partner { font-family: var(--zr-display); font-weight: 700; font-size: 1.6rem; line-height: 1; margin-bottom: 0.5rem; }
 .zr-footer__partner a { text-decoration: none; }
 .zr-footer__partner a:hover { text-decoration: underline; }
+
+
+/* =========================================================================
+   Versie 1.2: strak in groen en wit, kleurvlakken in groen, serif voor intro's
+   ========================================================================= */
+:root { --zr-serif: var(--wp--preset--font-family--serif, "Libre Baskerville", Georgia, serif); }
+html, body { overflow-x: clip; }
+
+.zr-lead { font-family: var(--zr-serif); font-size: clamp(1.1rem, 1.7vw, 1.4rem) !important; line-height: 1.6; }
+
+/* Kleurvlakken tot de schermrand, ook voor 'brede' blokken */
+.zr-band { position: relative; padding-block: clamp(3.5rem, 8vw, 7rem) !important; margin-block: 0 !important; background: var(--zr-band); color: var(--zr-band-ink); box-shadow: 0 0 0 100vmax var(--zr-band); clip-path: inset(0 -100vmax); }
+.zr-band.is-green { --zr-band: var(--zr-green); --zr-band-ink: var(--zr-paper); }
+.zr-band.is-white { --zr-band: var(--zr-paper); --zr-band-ink: var(--zr-ink); }
+.zr-band.is-green h1, .zr-band.is-green h2, .zr-band.is-green h3 { color: #fff; }
+.zr-band.is-green a { color: #fff; }
+.zr-band.is-green .zr-kicker { color: rgba(255, 255, 255, 0.78); }
+.zr-band.is-green .zr-row { border-color: rgba(255, 255, 255, 0.4) !important; }
+.zr-band.is-green .zr-status { color: rgba(255, 255, 255, 0.82); }
+.zr-band.is-green .zr-status::before { border-color: #fff; }
+.zr-band.is-green .wp-element-button { background: #fff; color: var(--zr-green); }
+.zr-band.is-green .wp-element-button:hover { background: var(--zr-paper); }
+.zr-band.is-green .zr-arrowlink, .zr-band.is-green .zr-more a { color: #fff; }
+.zr-band.is-green .zr-group-head { border-color: #fff; }
+.zr-band.is-green .zr-num { color: #fff; }
+.zr-band.is-green .wp-block-details { border-color: #fff; }
+.zr-band.is-green .wp-block-details summary::after { color: #fff; }
+.zr-rows.zr-band > h2 { margin-top: 0; }
+
+/* Paginakop op groen; header op subpagina's ook groen */
+body:not(.zr-has-hero) .zr-header { background: var(--zr-green); color: #fff; }
+body:not(.zr-has-hero) .zr-header__bar { border-bottom-color: rgba(255, 255, 255, 0.35); }
+body:not(.zr-has-hero) .zr-header .wp-block-navigation__responsive-container-open { color: #fff; }
+.zr-pagehead { background: var(--zr-green); box-shadow: 0 0 0 100vmax var(--zr-green); clip-path: inset(0 -100vmax); padding-bottom: 0 !important; margin-bottom: 0 !important; }
+.zr-pagehead .wp-block-post-title, .zr-pagehead .zr-pagetitle { color: #fff; }
+main > .wp-block-post-content, .zr-pagehead + .wp-block-post-content { margin-block-start: 0 !important; }
+.zr-intro { background: var(--zr-green); color: #fff; box-shadow: 0 0 0 100vmax var(--zr-green); clip-path: inset(0 -100vmax); margin: 0 !important; padding: clamp(1.25rem, 2.5vw, 2rem) 0 clamp(3rem, 6vw, 5rem) !important; }
+.zr-intro .zr-lead { color: #fff; }
+.zr-intro .zr-event-info { color: rgba(255, 255, 255, 0.78); font-weight: 600; }
+
+/* Geen bijschriften onder foto's (wel de tekst in de brede clip) */
+.zr-bleed figcaption, .zr-clip figcaption { display: none; }
+.zr-reel .zr-clip figcaption { display: block; }
+
+/* Grote tekst die oplicht tijdens scrollen */
+.zr-statement { text-align: center; }
+.zr-statement .zr-kicker { text-align: center; }
+.zr-reveal {
+	font-family: var(--zr-display); font-weight: 800; text-transform: uppercase; color: var(--zr-green);
+	font-size: clamp(2.3rem, 5.2vw, 5.2rem) !important; line-height: 0.98; max-width: 20ch; margin: 0 auto 2rem !important;
+}
+.zr-reveal .zr-w { opacity: 0.14; transition: opacity 0.3s ease; }
+.zr-reveal .zr-w.is-on { opacity: 1; }
+.zr-statement .zr-more { text-align: center; }
+
+/* Kaart van de baan (in een groen vlak) */
+.zr-map { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(16rem, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); align-items: start; }
+.zr-map__canvas { position: relative; aspect-ratio: 1000 / 460; background: #e7e5dc; }
+.zr-map__svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.zr-map__pin {
+	position: absolute; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--zr-green);
+	background: #fff; color: var(--zr-green); font: 800 1rem/1 var(--zr-display); cursor: pointer; display: grid; place-items: center; padding: 0;
+	transition: transform 0.15s ease;
+}
+.zr-map__pin:hover { transform: translate(-50%, -50%) scale(1.12); }
+.zr-map__pin.is-active { background: var(--zr-green); color: #fff; border-color: #fff; transform: translate(-50%, -50%) scale(1.2); box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.45); }
+.zr-map__pin:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.zr-map__count { font: 700 0.85rem/1 var(--zr-display); letter-spacing: 0.1em; margin: 0 0 0.6rem; opacity: 0.8; }
+.zr-map__title { font-size: clamp(2rem, 3.2vw, 2.9rem) !important; text-transform: uppercase; line-height: 0.92; margin: 0 0 0.8rem; color: inherit; }
+.zr-map__text { font-family: var(--zr-serif); font-size: 1.05rem; line-height: 1.6; min-height: 5.5em; }
+.zr-map__list { list-style: none; padding: 0 !important; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.zr-map__item { font: 600 0.85rem/1.2 var(--zr-body); padding: 0.45rem 0.65rem; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; border-radius: 0; }
+.zr-map__item.is-active { background: #fff; color: var(--zr-green); border-color: #fff; }
+.zr-map__note { font-size: 0.82rem; opacity: 0.75; margin-top: 1rem; }
+@media (max-width: 900px) {
+	.zr-map { grid-template-columns: 1fr; }
+	.zr-map__pin { width: 26px; height: 26px; font-size: 0.85rem; }
+}
+
+/* Spel op donkergroen */
+.zr-game { background: var(--zr-green-dark); }
+
+/* Footer: groot schuin woordmerk in wit */
+.zr-footer { overflow: hidden; }
+.zr-footer__giant { margin: clamp(2.5rem, 5vw, 4rem) 0 0 !important; perspective: 900px; }
+.zr-footer__giant svg { display: block; width: 86%; height: auto; transform: rotateY(-12deg) rotateZ(-2deg); transform-origin: 0 50%; overflow: visible; }
+.zr-footer__giant text { fill: #fff; font-family: var(--zr-display); font-weight: 800; }
+.zr-footer__bottom { margin-top: 1.5rem !important; }
+@media (max-width: 600px) { .zr-game__progress { margin-top: 1.4rem; } }
+
+/* Openingsscherm: video in de letters van het logo */
+.zr-intro-screen {
+	position: fixed; inset: 0; z-index: 1000; background: var(--zr-green); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(1.25rem, 3vw, 2rem);
+	transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1); cursor: pointer;
+}
+.zr-intro-screen[hidden] { display: none; }
+.zr-intro-screen__logo {
+	position: relative; width: min(80vw, 760px); aspect-ratio: 900 / 472; background-color: #0b2a1a; background-size: cover; background-position: 60% 50%;
+	-webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center;
+	opacity: 0; transform: scale(1.04); animation: zr-intro-in 1s 0.15s ease-out forwards;
+}
+.zr-intro-screen__logo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+.zr-intro-screen__text {
+	margin: 0; color: #daa520; font: 600 clamp(0.72rem, 1.1vw, 0.9rem)/1 var(--zr-body); letter-spacing: 0.32em; text-transform: uppercase;
+	opacity: 0; animation: zr-intro-in 0.8s 0.9s ease-out forwards;
+}
+.zr-intro-screen.is-leaving { transform: translateY(-100%); }
+html.zr-intro-on, html.zr-intro-on body { overflow: hidden; }
+@keyframes zr-intro-in { to { opacity: 1; transform: none; } }
+.zr-intro-screen { max-width: none !important; width: 100vw; height: 100vh; height: 100dvh; margin: 0 !important; }

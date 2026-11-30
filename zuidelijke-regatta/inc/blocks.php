@@ -33,9 +33,10 @@ add_action(
 		);
 		wp_register_script( 'zr-media', ZR_URI . '/assets/js/media.js', array(), ZR_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		wp_register_script( 'zr-countdown', ZR_URI . '/assets/js/countdown.js', array(), ZR_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		wp_register_script( 'zr-effects', ZR_URI . '/assets/js/effects.js', array(), ZR_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		wp_register_script( 'zr-game', ZR_URI . '/assets/js/game.js', array(), ZR_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 
-		foreach ( array( 'hero', 'clip', 'countdown', 'game', 'event-info', 'event-link', 'announcement' ) as $block ) {
+		foreach ( array( 'hero', 'clip', 'countdown', 'game', 'event-info', 'event-link', 'announcement', 'course-map' ) as $block ) {
 			register_block_type( ZR_DIR . '/blocks/' . $block );
 		}
 	},

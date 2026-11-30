@@ -92,3 +92,14 @@ Verder:
 ## Niet getest
 - Echte Safari op iOS (Low Power Mode blokkeert autoplay; de fallback daarvoor is wel getest).
 - Gedrag op de hosting van jullie eigen domein (uploadlimiet, cache-plugins). Zet bij een cache-plugin de homepage niet langer dan een paar uur in de cache; de countdown werkt daarna toch bij, via JavaScript.
+
+## Update: ontwerp groen/wit, openingsscherm en kaart (30-11-2026)
+| Test | Resultaat |
+|---|---|
+| Openingsscherm met video in het logo, desktop en mobiel; verdwijnt na ±3 s of bij tikken/toets | ✅ |
+| Openingsscherm één keer per bezoek; niet bij 'minder beweging' | ✅ |
+| Kaart van de baan: alle 9 punten klikbaar (pin en lijst), desktop en telefoon | ✅ |
+| Geen bijschriften onder foto's; 'zandpad' i.p.v. 'jaagpad' op alle pagina's | ✅ |
+| Geen horizontale scroll op 1440 px en 390 px | ✅ |
+| Alle blokken geldig in de WordPress-editor (334 blokken) | ✅ |
+| Statische site (map `site/`) met instellingen, countdown, spel en kaart | ✅ |

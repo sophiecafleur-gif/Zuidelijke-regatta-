@@ -32,3 +32,6 @@ Vraag het Claude, bijvoorbeeld: *“Zet bij Bezoekers onder Toegang: de toegang 
 
 ## Countdown controleren
 Zet tijdelijk een andere `eersteDag` en kijk op de site. Of vraag Claude om de site op een bepaalde datum te testen.
+
+## Openingsscherm
+Bij het openen van de site verschijnt ongeveer 3 seconden het logo met de video in de letters, met de tekst “T.S.R. Vidar presenteert”. Bezoekers zien het één keer per bezoek en kunnen het wegtikken. Wie op zijn apparaat *minder beweging* heeft ingesteld, ziet het niet. Uitzetten of de tekst aanpassen: vraag het Claude. In de WordPress-versie kan het in het blok *Openingsvideo* → zijbalk *Openingsscherm*.

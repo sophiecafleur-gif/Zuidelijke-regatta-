@@ -11,6 +11,6 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Roei de laatste 250 meter in baan 2. Pik in als de streep in het groene vak staat: een goed getimede haal geeft snelheid, te vroeg of te laat kost vaart. Ritme wint.</p>
+<p>Roei de laatste 250 meter van het Wilhelminakanaal in baan 2. Pik in als de streep in het groene vak staat: een goed getimede haal geeft snelheid, te vroeg of te laat kost vaart. Ritme wint.</p>
 <!-- /wp:paragraph -->
 <!-- /wp:zr/game -->

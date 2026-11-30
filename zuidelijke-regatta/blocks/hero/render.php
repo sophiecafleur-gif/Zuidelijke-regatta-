@@ -21,7 +21,19 @@ $wrapper = get_block_wrapper_attributes(
 		'style'        => '--zr-mobile-pos:' . $pos,
 	)
 );
+$intro = ! isset( $a['intro'] ) || $a['intro'];
 ?>
+<?php if ( $intro ) : ?>
+<div class="zr-intro-screen" data-zr-intro hidden aria-hidden="true">
+	<div class="zr-intro-screen__logo" style="-webkit-mask-image:url(<?php echo esc_url( ZR_URI . '/assets/media/logo-mask.png' ); ?>);mask-image:url(<?php echo esc_url( ZR_URI . '/assets/media/logo-mask.png' ); ?>);background-image:url(<?php echo esc_url( $poster_d ); ?>)">
+		<video muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" data-src-desktop="<?php echo esc_url( $vid_d ); ?>" data-src-mobile="<?php echo esc_url( $vid_m ); ?>"></video>
+	</div>
+	<p class="zr-intro-screen__text"><?php echo esc_html( isset( $a['introText'] ) ? $a['introText'] : 'T.S.R. Vidar presenteert' ); ?></p>
+</div>
+<script>
+(function(){var el=document.currentScript.previousElementSibling,show=true;try{if(sessionStorage.getItem('zr-intro'))show=false;}catch(e){}if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)show=false;if(show){el.hidden=false;document.documentElement.classList.add('zr-intro-on');}else{el.parentNode.removeChild(el);}})();
+</script>
+<?php endif; ?>
 <section <?php echo $wrapper; // phpcs:ignore ?>>
 	<div class="zr-hero__media" aria-hidden="true">
 		<picture class="zr-hero__poster">

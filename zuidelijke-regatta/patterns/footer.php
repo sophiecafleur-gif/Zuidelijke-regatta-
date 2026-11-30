@@ -58,6 +58,10 @@
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
 
+<!-- wp:html -->
+<div class="zr-footer__giant" aria-hidden="true"><svg viewBox="0 0 1000 120" preserveAspectRatio="xMinYMax meet"><text x="0" y="112" font-size="140" textLength="1000" lengthAdjust="spacingAndGlyphs">ZUIDELIJKE REGATTA</text></svg></div>
+<!-- /wp:html -->
+
 <!-- wp:group {"className":"zr-footer__bottom","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group zr-footer__bottom"><!-- wp:paragraph -->
 <p>© Zuidelijke Regatta · T.S.R. Vidar</p>
