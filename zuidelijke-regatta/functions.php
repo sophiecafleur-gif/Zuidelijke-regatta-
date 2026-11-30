@@ -137,9 +137,9 @@ add_action(
  */
 function zr_page_top( $slug ) {
 	$tops = array(
-		'wedstrijd'  => array( 'IMG_8895.jpg', '50% 55%', 'Twee dagen boord aan boord racen op de Watersportbaan, van eerstejaars tot ervaren wedstrijdploegen.' ),
-		'deelnemers' => array( 'IMG_8761.jpg', '50% 38%', 'Alles wat roeiers, stuurtjes en coaches nodig hebben voor het wedstrijdweekend.' ),
-		'bezoekers'  => array( 'IMG_8896.jpg', '50% 40%', 'Nog nooit bij een roeiwedstrijd geweest? Zo haal je het meeste uit je dag langs de baan.' ),
+		'wedstrijd'  => array( 'IMG_8895.jpg', '50% 55%', 'Twee dagen racen op de Watersportbaan: time-trials, knock-outrondes en finales, van eerstejaars tot ervaren wedstrijdploegen.' ),
+		'deelnemers' => array( 'zr26-boot-dragen.jpg', '50% 45%', 'Alles wat roeiers, stuurtjes en coaches nodig hebben voor het wedstrijdweekend.' ),
+		'bezoekers'  => array( 'zr26-publiek.jpg', '50% 30%', 'Nog nooit bij een roeiwedstrijd geweest? Zo haal je het meeste uit je dag langs de baan.' ),
 		'locatie'    => array( 'IMG_8894.jpg', '50% 60%', 'Adres, route en alles over de weg naar de Watersportbaan.' ),
 	);
 	return isset( $tops[ $slug ] ) ? $tops[ $slug ] : null;

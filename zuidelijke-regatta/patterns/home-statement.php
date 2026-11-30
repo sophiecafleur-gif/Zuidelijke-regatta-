@@ -7,7 +7,7 @@
  */
 $zr_facts = array(
 	array( '2', 'wedstrijddagen', 'zaterdag en zondag' ),
-	array( '4', 'banen', 'boord aan boord' ),
+	array( '4', 'banen', 'naast elkaar' ),
 	array( '2000', 'meter', 'van start tot finish' ),
 );
 ?>

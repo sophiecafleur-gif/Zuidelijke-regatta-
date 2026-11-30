@@ -6,12 +6,14 @@
  * Description: Grote foto's die zijwaarts schuiven terwijl je naar beneden scrolt.
  */
 $zr_photos = array(
+	array( 'zr26-vier.jpg', 'Een vier roeit langs het riet tussen de oranje ballen.' ),
 	array( 'IMG_8761.jpg', 'Een vier roeit recht op de camera af tussen de oranje ballen.' ),
+	array( 'zr26-shirt.jpg', 'Een winnaar wordt zijn shirt afgescheurd voor de banner van de Zuidelijke Regatta.' ),
+	array( 'zr26-jury.jpg', 'De jury volgt de race in de motorboot en steekt de witte vlag op.' ),
 	array( 'IMG_8893.jpg', 'Vasthouders liggen op de startvlotten en houden de gele boten vast.' ),
-	array( 'IMG_8895.jpg', 'Vier ploegen naast elkaar op de baan, met een juryboot erachter.' ),
+	array( 'zr26-fiets.jpg', 'Een coach fietst over het zandpad mee met zijn ploeg.' ),
 	array( 'IMG_8896.jpg', 'Supporters onder de parasols bij Vidar schreeuwen hun ploeg aan.' ),
-	array( 'IMG_8760.jpg', 'Twee roeiers schudden elkaar de hand na de finish.' ),
-	array( 'IMG_8897.jpg', 'Ploegen op de baan tussen de hoge bomen.' ),
+	array( 'zr26-munt.jpg', 'De munt van de Zuidelijke Regatta 2026.' ),
 );
 ?>
 <!-- wp:group {"align":"full","className":"zr-hscroll","layout":{"type":"default"}} -->

@@ -793,3 +793,9 @@ body.zr-has-pagetop .zr-header .wp-block-navigation__responsive-container-open {
 	.zr-pagetop__title { font-size: clamp(3.4rem, 8.4vw, 9.5rem); }
 }
 .zr-split.is-reversed .zr-split__media img { object-position: 50% 35%; }
+/* Galerij: vaste kaders, foto vult het kader */
+.zr-hscroll__item, .zr-hscroll.is-pinned .zr-hscroll__item { width: clamp(240px, 26vw, 400px) !important; flex: 0 0 auto; }
+.zr-hscroll__item:nth-child(3n+1), .zr-hscroll.is-pinned .zr-hscroll__item:nth-child(3n+1) { width: clamp(300px, 38vw, 600px) !important; }
+.zr-hscroll__item img, .zr-hscroll.is-pinned .zr-hscroll__item img, .zr-hscroll.is-pinned .zr-hscroll__item:nth-child(3n+2) img { width: 100% !important; height: clamp(300px, 54vh, 600px) !important; object-fit: cover; }
+.zr-rowphoto { margin: 0 0 1.25rem !important; max-width: 44rem; }
+.zr-rowphoto img { width: 100%; height: clamp(220px, 32vw, 380px); object-fit: cover; display: block; }

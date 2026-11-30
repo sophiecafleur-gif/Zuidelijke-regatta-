@@ -21,7 +21,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"zr-lead"} -->
-<p class="zr-lead">Om de paar minuten start er een race. Vier ploegen naast elkaar, boord aan boord, met de finish bij T.S.R. Vidar en het publiek op de kant.</p>
+<p class="zr-lead">Om de paar minuten start er een race: tegen de klok in een time-trial of met vier ploegen naast elkaar. De finish ligt bij T.S.R. Vidar, met het publiek op de kant.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"zr-more"} -->
