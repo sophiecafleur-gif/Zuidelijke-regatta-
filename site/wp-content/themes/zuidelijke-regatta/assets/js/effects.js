@@ -190,12 +190,188 @@
 		items.forEach( function ( it, i ) { it.addEventListener( 'click', function () { show( i ); } ); } );
 	}
 
+
+	/* ------------------------------------------------------------ Titel van de openingsvideo splitst bij scrollen */
+	function initHeroSplit( hero ) {
+		var h = hero.querySelector( 'h1' );
+		if ( ! h || reduce ) {
+			return null;
+		}
+		var parts = h.innerHTML.split( /<br\s*\/?>/i );
+		if ( parts.length === 2 ) {
+			h.innerHTML = '<span class="zr-split-l">' + parts[ 0 ] + '</span><br><span class="zr-split-r">' + parts[ 1 ] + '</span>';
+		}
+		var l = h.querySelector( '.zr-split-l' ), r = h.querySelector( '.zr-split-r' );
+		var content = hero.querySelector( '.zr-hero__content' );
+		var media = hero.querySelector( '.zr-hero__media' );
+		return function () {
+			var p = clamp( window.scrollY / ( hero.offsetHeight || 1 ), 0, 1 );
+			if ( l ) { l.style.transform = 'translateX(' + ( -p * 22 ).toFixed( 2 ) + 'vw)'; }
+			if ( r ) { r.style.transform = 'translateX(' + ( p * 22 ).toFixed( 2 ) + 'vw)'; }
+			if ( content ) { content.style.opacity = String( 1 - p * 1.3 ); }
+			if ( media ) { media.style.transform = 'translateY(' + ( p * 18 ).toFixed( 1 ) + '%) scale(' + ( 1 + p * 0.08 ).toFixed( 3 ) + ')'; }
+		};
+	}
+
+	/* ------------------------------------------------------------ Paginakop: clip schuift trager mee */
+	function initPageHero( media ) {
+		if ( reduce ) {
+			return null;
+		}
+		var head = media.parentElement;
+		return function () {
+			var p = clamp( window.scrollY / ( head.offsetHeight || 1 ), 0, 1 );
+			media.style.transform = 'translateY(' + ( p * 25 ).toFixed( 1 ) + '%)';
+		};
+	}
+
+	/* ------------------------------------------------------------ Lopende band */
+	function initMarquee( band ) {
+		var text = band.querySelector( '.zr-marquee__text' );
+		if ( ! text ) {
+			return null;
+		}
+		var track = document.createElement( 'div' );
+		track.className = 'zr-marquee__track';
+		var html = '<span class="zr-marquee__item">' + text.innerHTML + '&nbsp;</span>';
+		track.innerHTML = html + html + html + html;
+		text.innerHTML = '';
+		text.appendChild( track );
+		if ( reduce ) {
+			return null;
+		}
+		var x = 0, last = performance.now(), lastY = window.scrollY, boost = 0;
+		function frame( now ) {
+			var dt = Math.min( 0.05, ( now - last ) / 1000 );
+			last = now;
+			var dy = Math.abs( window.scrollY - lastY );
+			lastY = window.scrollY;
+			boost = boost * 0.92 + dy * 6;
+			var w = track.firstChild.offsetWidth || 1;
+			x -= ( 60 + boost ) * dt;
+			if ( x <= -w ) { x += w; }
+			track.style.transform = 'translateX(' + x.toFixed( 1 ) + 'px)';
+			requestAnimationFrame( frame );
+		}
+		requestAnimationFrame( frame );
+		return null;
+	}
+
+	/* ------------------------------------------------------------ Foto's die zijwaarts schuiven */
+	function initHScroll( sec ) {
+		var sticky = sec.querySelector( '.zr-hscroll__sticky' );
+		var track = sec.querySelector( '.zr-hscroll__track' );
+		if ( ! sticky || ! track ) {
+			return null;
+		}
+		var wide = window.matchMedia( '(min-width: 782px)' );
+		var dist = 0;
+		function size() {
+			if ( reduce || ! wide.matches ) {
+				sec.classList.remove( 'is-pinned' );
+				sec.style.height = '';
+				track.style.transform = '';
+				return;
+			}
+			sec.classList.add( 'is-pinned' );
+			dist = Math.max( 0, track.scrollWidth - window.innerWidth + 80 );
+			sec.style.height = ( window.innerHeight + dist ) + 'px';
+		}
+		size();
+		window.addEventListener( 'resize', size );
+		window.addEventListener( 'load', size );
+		return function () {
+			if ( ! sec.classList.contains( 'is-pinned' ) ) {
+				return;
+			}
+			var r = sec.getBoundingClientRect();
+			var p = clamp( -r.top / ( dist || 1 ), 0, 1 );
+			track.style.transform = 'translateX(' + ( -p * dist ).toFixed( 1 ) + 'px)';
+		};
+	}
+
+	/* ------------------------------------------------------------ Getallen die optellen */
+	function initCount( el ) {
+		var target = parseInt( el.textContent.replace( /\D/g, '' ), 10 );
+		if ( ! target || reduce || ! ( 'IntersectionObserver' in window ) ) {
+			return;
+		}
+		el.textContent = '0';
+		var io = new IntersectionObserver( function ( entries ) {
+			if ( ! entries[ 0 ].isIntersecting ) {
+				return;
+			}
+			io.disconnect();
+			var t0 = performance.now(), dur = 1500;
+			( function step( now ) {
+				var k = clamp( ( now - t0 ) / dur, 0, 1 );
+				var e = 1 - Math.pow( 1 - k, 4 );
+				el.textContent = String( Math.round( target * e ) );
+				if ( k < 1 ) { requestAnimationFrame( step ); }
+			} )( t0 );
+		}, { threshold: 0.6 } );
+		io.observe( el );
+	}
+
+	/* ------------------------------------------------------------ Inschuiven bij in beeld komen */
+	function initReveals() {
+		if ( reduce || ! ( 'IntersectionObserver' in window ) ) {
+			return;
+		}
+		document.documentElement.classList.add( 'zr-anim' );
+		var sel = [
+			'.wp-block-post-content h2', '.zr-row', '.zr-facts__row > .wp-block-column', '.zr-split__media .wp-block-image',
+			'.zr-bleed', '.zr-map', '.zr-section .zr-clip', '.zr-lead', '.zr-more', '.zr-group-head', '.zr-address', '.zr-hscroll__head',
+		].join( ',' );
+		var io = new IntersectionObserver( function ( entries ) {
+			entries.forEach( function ( en ) {
+				if ( en.isIntersecting ) {
+					en.target.classList.add( 'is-in' );
+					io.unobserve( en.target );
+				}
+			} );
+		}, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 } );
+		document.querySelectorAll( sel ).forEach( function ( el, i ) {
+			if ( el.closest( '.zr-hero, .zr-intro, .zr-pagehead, .zr-footer, .zr-game' ) ) {
+				return;
+			}
+			el.setAttribute( 'data-zr-in', '' );
+			var sib = el.parentElement ? Array.prototype.indexOf.call( el.parentElement.children, el ) : 0;
+			el.style.transitionDelay = Math.min( sib, 4 ) * 0.08 + 's';
+			io.observe( el );
+		} );
+	}
+
+	/* ------------------------------------------------------------ Menubalk die meekomt na de openingsvideo */
+	function initStickyHeader() {
+		var header = document.querySelector( '.wp-site-blocks > header' );
+		if ( ! header || ! document.body.classList.contains( 'zr-has-hero' ) ) {
+			return null;
+		}
+		var bar = document.createElement( 'div' );
+		bar.className = 'zr-progress';
+		header.appendChild( bar );
+		return function () {
+			var stuck = window.scrollY > window.innerHeight * 0.7;
+			header.classList.toggle( 'is-stuck', stuck );
+			var max = document.documentElement.scrollHeight - window.innerHeight;
+			bar.style.transform = 'scaleX(' + ( max > 0 ? window.scrollY / max : 0 ).toFixed( 4 ) + ')';
+		};
+	}
+
 	function boot() {
 		var updaters = [];
 		document.querySelectorAll( '.zr-reveal' ).forEach( function ( el ) { updaters.push( initReveal( el ) ); } );
 		document.querySelectorAll( '.zr-lane' ).forEach( function ( el ) { updaters.push( initLane( el ) ); } );
 		document.querySelectorAll( '.zr-tilt' ).forEach( function ( el ) { updaters.push( initTilt( el ) ); } );
 		document.querySelectorAll( '[data-zr-map]' ).forEach( initMap );
+		document.querySelectorAll( '[data-zr-hero]' ).forEach( function ( el ) { updaters.push( initHeroSplit( el ) ); } );
+		document.querySelectorAll( '.zr-pagehero__media' ).forEach( function ( el ) { updaters.push( initPageHero( el ) ); } );
+		document.querySelectorAll( '.zr-marquee' ).forEach( initMarquee );
+		document.querySelectorAll( '.zr-hscroll' ).forEach( function ( el ) { updaters.push( initHScroll( el ) ); } );
+		document.querySelectorAll( '.zr-facts__num' ).forEach( initCount );
+		updaters.push( initStickyHeader() );
+		initReveals();
 		updaters = updaters.filter( Boolean );
 		var ticking = false;
 		function onScroll() {

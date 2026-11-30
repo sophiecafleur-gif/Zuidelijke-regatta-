@@ -641,3 +641,87 @@ html.zr-intro-on, html.zr-intro-on body { overflow: hidden; }
 @media (max-width: 781px) {
 	.zr-compass { top: 0; height: 100%; width: auto; max-width: 70%; right: 0; opacity: 0.4; }
 }
+
+/* =========================================================================
+   Versie 1.3: filmische paginakoppen, lopende band, zijwaartse foto's, inschuivende blokken
+   ========================================================================= */
+
+/* Paginakop met clip achter de grote titel */
+.zr-has-pagehero .zr-pagehead {
+	min-height: clamp(420px, 74svh, 820px); display: flex; flex-direction: column; justify-content: flex-end;
+	padding-top: 9rem !important; padding-bottom: clamp(2rem, 4vw, 3.5rem) !important; overflow: hidden; isolation: isolate;
+}
+.zr-pagehero__media { position: absolute; top: 0; bottom: 0; left: calc(50% - 50vw); width: 100vw; z-index: -1; will-change: transform; }
+.zr-pagehero__media img, .zr-pagehero__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.zr-pagehero__media video { opacity: 0; transition: opacity 0.8s ease; }
+.zr-pagehero__media video.is-playing { opacity: 1; }
+.zr-pagehero__shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0, 66, 37, 1) 0%, rgba(0, 66, 37, 0.55) 38%, rgba(8, 10, 9, 0.25) 70%, rgba(8, 10, 9, 0.55) 100%); }
+.zr-has-pagehero .zr-pagehead .wp-block-post-title {
+	max-width: none !important; font-size: clamp(4rem, 13vw, 14rem) !important; line-height: 0.82; letter-spacing: -0.01em; color: #fff;
+	text-shadow: 0 2px 40px rgba(0, 0, 0, 0.25); animation: zr-title-in 1s 0.1s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+}
+@keyframes zr-title-in { from { opacity: 0; transform: translateY(0.25em); } to { opacity: 1; transform: none; } }
+.zr-has-pagehero .zr-intro { padding-top: 0 !important; }
+
+/* Titel op de homepage splitst bij scrollen */
+.zr-split-l, .zr-split-r { display: inline-block; will-change: transform; }
+.zr-hero__media { will-change: transform; transform-origin: 50% 100%; }
+
+/* Lopende band */
+.zr-marquee { background: var(--zr-green); color: #fff; overflow: hidden; padding: clamp(1rem, 2.4vw, 1.8rem) 0 !important; margin-block: 0 !important; border-block: 1px solid rgba(255, 255, 255, 0.15); }
+.zr-marquee__text { margin: 0 !important; white-space: nowrap; font-family: var(--zr-display); font-weight: 800; text-transform: uppercase; font-size: clamp(2.6rem, 7vw, 6.5rem) !important; line-height: 0.95; max-width: none !important; }
+.zr-marquee__track { display: inline-flex; will-change: transform; }
+.zr-marquee__item { padding-right: 0.3em; }
+.zr-marquee__item:nth-child(even) { color: transparent; -webkit-text-stroke: 1.5px #fff; }
+
+/* Het weekend in beeld: foto's die zijwaarts schuiven */
+.zr-hscroll { margin-block: 0 !important; background: var(--zr-paper); }
+.zr-hscroll__sticky { padding: clamp(3.5rem, 7vw, 6rem) 0; }
+.zr-hscroll__head { padding-inline: var(--zr-gutter); margin-bottom: clamp(1.5rem, 3vw, 2.5rem) !important; max-width: var(--zr-max); }
+.zr-hscroll__head h2 { margin: 0; }
+.zr-hscroll__track { display: flex; gap: clamp(0.75rem, 1.6vw, 1.5rem); padding-inline: var(--zr-gutter); margin: 0 !important; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.zr-hscroll__track::-webkit-scrollbar { display: none; }
+.zr-hscroll__item { flex: 0 0 auto; margin: 0 !important; scroll-snap-align: start; width: min(78vw, 360px); }
+.zr-hscroll__item img { width: 100%; height: clamp(320px, 52vh, 560px); object-fit: cover; display: block; }
+.zr-hscroll__item:nth-child(3n+2) img { height: clamp(260px, 42vh, 460px); }
+.zr-hscroll__item:nth-child(odd) { width: min(86vw, 520px); }
+.zr-hscroll.is-pinned .zr-hscroll__sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; }
+.zr-hscroll.is-pinned .zr-hscroll__track { overflow: visible; will-change: transform; align-items: flex-end; }
+.zr-hscroll.is-pinned .zr-hscroll__item { width: auto; }
+.zr-hscroll.is-pinned .zr-hscroll__item img { width: auto; height: clamp(320px, 56vh, 620px); aspect-ratio: auto; }
+.zr-hscroll.is-pinned .zr-hscroll__item:nth-child(3n+2) img { height: clamp(260px, 44vh, 480px); }
+
+/* Inschuiven bij in beeld komen (alleen als JavaScript werkt en beweging mag) */
+html.zr-anim [data-zr-in] { opacity: 0; transform: translateY(48px); transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.1, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.1, 1); }
+html.zr-anim [data-zr-in].is-in { opacity: 1; transform: none; }
+html.zr-anim .wp-block-image[data-zr-in] img, html.zr-anim .zr-bleed[data-zr-in] img { clip-path: inset(18% 0 0 0); transform: scale(1.08); transition: clip-path 1.2s cubic-bezier(0.2, 0.7, 0.1, 1), transform 1.4s cubic-bezier(0.2, 0.7, 0.1, 1); }
+html.zr-anim .wp-block-image[data-zr-in].is-in img, html.zr-anim .zr-bleed[data-zr-in].is-in img { clip-path: inset(0 0 0 0); transform: none; }
+html.zr-anim .zr-row[data-zr-in] { transform: translateY(24px); }
+
+/* Menubalk die meekomt na de openingsvideo, met voortgangslijn */
+.zr-has-hero .wp-site-blocks > header.is-stuck {
+	position: fixed; background: var(--zr-green); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18); animation: zr-drop 0.45s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.wp-site-blocks > header.is-stuck .zr-header__bar { padding-block: 0.7rem; border-bottom-color: transparent; }
+@keyframes zr-drop { from { transform: translateY(-100%); } to { transform: none; } }
+.zr-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #fff; transform: scaleX(0); transform-origin: 0 50%; opacity: 0; transition: opacity 0.3s; }
+header.is-stuck .zr-progress { opacity: 1; }
+.admin-bar .wp-site-blocks > header.is-stuck { top: 32px; }
+@media (max-width: 782px) { .admin-bar .wp-site-blocks > header.is-stuck { top: 46px; } }
+
+/* Knoppen en links: iets meer leven */
+.wp-element-button, .wp-block-button__link { transition: background 0.2s ease, transform 0.2s ease; }
+.wp-element-button:hover, .wp-block-button__link:hover { transform: translateY(-2px); }
+.zr-linklist a { transition: color 0.2s ease; }
+.zr-linklist a:hover { color: var(--zr-green-dark); }
+.zr-has-hero .wp-site-blocks > header.wp-block-template-part.is-stuck { position: fixed; top: 0; }
+.admin-bar.zr-has-hero .wp-site-blocks > header.wp-block-template-part.is-stuck { top: 32px; }
+.zr-hscroll.is-pinned .zr-hscroll__item img, .zr-hscroll.is-pinned .zr-hscroll__item:nth-child(3n+2) img { height: clamp(300px, 54vh, 600px); }
+.zr-hscroll__item img, .zr-hscroll__item:nth-child(3n+2) img { height: clamp(300px, 48vh, 520px); }
+.zr-hscroll.is-pinned .zr-hscroll__track { align-items: stretch; }
+@media (max-width: 781px) {
+	.zr-has-pagehero .zr-pagehead .wp-block-post-title { font-size: clamp(2.6rem, 11vw, 5rem) !important; overflow-wrap: normal; word-break: normal; }
+	.zr-has-pagehero .zr-pagehead { min-height: 62svh; }
+}
+
+.zr-map__canvas { aspect-ratio: 1000 / 370; }

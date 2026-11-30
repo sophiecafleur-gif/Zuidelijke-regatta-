@@ -103,3 +103,12 @@ Verder:
 | Geen horizontale scroll op 1440 px en 390 px | ✅ |
 | Alle blokken geldig in de WordPress-editor (334 blokken) | ✅ |
 | Statische site (map `site/`) met instellingen, countdown, spel en kaart | ✅ |
+
+## Update: filmische koppen, lopende band, foto's in beeld, nieuwe kaart (30-11-2026)
+| Test | Resultaat |
+|---|---|
+| Paginakoppen met beeldvullende clip en grote titel (4 subpagina's), desktop en telefoon | ✅ |
+| Titel op de homepage splitst bij scrollen; menubalk komt mee met voortgangslijn | ✅ |
+| Lopende band, getallen die optellen (2 · 4 · 2000), foto's die zijwaarts schuiven (desktop) / veegbaar (telefoon) | ✅ |
+| Kaart: Vidar, finish, erevlot, halverwege, start, zandpad langs het Wilhelminakanaal | ✅ |
+| Alle blokken geldig in de editor; geen horizontale scroll; spel en instellingen werken in de statische site | ✅ |

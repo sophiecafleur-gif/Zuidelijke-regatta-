@@ -17,7 +17,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Je hoeft niets van roeien te weten om ervan te genieten. Sta bij de finish voor de eindsprint, of fiets over het zandpad mee met je ploeg.</p>
+<p>Je hoeft niets van roeien te weten om ervan te genieten. Sta bij de finish voor de eindsprint, of fiets langs de baan mee met je ploeg.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"zr-more"} -->

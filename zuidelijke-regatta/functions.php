@@ -133,31 +133,48 @@ add_action(
 );
 
 /**
- * Kompasroos uit het logo rechts in de groene paginakop, met een roeiclip erin (zoals het openingsscherm).
+ * Clips per subpagina: beeldvullend achter de grote titel in de paginakop.
  */
+function zr_page_clip( $slug ) {
+	$clips = array(
+		'wedstrijd'  => array( 'clip-wedstrijd.mp4', 'clip-wedstrijd.jpg', '50% 40%' ),
+		'deelnemers' => array( 'clip-deelnemers.mp4', 'clip-deelnemers.jpg', '50% 45%' ),
+		'bezoekers'  => array( 'clip-publiek.mp4', 'clip-publiek.jpg', '50% 50%' ),
+		'locatie'    => array( 'hero-desktop.mp4', 'IMG_8894.jpg', '50% 55%' ),
+	);
+	return isset( $clips[ $slug ] ) ? $clips[ $slug ] : null;
+}
+
+add_filter(
+	'body_class',
+	function ( $classes ) {
+		if ( is_page() && ! is_front_page() ) {
+			$post = get_queried_object();
+			if ( $post instanceof WP_Post && zr_page_clip( $post->post_name ) ) {
+				$classes[] = 'zr-has-hero';
+				$classes[] = 'zr-has-pagehero';
+			}
+		}
+		return $classes;
+	}
+);
+
 add_filter(
 	'render_block_core/post-title',
 	function ( $html ) {
 		if ( ! is_page() || is_front_page() ) {
 			return $html;
 		}
-		$post  = get_queried_object();
-		$clips = array(
-			'wedstrijd'  => array( 'clip-wedstrijd.mp4', 'clip-wedstrijd.jpg' ),
-			'deelnemers' => array( 'clip-deelnemers.mp4', 'clip-deelnemers.jpg' ),
-			'bezoekers'  => array( 'clip-publiek.mp4', 'clip-publiek.jpg' ),
-			'locatie'    => array( 'hero-desktop.mp4', 'hero-poster-desktop.jpg' ),
-		);
-		if ( ! ( $post instanceof WP_Post ) || ! isset( $clips[ $post->post_name ] ) ) {
+		$post = get_queried_object();
+		$clip = $post instanceof WP_Post ? zr_page_clip( $post->post_name ) : null;
+		if ( ! $clip ) {
 			return $html;
 		}
-		list( $video, $poster ) = $clips[ $post->post_name ];
-		$mask = esc_url( ZR_URI . '/assets/media/compass-mask.png' );
-		return $html . sprintf(
-			'<div class="zr-pagehead__art zr-compass" aria-hidden="true" style="-webkit-mask-image:url(%1$s);mask-image:url(%1$s);background-image:url(%2$s)"><video muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" data-src="%3$s"></video></div>',
-			$mask,
-			esc_url( zr_media_url( $poster ) ),
-			esc_url( zr_media_url( $video ) )
-		);
+		return sprintf(
+			'<div class="zr-pagehero__media" aria-hidden="true"><img src="%1$s" alt="" style="object-position:%3$s" fetchpriority="high"><video muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" data-src="%2$s" style="object-position:%3$s"></video><span class="zr-pagehero__shade"></span></div>',
+			esc_url( zr_media_url( $clip[1] ) ),
+			esc_url( zr_media_url( $clip[0] ) ),
+			esc_attr( $clip[2] )
+		) . $html;
 	}
 );

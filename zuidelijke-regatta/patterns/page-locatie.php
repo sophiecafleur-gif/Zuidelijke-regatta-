@@ -30,7 +30,7 @@ $zr_out[] = '<!-- wp:group {"align":"wide","className":"zr-section zr-band is-wh
 $zr_out[] = zr_rows(
 	'Zo kom je er',
 	array(
-		zr_row( 'Auto', zr_status( 'De parkeerregeling voor 2027 volgt.' ) . "\n\n" . zr_p( 'Parkeer nooit op het zandpad langs de baan. Dat is verboden en gevaarlijk voor fietsende toeschouwers en coaches.' ) ),
+		zr_row( 'Auto', zr_status( 'De parkeerregeling voor 2027 volgt.' ) . "\n\n" . zr_p( 'Parkeer nooit op het zandpad langs het Wilhelminakanaal. Dat is verboden en gevaarlijk voor fietsende toeschouwers en coaches.' ) ),
 		zr_row( 'Fiets', zr_p( 'Vanaf station Tilburg is de baan goed met de fiets te bereiken. Op station Tilburg zijn maar weinig OV-fietsen; kijk vooraf of er genoeg beschikbaar zijn.' ) ),
 		zr_row( 'Openbaar vervoer', zr_p( 'De baan is met het openbaar vervoer lastig te bereiken. Neem vanaf station Tilburg de bus richting Hilvarenbeek en Reusel (in 2026 was dat lijn 143) en stap uit bij halte Safaripark.' ) . "\n\n" . zr_p( 'Loop naar het viaduct, neem de trap naar boven en steek het viaduct over. Loop rechtdoor tot je rechts Speelland ziet en steek dan schuin links over, het pad in. Het eerste gebouw aan je rechterhand is T.S.R. Vidar.' ) . "\n\n" . zr_p( 'Let op: in het weekend rijden de eerste bussen later. Plan je reis met de <a href="https://9292.nl/">9292-reisplanner</a>.' ) ),
 		zr_row( 'Pendelbus', zr_status( 'Of er in 2027 een pendelbus rijdt, volgt.' ) ),

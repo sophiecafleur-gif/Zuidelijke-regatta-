@@ -72,11 +72,11 @@ $zr_out[] = '<!-- wp:group {"align":"wide","className":"zr-rows zr-band is-white
 <div class="wp-block-group zr-group-head">' . zr_p( '03', 'zr-num' ) . "\n\n" . zr_h( 'Coaches', 2, 'zr-display' ) . '</div>
 <!-- /wp:group -->
 
-' . zr_row( 'Begeleiden en volgen', zr_p( 'Begeleid je ploeg bij het inroeien in het Noorderkanaal en fiets tijdens de race mee over het zandpad langs de baan. Fiets rustig: op het pad lopen en fietsen ook toeschouwers.' ) ) . '
+' . zr_row( 'Begeleiden en volgen', zr_p( 'Begeleid je ploeg bij het inroeien in het Noorderkanaal en fiets tijdens de race mee langs de baan. Fiets rustig: op het pad lopen en fietsen ook toeschouwers.' ) ) . '
 
 ' . zr_row( 'Fietsroute en fietsverhuur', zr_p( 'In eerdere edities waren er op het terrein fietsen te huur om mee te fietsen.' ) . "\n\n" . zr_status( 'Fietsroute en eventuele fietsverhuur 2027 volgen.' ) ) . '
 
-' . zr_row( 'Botenwagens', zr_status( 'Waar botenwagens parkeren en hoe je het terrein op rijdt, volgt zodra de terreinindeling 2027 rond is.' ) . "\n\n" . zr_p( 'Parkeer nooit op het zandpad langs de baan. Dat is verboden en gevaarlijk voor fietsende coaches en toeschouwers.' ) ) . '</div>
+' . zr_row( 'Botenwagens', zr_status( 'Waar botenwagens parkeren en hoe je het terrein op rijdt, volgt zodra de terreinindeling 2027 rond is.' ) . "\n\n" . zr_p( 'Parkeer nooit op het zandpad langs het Wilhelminakanaal. Dat is verboden en gevaarlijk voor fietsende coaches en toeschouwers.' ) ) . '</div>
 <!-- /wp:group -->';
 
 echo implode( "\n\n", $zr_out ); // phpcs:ignore
