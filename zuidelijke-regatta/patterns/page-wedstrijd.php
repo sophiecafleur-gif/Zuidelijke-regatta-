@@ -37,7 +37,7 @@ $zr_out[] = zr_rows(
 $zr_out[] = '<!-- wp:group {"align":"full","className":"zr-split is-reversed","layout":{"type":"default"}} -->
 <div class="wp-block-group alignfull zr-split is-reversed"><!-- wp:columns -->
 <div class="wp-block-columns"><!-- wp:column {"width":"45%","className":"zr-split__media"} -->
-<div class="wp-block-column zr-split__media" style="flex-basis:45%">' . zr_image_block( 'IMG_8761.jpg', 'Een vier roeit recht op de camera af, tussen de oranje ballen van de baan.' ) . '</div>
+<div class="wp-block-column zr-split__media" style="flex-basis:45%">' . zr_image_block( 'NW_09927.jpg', 'Een team in groen-blauwe gilets juicht op het podium voor de banner van de Zuidelijke Regatta.' ) . '</div>
 <!-- /wp:column -->
 
 <!-- wp:column {"width":"55%","className":"zr-split__text"} -->

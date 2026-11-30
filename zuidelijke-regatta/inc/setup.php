@@ -51,6 +51,7 @@ function zr_import_media() {
 		'IMG_8897.jpg'            => 'Ploegen op de baan tussen de bomen',
 		'IMG_8759.jpg'            => 'Twee roeien met spetters',
 		'IMG_8760.jpg'            => 'Twee juichen na de finish',
+		'NW_09927.jpg'            => 'Teamfoto op het podium van de Zuidelijke Regatta',
 		'logo-zuidelijke-regatta.png' => 'Logo Zuidelijke Regatta',
 		'icon-zuidelijke-regatta.png' => 'Pictogram Zuidelijke Regatta (kompasroos)',
 	);

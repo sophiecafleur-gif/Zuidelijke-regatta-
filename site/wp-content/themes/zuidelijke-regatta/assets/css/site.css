@@ -792,3 +792,4 @@ body.zr-has-pagetop .zr-header .wp-block-navigation__responsive-container-open {
 	.zr-pagetop { grid-template-columns: minmax(0, 1fr) minmax(15rem, 22rem); }
 	.zr-pagetop__title { font-size: clamp(3.4rem, 8.4vw, 9.5rem); }
 }
+.zr-split.is-reversed .zr-split__media img { object-position: 50% 35%; }
