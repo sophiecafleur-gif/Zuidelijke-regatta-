@@ -137,10 +137,10 @@ add_action(
  */
 function zr_page_clip( $slug ) {
 	$clips = array(
-		'wedstrijd'  => array( 'clip-wedstrijd.mp4', 'clip-wedstrijd.jpg', '50% 40%' ),
-		'deelnemers' => array( 'clip-deelnemers.mp4', 'clip-deelnemers.jpg', '50% 45%' ),
-		'bezoekers'  => array( 'clip-publiek.mp4', 'clip-publiek.jpg', '50% 50%' ),
-		'locatie'    => array( 'hero-desktop.mp4', 'IMG_8894.jpg', '50% 55%' ),
+		'wedstrijd'  => array( 'clip-wedstrijd.mp4', 'clip-wedstrijd.jpg', '50% 40%', 'Twee dagen <em>boord aan boord</em>' ),
+		'deelnemers' => array( 'clip-deelnemers.mp4', 'clip-deelnemers.jpg', '50% 45%', 'Alles voor <em>roeiers, stuurtjes</em> en coaches' ),
+		'bezoekers'  => array( 'clip-publiek.mp4', 'clip-publiek.jpg', '50% 50%', 'Langs de kant, <em>midden in de race</em>' ),
+		'locatie'    => array( 'hero-desktop.mp4', 'IMG_8894.jpg', '50% 55%', 'Zo vind je <em>de Watersportbaan</em>' ),
 	);
 	return isset( $clips[ $slug ] ) ? $clips[ $slug ] : null;
 }
@@ -170,11 +170,18 @@ add_filter(
 		if ( ! $clip ) {
 			return $html;
 		}
-		return sprintf(
+		$media = sprintf(
 			'<div class="zr-pagehero__media" aria-hidden="true"><img src="%1$s" alt="" style="object-position:%3$s" fetchpriority="high"><video muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" data-src="%2$s" style="object-position:%3$s"></video><span class="zr-pagehero__shade"></span></div>',
 			esc_url( zr_media_url( $clip[1] ) ),
 			esc_url( zr_media_url( $clip[0] ) ),
 			esc_attr( $clip[2] )
-		) . $html;
+		);
+		$headline = wp_kses( $clip[3], array( 'em' => array() ) );
+		return $media . sprintf(
+			'<div class="zr-pagehero__inner"><div class="zr-pagehero__text"><p class="zr-pagehero__label">%1$s</p><h1 class="zr-pagehero__title">%2$s</h1></div><p class="zr-pagehero__meta zr-event-info" data-zr-info="dates-location" data-zr-prefix="">%3$s</p></div>',
+			esc_html( get_the_title( $post ) ),
+			$headline,
+			esc_html( zr_format_dates() . ' · ' . zr_event()['location_name'] )
+		);
 	}
 );

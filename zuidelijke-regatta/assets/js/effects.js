@@ -221,7 +221,10 @@
 		var head = media.parentElement;
 		return function () {
 			var p = clamp( window.scrollY / ( head.offsetHeight || 1 ), 0, 1 );
-			media.style.transform = 'translateY(' + ( p * 25 ).toFixed( 1 ) + '%)';
+			// Beeld trekt zich bij het scrollen terug in een kader, en zakt iets mee.
+			var k = clamp( p * 1.6, 0, 1 );
+			media.style.clipPath = 'inset(' + ( k * 6 ).toFixed( 2 ) + '% ' + ( k * 4 ).toFixed( 2 ) + '% ' + ( k * 2 ).toFixed( 2 ) + '% ' + ( k * 4 ).toFixed( 2 ) + '%)';
+			media.style.transform = 'translateY(' + ( p * 12 ).toFixed( 1 ) + '%)';
 		};
 	}
 

@@ -112,3 +112,11 @@ Verder:
 | Lopende band, getallen die optellen (2 · 4 · 2000), foto's die zijwaarts schuiven (desktop) / veegbaar (telefoon) | ✅ |
 | Kaart: Vidar, finish, erevlot, halverwege, start, zandpad langs het Wilhelminakanaal | ✅ |
 | Alle blokken geldig in de editor; geen horizontale scroll; spel en instellingen werken in de statische site | ✅ |
+
+## Update: paginakoppen als redactionele kop, lopende band weg (30-11-2026)
+| Test | Resultaat |
+|---|---|
+| Paginakoppen: beeldvullende clip, zin met cursieve serif-woorden linksonder, datum rechtsonder; beeld trekt zich in een kader bij scrollen | ✅ |
+| Introductie onder de kop gecentreerd op wit | ✅ |
+| Groene lopende band verwijderd | ✅ |
+| Alle blokken geldig in de editor; statische site: spel, instellingen, kaart, openingsscherm, geen horizontale scroll | ✅ |
