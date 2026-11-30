@@ -14,7 +14,7 @@ Op de site staat bij deze onderwerpen nu een korte status (“… volgt”). Zod
 - [ ] **Wedstrijdleiding 2027**: namen, e-mailadres (bijv. `wedstrijdleiding@…`), telefoonnummers voor noodgevallen.
 - [x] **Instagram** `instagram.com/zuidelijke.regatta` (bevestigd).
 - [ ] Andere socials (LinkedIn?)
-- [ ] Staat Heineken in 2027 nog als partner in het logo (“powered by Heineken”)? Zo niet: een logoversie zonder die regel.
+- [x] Heineken blijft partner; het logo met “powered by Heineken” blijft zo (bevestigd).
 - [ ] **Aftermovie**: YouTube- of Vimeo-link (wordt een embed in de footer of op Wedstrijd).
 - [ ] **Partners 2027**: namen, logo's en links.
 
