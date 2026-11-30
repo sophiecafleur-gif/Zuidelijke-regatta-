@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "zr/announcement",
+	"title": "Wedstrijdmededeling",
+	"category": "widgets",
+	"icon": "megaphone",
+	"description": "Toont de wedstrijdmededeling uit Dashboard → Zuidelijke Regatta (alleen als die aanstaat).",
+	"textdomain": "zuidelijke-regatta",
+	"supports": { "html": false, "multiple": false },
+	"editorScript": "zr-blocks-editor",
+	"render": "file:./render.php"
+}

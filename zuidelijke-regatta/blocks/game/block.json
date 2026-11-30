@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "zr/game",
+	"title": "Roeispel: Sprint naar de finish",
+	"category": "widgets",
+	"icon": "games",
+	"description": "Speelbaar roeispel. De titel en uitleg pas je aan in het blok; tonen of verbergen via Dashboard → Zuidelijke Regatta.",
+	"keywords": [ "spel", "game", "roeien", "sprint" ],
+	"textdomain": "zuidelijke-regatta",
+	"attributes": {
+		"buttonLabel": { "type": "string", "default": "Speel de race" }
+	},
+	"supports": { "html": false, "anchor": true, "align": [ "full" ], "multiple": false },
+	"editorScript": "zr-blocks-editor",
+	"viewScript": "zr-game",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "zr/event-info",
+	"title": "Wedstrijdgegevens",
+	"category": "text",
+	"icon": "calendar-alt",
+	"description": "Toont de datum, locatie, starttijd of het adres uit Dashboard → Zuidelijke Regatta, zodat ze overal gelijk blijven.",
+	"keywords": [ "datum", "locatie", "adres" ],
+	"textdomain": "zuidelijke-regatta",
+	"attributes": {
+		"show": { "type": "string", "default": "dates-location", "enum": [ "dates-location", "dates", "location", "address", "starttime" ] },
+		"prefix": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false, "anchor": true, "color": { "text": true }, "typography": { "fontSize": true, "lineHeight": true }, "spacing": { "margin": true } },
+	"editorScript": "zr-blocks-editor",
+	"render": "file:./render.php"
+}

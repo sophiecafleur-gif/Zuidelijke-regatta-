@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "zr/countdown",
+	"title": "Countdown",
+	"category": "widgets",
+	"icon": "clock",
+	"description": "Telt af naar de wedstrijd. Datum, starttijd en zichtbaarheid stel je in onder Dashboard → Zuidelijke Regatta.",
+	"keywords": [ "aftellen", "countdown", "programma", "uitslagen" ],
+	"textdomain": "zuidelijke-regatta",
+	"attributes": {
+		"title": { "type": "string", "default": "Aftellen naar de start" }
+	},
+	"supports": { "html": false, "anchor": true },
+	"editorScript": "zr-blocks-editor",
+	"viewScript": "zr-countdown",
+	"render": "file:./render.php"
+}

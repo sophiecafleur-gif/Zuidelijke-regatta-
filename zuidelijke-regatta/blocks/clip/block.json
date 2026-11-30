@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "zr/clip",
+	"title": "Korte clip",
+	"category": "media",
+	"icon": "format-video",
+	"description": "Korte, stille videoclip die pas laadt als hij in beeld komt. Met pauzeknop; respecteert 'minder beweging'.",
+	"keywords": [ "video", "clip", "loop" ],
+	"textdomain": "zuidelijke-regatta",
+	"attributes": {
+		"video": { "type": "string", "default": "" },
+		"videoId": { "type": "number", "default": 0 },
+		"poster": { "type": "string", "default": "" },
+		"posterId": { "type": "number", "default": 0 },
+		"label": { "type": "string", "default": "" },
+		"caption": { "type": "string", "default": "" },
+		"ratio": { "type": "string", "default": "16/9" }
+	},
+	"supports": { "html": false, "anchor": true, "align": [ "wide", "full" ], "spacing": { "margin": true } },
+	"editorScript": "zr-blocks-editor",
+	"viewScript": "zr-media",
+	"render": "file:./render.php"
+}
