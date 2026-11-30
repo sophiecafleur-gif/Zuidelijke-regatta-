@@ -95,3 +95,38 @@ add_action(
 	},
 	2
 );
+
+/**
+ * Toon het meegeleverde logo als er (nog) geen sitelogo is gekozen.
+ */
+add_filter(
+	'render_block_core/site-logo',
+	function ( $html, $block ) {
+		if ( '' !== trim( $html ) ) {
+			return $html;
+		}
+		$width = ! empty( $block['attrs']['width'] ) ? (int) $block['attrs']['width'] : 220;
+		return sprintf(
+			'<div class="wp-block-site-logo"><a href="%s" class="custom-logo-link" rel="home"><img class="custom-logo" src="%s" alt="Zuidelijke Regatta" width="%d" height="%d" loading="lazy" decoding="async"></a></div>',
+			esc_url( home_url( '/' ) ),
+			esc_url( zr_media_url( 'logo-zuidelijke-regatta.png' ) ),
+			$width,
+			(int) round( $width * 590 / 900 )
+		);
+	},
+	10,
+	2
+);
+
+/**
+ * Pictogram in het browsertabblad zolang er geen sitepictogram is ingesteld.
+ */
+add_action(
+	'wp_head',
+	function () {
+		if ( ! has_site_icon() ) {
+			printf( '<link rel="icon" href="%s" sizes="512x512">' . "\n", esc_url( zr_media_url( 'icon-zuidelijke-regatta.png' ) ) );
+		}
+	},
+	99
+);

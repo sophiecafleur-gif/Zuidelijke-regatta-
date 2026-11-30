@@ -9,10 +9,12 @@ Op de site staat bij deze onderwerpen nu een korte status (“… volgt”). Zod
 - [ ] **Navigatieadres** bevestigen. Nu staat er *Beekse Bergen 5, 5081 NJ Hilvarenbeek* (het adres van de oude site).
 
 ## Logo, contact, socials en partners (footer)
-- [ ] **Origineel groen-gouden logo** van T.S.R. Vidar (SVG of PNG met transparante achtergrond).
-- [ ] **Contactadres** van het bestuur. Nu staat er voorlopig `zuidelijkeregatta@tsr-vidar.nl` (oude site).
+- [x] **Logo** Zuidelijke Regatta: aangeleverd en verwerkt in de footer en als sitepictogram (kompasroos). Een SVG-versie zou nog scherper zijn.
+- [x] **Contactadres** bestuur: `zuidelijkeregatta@tsr-vidar.nl` (bevestigd).
 - [ ] **Wedstrijdleiding 2027**: namen, e-mailadres (bijv. `wedstrijdleiding@…`), telefoonnummers voor noodgevallen.
-- [ ] **Socials**: nu alleen Instagram (`instagram.com/zuidelijke.regatta`). LinkedIn of andere?
+- [x] **Instagram** `instagram.com/zuidelijke.regatta` (bevestigd).
+- [ ] Andere socials (LinkedIn?)
+- [ ] Staat Heineken in 2027 nog als partner in het logo (“powered by Heineken”)? Zo niet: een logoversie zonder die regel.
 - [ ] **Aftermovie**: YouTube- of Vimeo-link (wordt een embed in de footer of op Wedstrijd).
 - [ ] **Partners 2027**: namen, logo's en links.
 
@@ -43,4 +45,3 @@ Deze adressen komen van de oude site en zijn waarschijnlijk geldig, maar konden 
 - `https://knrb.nl/wedstrijden-evenementen/klassementen/developmentklassement/`
 - `https://time-team.nl/nl/info/results`
 - `https://9292.nl/`
-- `https://www.instagram.com/zuidelijke.regatta/`

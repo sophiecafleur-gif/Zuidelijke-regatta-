@@ -3,7 +3,7 @@
 Getest op 30 november 2026 op een schone installatie van **WordPress 7.1.5 (nl_NL)**, PHP 8.3, met Chromium via Playwright.
 Desktop: 1440×900. Mobiel: iPhone 13-emulatie (390×844, touch).
 
-Inrichting via **Dashboard → Zuidelijke Regatta → Pagina's, menu en media installeren**: 19 mediabestanden, 5 pagina's, hoofdmenu en voorpagina in één keer aangemaakt. Geen PHP-fouten of -waarschuwingen van het thema in `debug.log`.
+Inrichting via **Dashboard → Zuidelijke Regatta → Pagina's, menu en media installeren**: 21 mediabestanden, 5 pagina's, hoofdmenu en voorpagina in één keer aangemaakt. Geen PHP-fouten of -waarschuwingen van het thema in `debug.log`.
 
 ## Pagina's en links
 | Test | Resultaat |
@@ -81,6 +81,13 @@ Verder:
 | Openingsvideo-blok: zijbalk met video desktop/mobiel, startbeelden, *Vervangen* / *Terug naar standaard* | ✅ |
 | Footer bewerkbaar via Weergave → Editor | ✅ |
 | Instellingenpagina bruikbaar voor de rol Redacteur (capability `edit_pages`) | ✅ (code); handmatig met een redacteur-account nog te controleren |
+
+## Logo en footer
+| Test | Resultaat |
+|---|---|
+| Logo in de footer op het groen #004225 van het logo zelf, desktop en mobiel | ✅ |
+| Zonder ingesteld sitelogo toont de footer het meegeleverde logo | ✅ |
+| Inrichting zet het logo als sitelogo en de kompasroos als sitepictogram | ✅ |
 
 ## Niet getest
 - Echte Safari op iOS (Low Power Mode blokkeert autoplay; de fallback daarvoor is wel getest).

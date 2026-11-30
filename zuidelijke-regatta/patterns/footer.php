@@ -8,22 +8,14 @@
  */
 ?>
 <!-- wp:group {"align":"full","className":"zr-footer","layout":{"type":"constrained","contentSize":"88rem"}} -->
-<div class="wp-block-group alignfull zr-footer"><!-- wp:heading {"className":"zr-footer__mark"} -->
-<h2 class="wp-block-heading zr-footer__mark">Zuidelijke<br>Regatta</h2>
-<!-- /wp:heading -->
+<div class="wp-block-group alignfull zr-footer"><!-- wp:columns {"className":"zr-footer__cols"} -->
+<div class="wp-block-columns zr-footer__cols"><!-- wp:column {"width":"34%","className":"zr-footer__brand"} -->
+<div class="wp-block-column zr-footer__brand" style="flex-basis:34%"><!-- wp:site-logo {"width":240} /-->
 
 <!-- wp:zr/event-info /-->
 
-<!-- wp:columns {"className":"zr-footer__cols"} -->
-<div class="wp-block-columns zr-footer__cols"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Organisatie</h3>
-<!-- /wp:heading -->
-
-<!-- wp:site-logo {"width":120} /-->
-
 <!-- wp:paragraph -->
-<p>De Zuidelijke Regatta wordt georganiseerd door <a href="https://www.tsr-vidar.nl/">T.S.R. Vidar</a>.</p>
+<p>Georganiseerd door <a href="https://www.tsr-vidar.nl/">T.S.R. Vidar</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -44,7 +36,11 @@
 
 <!-- wp:social-links {"className":"is-style-logos-only"} -->
 <ul class="wp-block-social-links is-style-logos-only"><!-- wp:social-link {"url":"https://www.instagram.com/zuidelijke.regatta/","service":"instagram","label":"Instagram"} /--></ul>
-<!-- /wp:social-links --></div>
+<!-- /wp:social-links -->
+
+<!-- wp:paragraph -->
+<p><a href="https://www.instagram.com/zuidelijke.regatta/">@zuidelijke.regatta</a></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
 <!-- wp:column -->

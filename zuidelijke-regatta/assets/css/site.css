@@ -456,3 +456,13 @@ main > .wp-block-post-content > :first-child { margin-block-start: 0; }
 	.zr-game__finishflag { top: -1.05rem; }
 }
 .zr-game__dot.is-player { box-shadow: 0 0 0 2px #0f1411; }
+
+/* Footer in het groen van het logo, zodat het logo naadloos aansluit */
+.zr-footer { background: #004225; }
+.zr-footer__cols { border-top: 0; padding-top: 0; margin-top: 0 !important; gap: clamp(1.5rem, 4vw, 4rem) !important; }
+.zr-footer .wp-block-site-logo img, .zr-footer .custom-logo { width: 240px; max-width: 100%; height: auto; display: block; }
+.zr-footer .wp-block-site-logo { margin: -1rem 0 0.5rem -0.75rem; }
+.zr-footer__brand .zr-event-info { margin-top: 0; }
+.zr-footer__bottom { border-top-color: rgba(248, 247, 243, 0.3); }
+.zr-footer a[href^="mailto:"] { white-space: nowrap; }
+@media (min-width: 782px) { .zr-footer .wp-block-site-logo img, .zr-footer .custom-logo { width: 260px; } }

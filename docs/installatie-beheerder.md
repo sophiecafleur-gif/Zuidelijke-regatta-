@@ -25,7 +25,7 @@ Te groot voor de uploadlimiet? Pak de ZIP uit en zet de map `zuidelijke-regatta`
 **Dashboard → Zuidelijke Regatta** → onderaan **Pagina's, menu en media installeren**.
 
 Dit doet in één keer:
-- de video's en foto's in de **Mediabibliotheek** zetten (19 bestanden),
+- de video's en foto's in de **Mediabibliotheek** zetten (21 bestanden, inclusief logo en sitepictogram),
 - de vijf pagina's aanmaken met alle teksten: Home, Wedstrijd, Deelnemers, Bezoekers, Locatie & bereikbaarheid (slugs `home`, `wedstrijd`, `deelnemers`, `bezoekers`, `locatie`),
 - het **Hoofdmenu** maken (Wedstrijd · Deelnemers · Bezoekers · Locatie),
 - Home instellen als voorpagina, de tijdzone op Europe/Amsterdam zetten (als die nog op UTC stond) en mooie permalinks (`/%postname%/`) aanzetten als die nog uit stonden.
@@ -35,7 +35,7 @@ Bestaande pagina's met dezelfde slug blijven ongemoeid. Opnieuw uitvoeren met *o
 Met WP-CLI kan het ook: `wp zr setup` (of `wp zr setup --overwrite`).
 
 ### Handmatig, zonder de knop
-1. Upload de bestanden uit `zuidelijke-regatta/assets/media/` via **Media → Nieuw bestand**.
+1. Upload de bestanden (ook het logo en pictogram) uit `zuidelijke-regatta/assets/media/` via **Media → Nieuw bestand**.
 2. Maak per pagina een nieuwe pagina aan met de titel en slug uit de tabel hieronder.
 3. Klik in de lege pagina op `+` → **Patronen** → categorie *Zuidelijke Regatta – complete pagina's* → kies het bijbehorende patroon → **Publiceren**.
 4. Vervang in de video- en fotoblokken desgewenst de thema-bestanden door die uit de Mediabibliotheek (zijbalk → *Vervangen*). Zonder deze stap werkt alles ook: de blokken gebruiken dan de bestanden uit het thema.

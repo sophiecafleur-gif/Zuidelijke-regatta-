@@ -51,6 +51,8 @@ function zr_import_media() {
 		'IMG_8897.jpg'            => 'Ploegen op de baan tussen de bomen',
 		'IMG_8759.jpg'            => 'Twee roeien met spetters',
 		'IMG_8760.jpg'            => 'Twee juichen na de finish',
+		'logo-zuidelijke-regatta.png' => 'Logo Zuidelijke Regatta',
+		'icon-zuidelijke-regatta.png' => 'Pictogram Zuidelijke Regatta (kompasroos)',
 	);
 
 	$map = get_option( 'zr_media_map', array() );
@@ -80,7 +82,7 @@ function zr_import_media() {
 		}
 		wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $upload['file'] ) );
 		if ( 'image' === substr( $type['type'], 0, 5 ) ) {
-			update_post_meta( $id, '_wp_attachment_image_alt', $title );
+			update_post_meta( $id, '_wp_attachment_image_alt', 0 === strpos( $name, 'logo-' ) ? 'Zuidelijke Regatta' : $title );
 		}
 		$map[ $name ] = $id;
 	}
@@ -196,24 +198,14 @@ function zr_run_setup( $overwrite = false ) {
 	update_option( 'show_on_front', 'page' );
 	update_option( 'page_on_front', (int) $ids['home'] );
 
-	// Logo van T.S.R. Vidar, als het in het thema is meegeleverd.
-	if ( ! get_theme_mod( 'custom_logo' ) && file_exists( ZR_DIR . '/assets/media/logo-vidar.png' ) ) {
-		$map = get_option( 'zr_media_map', array() );
-		if ( empty( $map['logo-vidar.png'] ) ) {
-			require_once ABSPATH . 'wp-admin/includes/image.php';
-			$upload = wp_upload_bits( 'logo-tsr-vidar.png', null, file_get_contents( ZR_DIR . '/assets/media/logo-vidar.png' ) ); // phpcs:ignore
-			if ( empty( $upload['error'] ) ) {
-				$lid = wp_insert_attachment( array( 'post_mime_type' => 'image/png', 'post_title' => 'Logo T.S.R. Vidar', 'post_status' => 'inherit' ), $upload['file'] );
-				wp_update_attachment_metadata( $lid, wp_generate_attachment_metadata( $lid, $upload['file'] ) );
-				update_post_meta( $lid, '_wp_attachment_image_alt', 'T.S.R. Vidar' );
-				$map['logo-vidar.png'] = $lid;
-				update_option( 'zr_media_map', $map, false );
-			}
-		}
-		if ( ! empty( $map['logo-vidar.png'] ) ) {
-			set_theme_mod( 'custom_logo', (int) $map['logo-vidar.png'] );
-			update_option( 'site_logo', (int) $map['logo-vidar.png'] );
-		}
+	// Logo en sitepictogram van de Zuidelijke Regatta.
+	$map = zr_import_media();
+	if ( ! get_theme_mod( 'custom_logo' ) && ! empty( $map['logo-zuidelijke-regatta.png'] ) ) {
+		set_theme_mod( 'custom_logo', (int) $map['logo-zuidelijke-regatta.png'] );
+		update_option( 'site_logo', (int) $map['logo-zuidelijke-regatta.png'] );
+	}
+	if ( ! get_option( 'site_icon' ) && ! empty( $map['icon-zuidelijke-regatta.png'] ) ) {
+		update_option( 'site_icon', (int) $map['icon-zuidelijke-regatta.png'] );
 	}
 
 	flush_rewrite_rules();

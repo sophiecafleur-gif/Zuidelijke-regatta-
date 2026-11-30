@@ -67,7 +67,7 @@ De grote foto van de locatie op de homepage is een *Omslag*-blok: klik erop → 
 **Weergave → Editor**:
 - **Navigatie**: het hoofdmenu (Wedstrijd · Deelnemers · Bezoekers · Locatie).
 - **Patronen → Footer**: contactgegevens, Instagram en andere socials, partners en het logo.
-  - Logo: klik op het logo-blok → *Vervangen*. Dit logo is ook het sitelogo van WordPress.
+  - Logo: klik op het logo-blok → *Vervangen*. Dit logo is ook het sitelogo van WordPress. Het pictogram in het browsertabblad (de kompasroos) wijzig je onder **Instellingen → Algemeen → Sitepictogram**.
   - Social toevoegen: klik op het Instagram-icoon → `+` → kies bijv. LinkedIn of YouTube → plak de link.
   - Partners: vervang “De partners van 2027 volgen.” door tekst, of voeg een *Galerij* met logo's toe.
 - Klik op **Opslaan**.

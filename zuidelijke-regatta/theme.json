@@ -17,6 +17,7 @@
 				{ "slug": "green-dark", "name": "Donkergroen", "color": "#00301B" },
 				{ "slug": "stone", "name": "Lijn", "color": "#D8D5CB" },
 				{ "slug": "muted", "name": "Grijs (tekst)", "color": "#55554F" },
+				{ "slug": "blue", "name": "Huisstijlblauw", "color": "#2B3A67" },
 				{ "slug": "white", "name": "Wit", "color": "#FFFFFF" },
 				{ "slug": "night", "name": "Nacht", "color": "#0E0F0E" }
 			]
