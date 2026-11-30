@@ -122,7 +122,7 @@ function zr_create_pages( $overwrite = false ) {
 			wp_update_post(
 				array(
 					'ID'           => $id,
-					'post_content' => zr_pattern_content( $def[1] ),
+					'post_content' => wp_slash( zr_pattern_content( $def[1] ) ),
 				)
 			);
 		}
@@ -160,7 +160,7 @@ function zr_create_menu( $ids ) {
 		$content .= '<!-- wp:navigation-link ' . serialize_block_attributes( $attrs ) . ' /-->';
 	}
 	if ( $existing ) {
-		wp_update_post( array( 'ID' => $existing[0]->ID, 'post_content' => $content ) );
+		wp_update_post( array( 'ID' => $existing[0]->ID, 'post_content' => wp_slash( $content ) ) );
 		return $existing[0]->ID;
 	}
 	return wp_insert_post(
@@ -168,7 +168,7 @@ function zr_create_menu( $ids ) {
 			'post_type'    => 'wp_navigation',
 			'post_status'  => 'publish',
 			'post_title'   => 'Hoofdmenu',
-			'post_content' => $content,
+			'post_content' => wp_slash( $content ),
 		)
 	);
 }

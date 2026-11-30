@@ -28,7 +28,7 @@ if ( '' === $text ) {
 }
 printf(
 	'<p %s>%s%s</p>',
-	get_block_wrapper_attributes( array( 'class' => 'zr-event-info' ) ), // phpcs:ignore
+	get_block_wrapper_attributes( array( 'class' => 'zr-event-info', 'data-zr-info' => $attributes['show'], 'data-zr-prefix' => $attributes['prefix'] ) ), // phpcs:ignore
 	$attributes['prefix'] ? '<span class="zr-event-info__prefix">' . esc_html( $attributes['prefix'] ) . '</span> ' : '',
 	esc_html( $text )
 );

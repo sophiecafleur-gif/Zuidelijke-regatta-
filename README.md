@@ -1,6 +1,18 @@
-# Zuidelijke Regatta — WordPress-thema
+# Zuidelijke Regatta — website
 
 Website voor de Zuidelijke Regatta, de studentenroeiwedstrijd van T.S.R. Vidar op 1 & 2 mei 2027 op de Watersportbaan Tilburg.
+
+## Website zonder WordPress (gekozen route)
+
+| Wat | Waar |
+|---|---|
+| De complete website | [`site/`](site/) |
+| Instellingen voor het bestuur | [`site/instellingen.js`](site/instellingen.js) |
+| Online zetten met GitHub Pages + eigen domein | [`docs/website-online-zetten.md`](docs/website-online-zetten.md) |
+| Handleiding bijwerken | [`docs/handleiding-website.md`](docs/handleiding-website.md) |
+| Automatische publicatie | [`.github/workflows/pages.yml`](.github/workflows/pages.yml) |
+
+## WordPress-thema (bron van het ontwerp, en alternatief als jullie later toch WordPress willen)
 
 | Wat | Waar |
 |---|---|
