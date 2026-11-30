@@ -16,7 +16,8 @@ Op de site staat bij deze onderwerpen nu een korte status (“… volgt”). Zod
 - [ ] Andere socials (LinkedIn?)
 - [x] Heineken blijft partner; het logo met “powered by Heineken” blijft zo (bevestigd).
 - [ ] **Aftermovie**: YouTube- of Vimeo-link (wordt een embed in de footer of op Wedstrijd).
-- [ ] **Partners 2027**: namen, logo's en links.
+- [ ] **Heineken-logo** (officieel bestand, liefst SVG of PNG in een witte/negatieve versie voor de groene footer). Nu staat Heineken als tekstlink bij de partners.
+- [ ] **Overige partners 2027**: namen, logo's en links.
 
 ## Wedstrijd en deelnemers
 - [ ] **Wedstrijdbepalingen 2027** (PDF). De site toont nu de wedstrijdvorm van 2026 met de opmerking dat de bepalingen van 2027 leidend zijn.

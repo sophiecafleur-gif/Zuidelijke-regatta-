@@ -466,3 +466,6 @@ main > .wp-block-post-content > :first-child { margin-block-start: 0; }
 .zr-footer__bottom { border-top-color: rgba(248, 247, 243, 0.3); }
 .zr-footer a[href^="mailto:"] { white-space: nowrap; }
 @media (min-width: 782px) { .zr-footer .wp-block-site-logo img, .zr-footer .custom-logo { width: 260px; } }
+.zr-footer__partner { font-family: var(--zr-display); font-weight: 700; font-size: 1.6rem; line-height: 1; margin-bottom: 0.5rem; }
+.zr-footer__partner a { text-decoration: none; }
+.zr-footer__partner a:hover { text-decoration: underline; }

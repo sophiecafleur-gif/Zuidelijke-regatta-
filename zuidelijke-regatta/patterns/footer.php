@@ -48,8 +48,12 @@
 <h3 class="wp-block-heading">Partners</h3>
 <!-- /wp:heading -->
 
+<!-- wp:paragraph {"className":"zr-footer__partner"} -->
+<p class="zr-footer__partner"><a href="https://www.heineken.com/nl/nl">Heineken</a></p>
+<!-- /wp:paragraph -->
+
 <!-- wp:paragraph {"className":"zr-footer__partners"} -->
-<p class="zr-footer__partners">De partners van 2027 volgen.</p>
+<p class="zr-footer__partners">Meer partners van 2027 volgen.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
