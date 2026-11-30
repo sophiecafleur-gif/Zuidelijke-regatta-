@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ZR_VERSION', '1.1.0' );
+define( 'ZR_VERSION', '1.2.0' );
 define( 'ZR_DIR', get_template_directory() );
 define( 'ZR_URI', get_template_directory_uri() );
 

@@ -20,15 +20,53 @@
 		btn.setAttribute( 'aria-pressed', playing ? 'false' : 'true' );
 	}
 
-	function tryPlay( video, root, btn ) {
+	// iOS speelt alleen automatisch af als de video echt gedempt en inline is (als eigenschap, niet alleen als attribuut).
+	function prepare( video ) {
+		video.muted = true;
+		video.defaultMuted = true;
+		video.playsInline = true;
+		video.setAttribute( 'muted', '' );
+		video.setAttribute( 'playsinline', '' );
+		video.setAttribute( 'webkit-playsinline', '' );
+	}
+
+	// Opnieuw proberen bij de eerste aanraking of scroll, als de browser autoplay eerst tegenhield.
+	var waiting = [];
+	function retryOnGesture( fn ) {
+		waiting.push( fn );
+		if ( waiting.length > 1 ) {
+			return;
+		}
+		var run = function () {
+			[ 'touchstart', 'pointerdown', 'scroll', 'keydown' ].forEach( function ( ev ) {
+				window.removeEventListener( ev, run, true );
+			} );
+			var list = waiting.slice();
+			waiting.length = 0;
+			list.forEach( function ( f ) { f(); } );
+		};
+		[ 'touchstart', 'pointerdown', 'scroll', 'keydown' ].forEach( function ( ev ) {
+			window.addEventListener( ev, run, { capture: true, passive: true } );
+		} );
+	}
+
+	function tryPlay( video, root, btn, isRetry ) {
+		prepare( video );
 		var p = video.play();
 		if ( p && typeof p.then === 'function' ) {
 			p.then( function () {
 				setButton( btn, true );
 			} ).catch( function () {
-				// Autoplay geblokkeerd (bijv. energiebesparing): stilstaand beeld blijft staan.
+				// Autoplay geblokkeerd (bijv. energiebesparingsmodus): stilstaand beeld blijft staan.
 				root.classList.remove( 'is-playing' );
 				setButton( btn, false );
+				if ( ! isRetry && ! root.dataset.userPaused ) {
+					retryOnGesture( function () {
+						if ( ! root.dataset.userPaused ) {
+							tryPlay( video, root, btn, true );
+						}
+					} );
+				}
 			} );
 		} else {
 			setButton( btn, ! video.paused );
@@ -72,9 +110,11 @@
 		btn.addEventListener( 'click', function () {
 			if ( video.paused ) {
 				userPaused = false;
+				delete root.dataset.userPaused;
 				start();
 			} else {
 				userPaused = true;
+				root.dataset.userPaused = '1';
 				video.pause();
 			}
 		} );
@@ -184,6 +224,7 @@
 		var video = el.querySelector( 'video' );
 		var src = mobile.matches ? video.dataset.srcMobile : video.dataset.srcDesktop;
 		if ( src ) {
+			prepare( video );
 			video.src = src;
 			var p = video.play();
 			if ( p && p.catch ) {
@@ -220,6 +261,7 @@
 		// Clip in de kompasroos van de paginakop.
 		if ( ! reduce.matches ) {
 			document.querySelectorAll( '.zr-pagehero__media video[data-src]' ).forEach( function ( v ) {
+				prepare( v );
 				v.src = v.dataset.src;
 				v.addEventListener( 'playing', function () { v.classList.add( 'is-playing' ); } );
 				var pr = v.play();
