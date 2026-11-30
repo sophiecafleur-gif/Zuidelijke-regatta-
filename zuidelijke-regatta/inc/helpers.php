@@ -245,3 +245,48 @@ function zr_intro( $lead ) {
 		. '<div class="wp-block-group alignwide zr-intro">' . zr_p( $lead, 'zr-lead' ) . "\n\n" . '<!-- wp:zr/event-info {"show":"dates-location","fontSize":"medium"} /--></div>' . "\n"
 		. '<!-- /wp:group -->';
 }
+
+/**
+ * Lijntekening voor de paginakop, per pagina een andere.
+ *
+ * @param string $slug Paginaslug.
+ */
+function zr_page_drawing( $slug ) {
+	$s = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"';
+	switch ( $slug ) {
+		case 'wedstrijd':
+			// Een vier van bovenaf, met riemen en de ballenlijnen van de baan.
+			$oars = '';
+			foreach ( array( 175, 245, 315, 385 ) as $i => $x ) {
+				$dir   = 0 === $i % 2 ? -1 : 1;
+				$oars .= '<line x1="' . $x . '" y1="150" x2="' . ( $x + 40 ) . '" y2="' . ( 150 + $dir * 105 ) . '"/><path d="M' . ( $x + 34 ) . ' ' . ( 150 + $dir * 92 ) . ' l18 ' . ( $dir * 26 ) . ' l10 -4 l-14 ' . ( -$dir * 26 ) . ' z"/>';
+			}
+			$buoys = '';
+			for ( $x = 20; $x <= 580; $x += 28 ) {
+				$buoys .= '<circle cx="' . $x . '" cy="22" r="3"/><circle cx="' . $x . '" cy="278" r="3"/>';
+			}
+			return '<svg viewBox="0 0 600 300" ' . $s . '><path d="M60 150 Q 300 128 560 150 Q 300 172 60 150 Z"/>' . $oars . '<g opacity=".55">' . $buoys . '</g><path d="M30 110 h40 M20 190 h60 M500 96 h60 M520 206 h50" opacity=".5"/></svg>';
+		case 'deelnemers':
+			// Twee gekruiste riemen met bladen.
+			return '<svg viewBox="0 0 600 300" ' . $s . '><line x1="140" y1="40" x2="460" y2="260"/><line x1="460" y1="40" x2="140" y2="260"/><path d="M400 219 q 52 18 78 48 q -34 8 -66 -14 z"/><path d="M200 219 q -52 18 -78 48 q 34 8 66 -14 z"/><rect x="128" y="30" width="26" height="14" rx="7" transform="rotate(34 141 37)"/><rect x="446" y="30" width="26" height="14" rx="7" transform="rotate(-34 459 37)"/><circle cx="300" cy="150" r="14"/><path d="M70 270 q 30 -12 60 0 t 60 0 M410 270 q 30 -12 60 0 t 60 0" opacity=".5"/></svg>';
+		case 'bezoekers':
+			// Een fiets op het zandpad, met een vlaggetje.
+			return '<svg viewBox="0 0 600 300" ' . $s . '><circle cx="190" cy="200" r="62"/><circle cx="410" cy="200" r="62"/><path d="M190 200 L 270 110 L 380 110 L 410 200 M270 110 L 300 200 L 190 200 M300 200 L 380 110 M260 92 h28 M380 110 L 372 82 h30"/><circle cx="300" cy="200" r="8"/><path d="M372 82 L 372 40 L 410 52 L 372 64" /><path d="M40 270 h520" stroke-dasharray="14 10" opacity=".6"/></svg>';
+		case 'locatie':
+			// Kompasroos, zoals in het logo.
+			$rays = '';
+			for ( $a = 0; $a < 360; $a += 22.5 ) {
+				$long  = 0 === ( (int) $a ) % 90 ? 130 : ( 0 === ( (int) ( $a * 2 ) ) % 90 ? 95 : 70 );
+				$rad   = deg2rad( $a );
+				$x     = 300 + sin( $rad ) * $long;
+				$y     = 150 - cos( $rad ) * $long;
+				$lx    = 300 + sin( $rad + 0.12 ) * 22;
+				$ly    = 150 - cos( $rad + 0.12 ) * 22;
+				$rx    = 300 + sin( $rad - 0.12 ) * 22;
+				$ry    = 150 - cos( $rad - 0.12 ) * 22;
+				$rays .= '<path d="M' . round( $lx, 1 ) . ' ' . round( $ly, 1 ) . ' L ' . round( $x, 1 ) . ' ' . round( $y, 1 ) . ' L ' . round( $rx, 1 ) . ' ' . round( $ry, 1 ) . '"/>';
+			}
+			return '<svg viewBox="0 0 600 300" ' . $s . '><circle cx="300" cy="150" r="110" opacity=".5"/><circle cx="300" cy="150" r="22"/>' . $rays . '<text x="300" y="12" fill="currentColor" stroke="none" text-anchor="middle" font-family="Libre Baskerville, serif" font-size="16">N</text></svg>';
+	}
+	return '';
+}

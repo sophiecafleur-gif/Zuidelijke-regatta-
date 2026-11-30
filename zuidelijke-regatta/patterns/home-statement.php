@@ -1,21 +1,26 @@
 <?php
 /**
- * Title: Grote tekst die oplicht tijdens scrollen
+ * Title: De wedstrijd in drie getallen
  * Slug: zuidelijke-regatta/home-statement
  * Categories: zuidelijke-regatta
- * Description: Gecentreerd label, een grote zin waarvan de woorden inkleuren bij het scrollen, en een link.
+ * Description: Drie grote getallen over de wedstrijd, als een scorebord.
  */
+$zr_facts = array(
+	array( '2', 'wedstrijddagen', 'zaterdag en zondag' ),
+	array( '4', 'banen', 'boord aan boord' ),
+	array( '2000', 'meter', 'van start tot finish' ),
+);
 ?>
-<!-- wp:group {"align":"wide","className":"zr-statement zr-band is-white","layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide zr-statement zr-band is-white"><!-- wp:paragraph {"align":"center","className":"zr-kicker"} -->
-<p class="has-text-align-center zr-kicker">Twee dagen racen</p>
+<!-- wp:group {"align":"wide","className":"zr-facts","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide zr-facts"><!-- wp:columns {"className":"zr-facts__row"} -->
+<div class="wp-block-columns zr-facts__row"><?php foreach ( $zr_facts as $zr_f ) : ?><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:paragraph {"className":"zr-facts__num"} -->
+<p class="zr-facts__num"><?php echo esc_html( $zr_f[0] ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"className":"zr-reveal"} -->
-<p class="zr-reveal">Twee dagen, vier banen en twee kilometer recht vooruit over het Wilhelminakanaal. Van eerstejaars in hun eerste race tot ploegen die op de laatste haal om het blik vechten.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"zr-more"} -->
-<p class="zr-more"><a href="<?php echo esc_url( zr_page_url( 'wedstrijd' ) ); ?>">Alles over de wedstrijd</a></p>
+<!-- wp:paragraph {"className":"zr-facts__lbl"} -->
+<p class="zr-facts__lbl"><strong><?php echo esc_html( $zr_f[1] ); ?></strong><br><?php echo esc_html( $zr_f[2] ); ?></p>
 <!-- /wp:paragraph --></div>
+<!-- /wp:column --><?php endforeach; ?></div>
+<!-- /wp:columns --></div>
 <!-- /wp:group -->

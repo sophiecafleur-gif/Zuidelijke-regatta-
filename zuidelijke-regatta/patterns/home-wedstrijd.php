@@ -13,7 +13,7 @@
 
 <!-- wp:column {"verticalAlignment":"center","width":"40%","className":"zr-split__text"} -->
 <div class="wp-block-column is-vertically-aligned-center zr-split__text" style="flex-basis:40%"><!-- wp:paragraph {"className":"zr-kicker"} -->
-<p class="zr-kicker">Studentenroeien op het Wilhelminakanaal</p>
+<p class="zr-kicker">Studentenroeien op de Watersportbaan</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"textColor":"green","className":"zr-display"} -->

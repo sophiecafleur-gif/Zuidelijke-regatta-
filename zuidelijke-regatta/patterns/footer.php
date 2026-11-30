@@ -10,7 +10,9 @@
 <!-- wp:group {"align":"full","className":"zr-footer","layout":{"type":"constrained","contentSize":"88rem"}} -->
 <div class="wp-block-group alignfull zr-footer"><!-- wp:columns {"className":"zr-footer__cols"} -->
 <div class="wp-block-columns zr-footer__cols"><!-- wp:column {"width":"34%","className":"zr-footer__brand"} -->
-<div class="wp-block-column zr-footer__brand" style="flex-basis:34%"><!-- wp:site-logo {"width":240} /-->
+<div class="wp-block-column zr-footer__brand" style="flex-basis:34%"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Organisatie</h3>
+<!-- /wp:heading -->
 
 <!-- wp:zr/event-info /-->
 
@@ -58,9 +60,9 @@
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
 
-<!-- wp:html -->
-<div class="zr-footer__giant" aria-hidden="true"><svg viewBox="0 0 1000 120" preserveAspectRatio="xMinYMax meet"><text x="0" y="112" font-size="140" textLength="1000" lengthAdjust="spacingAndGlyphs">ZUIDELIJKE REGATTA</text></svg></div>
-<!-- /wp:html -->
+<!-- wp:group {"className":"zr-footer__logo","layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
+<div class="wp-block-group zr-footer__logo"><!-- wp:site-logo {"width":420,"align":"center"} /--></div>
+<!-- /wp:group -->
 
 <!-- wp:group {"className":"zr-footer__bottom","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group zr-footer__bottom"><!-- wp:paragraph -->

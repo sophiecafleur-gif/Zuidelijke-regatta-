@@ -217,6 +217,16 @@
 
 	function init() {
 		document.querySelectorAll( '[data-zr-intro]' ).forEach( initIntro );
+		// Clip in de kompasroos van de paginakop.
+		if ( ! reduce.matches ) {
+			document.querySelectorAll( '.zr-compass video[data-src]' ).forEach( function ( v ) {
+				v.src = v.dataset.src;
+				var pr = v.play();
+				if ( pr && pr.catch ) {
+					pr.catch( function () {} );
+				}
+			} );
+		}
 		document.querySelectorAll( '[data-zr-hero]' ).forEach( initHero );
 		document.querySelectorAll( '[data-zr-clip]' ).forEach( initClip );
 	}

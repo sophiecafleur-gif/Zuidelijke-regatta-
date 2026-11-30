@@ -579,3 +579,65 @@ main > .wp-block-post-content, .zr-pagehead + .wp-block-post-content { margin-bl
 html.zr-intro-on, html.zr-intro-on body { overflow: hidden; }
 @keyframes zr-intro-in { to { opacity: 1; transform: none; } }
 .zr-intro-screen { max-width: none !important; width: 100vw; height: 100vh; height: 100dvh; margin: 0 !important; }
+
+/* Paginakop: lijntekening rechts, tekent zich bij het openen */
+.zr-pagehead { position: relative; }
+.zr-pagehead .wp-block-post-title { position: relative; z-index: 1; max-width: 62%; }
+.zr-pagehead__art { position: absolute; right: 0; bottom: -2.5rem; width: min(42%, 540px); color: #fff; opacity: 0.6; pointer-events: none; }
+.zr-pagehead__art svg { display: block; width: 100%; height: auto; overflow: visible; }
+.zr-pagehead__art path, .zr-pagehead__art line, .zr-pagehead__art circle, .zr-pagehead__art rect { stroke-dasharray: 900; stroke-dashoffset: 900; animation: zr-draw 2.4s 0.2s ease-out forwards; }
+.zr-pagehead__art text { opacity: 0; animation: zr-intro-in 0.6s 1.8s forwards; }
+@keyframes zr-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .zr-pagehead__art path, .zr-pagehead__art line, .zr-pagehead__art circle, .zr-pagehead__art rect { animation: none; stroke-dashoffset: 0; } .zr-pagehead__art text { opacity: 1; } }
+@media (max-width: 781px) {
+	.zr-pagehead .wp-block-post-title { max-width: none; }
+	.zr-pagehead__art { width: 62%; top: 0.5rem; bottom: auto; opacity: 0.22; }
+}
+
+/* De wedstrijd in drie getallen */
+.zr-facts { padding-block: clamp(3rem, 7vw, 6rem); }
+.zr-facts__row { gap: 0 !important; border-top: 1px solid var(--zr-ink); border-bottom: 1px solid var(--zr-ink); margin: 0 !important; }
+.zr-facts__row > .wp-block-column { padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 2.5vw, 2rem); }
+.zr-facts__row > .wp-block-column + .wp-block-column { border-left: 1px solid var(--zr-ink); }
+.zr-facts__num { font-family: var(--zr-display); font-weight: 800; color: var(--zr-green); font-size: clamp(4.5rem, 11vw, 10rem) !important; line-height: 0.82; margin: 0 !important; font-variant-numeric: tabular-nums; }
+.zr-facts__lbl { font-family: var(--zr-serif); font-size: 1.05rem; line-height: 1.45; margin: 0.9rem 0 0 !important; color: var(--zr-muted); }
+.zr-facts__lbl strong { font-family: var(--zr-display); font-weight: 700; font-size: 1.5rem; color: var(--zr-ink); text-transform: uppercase; letter-spacing: 0.02em; }
+@media (max-width: 781px) {
+	.zr-facts__row > .wp-block-column + .wp-block-column { border-left: 0; border-top: 1px solid var(--zr-ink); }
+}
+
+/* Footer: rustig woordmerk in de letter van het logo */
+.zr-footer__giant { perspective: none; margin-top: clamp(2.5rem, 5vw, 4rem) !important; }
+.zr-footer__giant svg { transform: none; width: 100%; }
+.zr-footer__giant text { font-family: var(--zr-serif); font-weight: 400; fill: none; stroke: rgba(255, 255, 255, 0.45); stroke-width: 1; }
+.zr-pagehead .wp-block-post-title { font-size: clamp(3.4rem, 8.2vw, 8.4rem); max-width: 64%; overflow-wrap: normal; }
+.zr-pagehead__art { top: 50%; bottom: auto; transform: translateY(-38%); width: min(34%, 440px); }
+.zr-pagehead + .wp-block-post-content > .zr-intro:first-child, .zr-intro { margin-top: -1px !important; }
+@media (max-width: 781px) {
+	.zr-pagehead .wp-block-post-title { max-width: none; font-size: clamp(2.9rem, 12vw, 4.5rem); }
+	.zr-pagehead__art { top: 0.5rem; transform: none; width: 58%; }
+}
+
+/* Kompasroos met clip in de paginakop */
+.zr-compass {
+	position: absolute; right: 0; top: 50%; transform: translateY(-42%); width: min(40%, 560px); aspect-ratio: 882 / 444; opacity: 1;
+	background-color: #0b2a1a; background-size: cover; background-position: center;
+	-webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center;
+	animation: zr-intro-in 1s 0.2s ease-out both;
+}
+.zr-compass video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 781px) {
+	.zr-compass { width: 70%; top: 0.75rem; transform: none; opacity: 0.35; }
+}
+
+/* Footer: logo groot en gecentreerd onderaan */
+.zr-footer__logo { margin-top: clamp(3rem, 6vw, 5rem) !important; padding-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid rgba(255, 255, 255, 0.25); }
+.zr-footer__logo .wp-block-site-logo { margin: 0 auto !important; }
+.zr-footer .zr-footer__logo .wp-block-site-logo img, .zr-footer .zr-footer__logo .custom-logo { width: min(420px, 78vw) !important; max-width: none; }
+.zr-footer__brand .zr-event-info { margin-top: 0; }
+.zr-pagehead { padding-bottom: clamp(1rem, 2.5vw, 2rem) !important; }
+.zr-compass { top: 0; bottom: 0; transform: none; height: 100%; width: auto; max-width: 46%; right: 2%; }
+.zr-pagehead + .wp-block-post-content > .zr-intro:first-child, .zr-intro { padding-top: clamp(0.5rem, 1.5vw, 1rem) !important; }
+@media (max-width: 781px) {
+	.zr-compass { top: 0; height: 100%; width: auto; max-width: 70%; right: 0; opacity: 0.4; }
+}

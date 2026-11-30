@@ -131,3 +131,33 @@ add_action(
 	},
 	99
 );
+
+/**
+ * Kompasroos uit het logo rechts in de groene paginakop, met een roeiclip erin (zoals het openingsscherm).
+ */
+add_filter(
+	'render_block_core/post-title',
+	function ( $html ) {
+		if ( ! is_page() || is_front_page() ) {
+			return $html;
+		}
+		$post  = get_queried_object();
+		$clips = array(
+			'wedstrijd'  => array( 'clip-wedstrijd.mp4', 'clip-wedstrijd.jpg' ),
+			'deelnemers' => array( 'clip-deelnemers.mp4', 'clip-deelnemers.jpg' ),
+			'bezoekers'  => array( 'clip-publiek.mp4', 'clip-publiek.jpg' ),
+			'locatie'    => array( 'hero-desktop.mp4', 'hero-poster-desktop.jpg' ),
+		);
+		if ( ! ( $post instanceof WP_Post ) || ! isset( $clips[ $post->post_name ] ) ) {
+			return $html;
+		}
+		list( $video, $poster ) = $clips[ $post->post_name ];
+		$mask = esc_url( ZR_URI . '/assets/media/compass-mask.png' );
+		return $html . sprintf(
+			'<div class="zr-pagehead__art zr-compass" aria-hidden="true" style="-webkit-mask-image:url(%1$s);mask-image:url(%1$s);background-image:url(%2$s)"><video muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" data-src="%3$s"></video></div>',
+			$mask,
+			esc_url( zr_media_url( $poster ) ),
+			esc_url( zr_media_url( $video ) )
+		);
+	}
+);
